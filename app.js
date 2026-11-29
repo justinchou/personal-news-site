@@ -46,6 +46,21 @@
       b.setAttribute("aria-label", t); b.setAttribute("title", t);
     });
   };
+  const applyWide = (on) => {
+    if (on) root.setAttribute("data-wide", "1"); else root.removeAttribute("data-wide");
+    document.querySelectorAll("[data-wide-toggle]").forEach((b) => {
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.textContent = on ? "标准" : "宽屏";
+    });
+  };
+  applyWide(ls.get("pn-wide") === "1");
+  document.querySelectorAll("[data-wide-toggle]").forEach((b) => b.addEventListener("click", () => {
+    const on = root.getAttribute("data-wide") !== "1";
+    ls.set("pn-wide", on ? "1" : "0");
+    applyWide(on);
+    window.dispatchEvent(new Event("resize"));
+  }));
+
   setLang(root.getAttribute("data-lang-mode") === "orig" ? "orig" : "zh");
   document.addEventListener("pn-lang-change", () => setLang(root.getAttribute("data-lang-mode") === "orig" ? "orig" : "zh"));
   document.querySelectorAll("[data-lang-toggle]").forEach((b) => b.addEventListener("click", () => {
@@ -927,17 +942,43 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
     while (li.firstChild) card.appendChild(li.firstChild);
     return card;
   }
-  function pairList(list) {
+  function newsCols(width) {
+    var wide = document.documentElement.getAttribute("data-wide") === "1" && window.innerWidth >= 1440;
+    if (wide && width >= 1200) return 3;
+    return 2;
+  }
+  function flattenPairs(box) {
+    box.querySelectorAll(".row-body[data-owner]").forEach(function (body) {
+      var owner = document.getElementById(body.dataset.owner);
+      var det = owner && owner.querySelector("details.row-more");
+      if (det && body.parentNode !== det) det.appendChild(body);
+    });
+    var ul = document.createElement("ul");
+    ul.className = "item-rows";
+    Array.prototype.forEach.call(box.querySelectorAll(":scope > .pair > .item-row"), function (card) {
+      var li = document.createElement("li");
+      li.className = card.className.replace(/\bis-source\b/g, "").replace(/\s+/g, " ").trim();
+      if (card.id) li.id = card.id;
+      while (card.firstChild) li.appendChild(card.firstChild);
+      ul.appendChild(li);
+    });
+    box.parentNode.replaceChild(ul, box);
+    return ul;
+  }
+  function pairList(list, cols) {
+    cols = cols || 2;
     var items = Array.prototype.filter.call(list.children, function (el) { return el.classList.contains("item-row"); });
-    if (!items.length) { list.dataset.paired = "1"; return list; }
+    if (!items.length) { list.dataset.paired = "1"; list.dataset.cols = String(cols); return list; }
     var box = document.createElement("div");
     box.className = "item-rows";
     box.dataset.paired = "1";
-    for (var i = 0; i < items.length; i += 2) {
+    box.dataset.cols = String(cols);
+    for (var i = 0; i < items.length; i += cols) {
       var pair = document.createElement("div");
-      pair.className = "pair" + (items[i + 1] ? "" : " is-odd");
-      pair.appendChild(toCard(items[i]));
-      if (items[i + 1]) pair.appendChild(toCard(items[i + 1]));
+      var take = items.slice(i, i + cols);
+      pair.className = "pair" + (take.length < cols ? " is-odd" : "");
+      pair.dataset.cols = String(cols);
+      take.forEach(function (item) { pair.appendChild(toCard(item)); });
       var slot = document.createElement("div");
       slot.className = "pair-read";
       slot.hidden = true;
@@ -997,8 +1038,10 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
     }
     var source = openCards[0] || null;
     cards.forEach(function (card) { card.classList.toggle("is-source", card === source); });
+    var mid = cards.length > 2 && source === cards[1];
     pair.classList.toggle("is-from-left", !!source && source === cards[0]);
-    pair.classList.toggle("is-from-right", !!source && source !== cards[0]);
+    pair.classList.toggle("is-from-mid", !!mid);
+    pair.classList.toggle("is-from-right", !!source && source !== cards[0] && !mid);
     if (!source) { slot.hidden = true; return; }
     var det = source.querySelector("details.row-more");
     var body = ensureBody(det);
@@ -1013,9 +1056,11 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
   }
   function syncList(list) {
     if (!list || !list.isConnected) return list;
-    if (!list.dataset.paired) list = pairList(list);
     var w = list.getBoundingClientRect().width;
     if (w < 8) return list;
+    var cols = w < NARROW ? 2 : newsCols(w);
+    if (!list.dataset.paired) list = pairList(list, cols);
+    else if (list.dataset.cols !== String(cols)) list = pairList(flattenPairs(list), cols);
     list.classList.toggle("is-narrow", w < NARROW);
     Array.prototype.forEach.call(list.querySelectorAll(":scope > .pair"), layoutPair);
     return list;
@@ -1078,10 +1123,13 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
     card.style.left = "";
     card.style.width = "";
   }
-  // The X feed is one vertical list. News rows use NARROW and stay at 2.
+  // Default X feed is one column. Wide mode uses two, or three when the wall is wide enough
+  // for a card around 420–520px. News rows stay at two until the same wide mode.
   var X_GAP = 13;
-  function xColumnCount() {
-    return 1;
+  function xColumnCount(width) {
+    if (document.documentElement.getAttribute("data-wide") !== "1" || window.innerWidth < 1440) return 1;
+    if (!width || width < 860) return 2;
+    return width >= 1280 ? 3 : 2;
   }
   function placeWall(wall, recolumn) {
     if (!shown(wall)) return;

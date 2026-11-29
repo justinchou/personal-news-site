@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The White House · 全球宏观 · 信息情报站</title>
   <meta name="description" content="全球宏观 · 央行、经济数据、财政政策、市场与地缘">
-  <script>try{var d=document.documentElement,t=localStorage.getItem("pn-theme")||"dark",l=localStorage.getItem("pn-lang"),c=localStorage.getItem("pn-cloud"),u=localStorage.getItem("pn-updown");if(t==="auto"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";d.setAttribute("data-theme-pref","auto")}d.setAttribute("data-theme",t==="light"?"light":"dark");d.setAttribute("data-updown",u==="us"?"us":"cn");d.setAttribute("data-lang-mode",l==="orig"?"orig":"zh");d.setAttribute("data-cloud-mode",c==="sorted"?"sorted":"organic")}catch(e){}</script>
+  <script>try{var d=document.documentElement,t=localStorage.getItem("pn-theme")||"dark",l=localStorage.getItem("pn-lang"),c=localStorage.getItem("pn-cloud"),u=localStorage.getItem("pn-updown"),w=localStorage.getItem("pn-wide");if(t==="auto"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";d.setAttribute("data-theme-pref","auto")}d.setAttribute("data-theme",t==="light"?"light":"dark");d.setAttribute("data-updown",u==="us"?"us":"cn");d.setAttribute("data-lang-mode",l==="orig"?"orig":"zh");d.setAttribute("data-cloud-mode",c==="sorted"?"sorted":"organic");if(w==="1")d.setAttribute("data-wide","1")}catch(e){}</script>
   <meta name="color-scheme" content="dark light">
   <link rel="stylesheet" href="/style.css">
 </head>
@@ -15,32 +15,27 @@
       <a class="brand" href="/macro"><span class="brand-mark" aria-hidden="true">宏观</span><span><b>信息情报站</b><small>全球宏观 · 按工作日整理</small></span></a>
       <nav class="domain-switch" aria-label="切换情报领域"><a href="/" data-domain="ai">AI 情报</a><a href="/macro" class="is-active" aria-current="true" data-domain="macro">全球宏观</a></nav>
       <nav class="nav" aria-label="主导航"><a href="/macro"><span class="l-zh" data-l="zh">首页</span><span class="l-orig" data-l="orig" lang="en">Home</span></a><div class="nav-group" data-nav-group><button type="button" class="nav-group-btn" aria-expanded="false" aria-haspopup="true" aria-controls="navm-data">数据<span class="nav-caret" aria-hidden="true">▾</span></button><div class="nav-menu" id="navm-data"><a href="/macro/dashboard" class="nav-menu-item">指标看板</a><a href="/macro/central-banks" class="nav-menu-item">央行与传导</a><a href="/macro/fiscal" class="nav-menu-item">美国财政</a><a href="/macro/compare" class="nav-menu-item">跨国对比</a><a href="/macro/cycle" class="nav-menu-item">周期信号灯</a><a href="/macro/alerts" class="nav-menu-item">风险预警</a></div></div><a href="/macro/calendar">日历</a><div class="nav-group" data-nav-group><button type="button" class="nav-group-btn" aria-expanded="false" aria-haspopup="true" aria-controls="navm-market">市场<span class="nav-caret" aria-hidden="true">▾</span></button><div class="nav-menu" id="navm-market"><a href="/macro/watchlist" class="nav-menu-item">资产行情</a><a href="/macro/crypto" class="nav-menu-item">数字货币</a><a href="/macro/dividends" class="nav-menu-item">高股息专题</a><a href="/macro/csi300-etf" class="nav-menu-item">沪深300基金跟踪</a><a href="/macro/polymarket" class="nav-menu-item">预测市场</a></div></div><a href="/macro/world">国家与地缘</a><div class="nav-group is-active" data-nav-group><button type="button" class="nav-group-btn is-active" aria-expanded="false" aria-haspopup="true" aria-controls="navm-research">研究<span class="nav-caret" aria-hidden="true">▾</span></button><div class="nav-menu" id="navm-research"><a href="/macro/quarterly" class="nav-menu-item">季度策略</a><a href="/macro/archive" class="nav-menu-item">日报归档</a><a href="/macro/sources" class="nav-menu-item">信息源</a><a href="/macro/x" class="nav-menu-item is-active" aria-current="page">X 博主墙</a></div></div><a href="/macro/catalog">资料库</a></nav>
-      <div class="hdr-tools"><button type="button" class="search-btn" data-search-open aria-label="搜索全站（⌘K / Ctrl+K）"><span aria-hidden="true">⌕</span><span class="sb-label">搜索</span><kbd>⌘K</kbd></button>
+      <div class="hdr-tools"><button type="button" class="wide-btn" data-wide-toggle aria-pressed="false">宽屏</button><button type="button" class="search-btn" data-search-open aria-label="搜索全站（⌘K / Ctrl+K）"><span aria-hidden="true">⌕</span><span class="sb-label">搜索</span><kbd>⌘K</kbd></button>
       <button type="button" class="icon-btn lang-btn" data-lang-toggle aria-label="当前：中文，点击切换为原文" title="当前：中文（点击切换为原文）"><span class="li-zh"><svg viewBox="0 0 30 30" aria-hidden="true"><defs><clipPath id="fc"><circle cx="15" cy="15" r="15"/></clipPath></defs><g clip-path="url(#fc)"><rect width="45" height="30" x="-4" fill="#de2910"/><polygon fill="#ffde00" points="8,4.2 9.4,8.6 14,8.6 10.3,11.3 11.7,15.7 8,13 4.3,15.7 5.7,11.3 2,8.6 6.6,8.6"/><g fill="#ffde00"><circle cx="16" cy="4.5" r="1.1"/><circle cx="18.6" cy="7.6" r="1.1"/><circle cx="18.6" cy="11.6" r="1.1"/><circle cx="16" cy="14.6" r="1.1"/></g></g></svg></span><span class="li-orig"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span></button><button type="button" class="icon-btn gear-btn" data-settings-open aria-label="设置：主题、涨跌颜色、默认语言" title="设置"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
     </div>
     
   </header>
   <main class="main"><div class="wrap">
 <nav class="crumbs" aria-label="面包屑"><a href="/macro">全球宏观</a><span aria-hidden="true">›</span><span>研究</span><span aria-hidden="true">›</span><a href="/macro/x">X 博主墙</a><span aria-hidden="true">›</span><span aria-current="page">The White House</span></nav>
-<header class="page-hero"><div><p class="kicker"><a href="/macro/x">X 博主墙</a></p><h1><span class="xwall-avatar"><img src="https://pbs.twimg.com/profile_images/2062605835256127489/atNMwHxg_normal.jpg" alt="" onerror="this.remove()"><span class="xwall-fallback" aria-hidden="true">T</span></span> The White House</h1><p class="lede"><a href="https://x.com/WhiteHouse" rel="noopener noreferrer" target="_blank">@WhiteHouse</a> · 机构 · 宏观</p><p><span class="tag">资料依据：公开简介</span> 美国白宫官方账号，发布行政当局的公开信息。简介文案随现任政府变化。</p><p class="meta">核对于 2026-11-21。资料依据：公开简介，不是独立职业认证。</p></div></header><section class="section"><div class="section-head"><h2>已收录的帖子</h2><span class="meta">162 条</span></div><ul class="plain-list"><li><span class="meta">2026-11-29 03:31</span> RT @SecRollins: 美国农业部 x 美国国家航空航天局
+<header class="page-hero"><div><p class="kicker"><a href="/macro/x">X 博主墙</a></p><h1><span class="xwall-avatar"><img src="https://pbs.twimg.com/profile_images/2062605835256127489/atNMwHxg_normal.jpg" alt="" onerror="this.remove()"><span class="xwall-fallback" aria-hidden="true">T</span></span> The White House</h1><p class="lede"><a href="https://x.com/WhiteHouse" rel="noopener noreferrer" target="_blank">@WhiteHouse</a> · 机构 · 宏观</p><p><span class="tag">资料依据：公开简介</span> 美国白宫官方账号，发布行政当局的公开信息。简介文案随现任政府变化。</p><p class="meta">核对于 2026-11-21。资料依据：公开简介，不是独立职业认证。</p></div></header><section class="section"><div class="section-head"><h2>已收录的帖子</h2><span class="meta">162 条</span></div><ul class="plain-list post-list"><li><span class="meta">2026-11-29 03:31</span> RT @SecRollins: 美国农业部 x 美国国家航空航天局
 🚜🌾🇺🇸🚀🛰️ https://t.co/hh6KEbWd5T<span class="meta"><a href="/macro/daily/2026/11/28#x-feed">日报 2026-11-28</a> · <a href="https://x.com/WhiteHouse/status/2126761002100457753" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-29 01:31</span> RT @FLOTUS: 培育未来账户 // 美国儿童高于政治
 
 数百万美国人生活在尚未承诺开设“培育未来账户”的州。（该账户是为寄养儿童设立的储蓄和投资账户。）
 
 所有共和党州长都已承诺支持。在“蓝色”州中，只有夏威夷州州长 Josh Green 和科罗拉多州州长 Jared Polis 两位民主党州长加入。
 
-寄养儿童的经济未来绝不应取决于地理位置或政治。美国的寄养儿童值得得到全部 50 位州长的支持。<span class="meta"><a href="/macro/daily/2026/11/28#x-feed">日报 2026-11-28</a> · <a href="https://x.com/WhiteHouse/status/2126730776901476605" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-29 01:16</span> 在这个小企业星期六，我们向全国36 million家小企业致敬，它们是创造就业和促进繁荣的支柱。
+寄养儿童的经济未来绝不应取决于地理位置或政治。<span class="meta"><a href="/macro/daily/2026/11/28#x-feed">日报 2026-11-28</a> · <a href="https://x.com/WhiteHouse/status/2126730776901476605" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-29 01:16</span> 在这个小企业星期六，我们向全国36 million家小企业致敬，它们是创造就业和促进繁荣的支柱。
 
 值此美国庆祝自由与自由企业精神250 years之际，特朗普政府为美国小企业取得了历史性胜利。🇺🇸 https://t.co/kBEZmA2jAU<span class="meta"><a href="/macro/daily/2026/11/28#x-feed">日报 2026-11-28</a> · <a href="https://x.com/WhiteHouse/status/2126726895324787134" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-29 01:10</span> RT @FBIDirectorKash: 又一名 FBI 十大通缉犯落网，被捕的十大通缉犯人数增至 11 人。
 
 在美国的协助下，墨西哥部队抓获了被称为“El Chapo Isidro”的 Fausto Isidro Meza-Flores。这名涉嫌贩毒集团头目被控向美国社区大量输送包括芬太尼在内的致命毒品。
 
-这是特朗普政府执政期间被抓获的第 11 名十大通缉犯。我们在墨西哥的执法合作伙伴以及所有参与此次行动的人员表现出色。
-
-在特朗普总统的领导下，FBI 将继续不懈追捕那些毒害我们社区、威胁美国人生命的罪犯和贩毒集团。
-
-正义必将找到你。
--DKP🇺🇸<span class="meta"><a href="/macro/daily/2026/11/28#x-feed">日报 2026-11-28</a> · <a href="https://x.com/WhiteHouse/status/2126725483354001461" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-29 01:10</span> RT @SBA_Kelly: 小企业星期六快乐！
+这是特朗普政府执政期间被抓获的第 11 名十大<span class="meta"><a href="/macro/daily/2026/11/28#x-feed">日报 2026-11-28</a> · <a href="https://x.com/WhiteHouse/status/2126725483354001461" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-29 01:10</span> RT @SBA_Kelly: 小企业星期六快乐！
 
 把美国放在第一位，首先要把主街放在第一位。在这个圣诞季，请到小商家购物，支持当地创造就业机会的人、创新者和冒险者，他们让我们的国家更加强大！https://t.co/zopsvVDrQQ<span class="meta"><a href="/macro/daily/2026/11/28#x-feed">日报 2026-11-28</a> · <a href="https://x.com/WhiteHouse/status/2126725463783673890" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-29 01:10</span> RT @SecDuffy: 最新消息：
 
@@ -50,28 +45,11 @@
 
 过去四天里，他们的尽职付出确保了 167,412 个航班安全运送各个家庭抵达目的地。
 
-尽管航班量创下纪录，而且遭遇了强风暴，平均延误时间仍保持在 30 分钟。
-
-天气仍是造成大多数延误的原因。从周二到周五，具体原因如下：
-
-45% 因恶劣天气
-35% 因航班流量
-9% 因跑道施工
-4% 因空中交通管制人员配备
-2% 因空中交通设备
-5% 为其他原因
-
-从本周日到周二，我们的空中交通将迎来又一个繁忙时段，每天航班超过 50,000 班。
-
-大家踏上返程时，请继续关注天气，并留意航空公司发布的最新消息。<span class="meta"><a href="/macro/daily/2026/11/28#x-feed">日报 2026-11-28</a> · <a href="https://x.com/WhiteHouse/status/2126725443122512305" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-29 00:11</span> RT @IAGovernor: 首批结果已经出炉，数据继续证明此次行动取得了成功。<span class="meta"><a href="/macro/daily/2026/11/28#x-feed">日报 2026-11-28</a> · <a href="https://x.com/WhiteHouse/status/2126710546787647682" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-29 00:10</span> 处方药价格降幅创60多年来最大，为美国家庭带来实实在在的减负，将患者放在首位。
+尽管航班量创下纪录，而且遭遇了强风暴，平均<span class="meta"><a href="/macro/daily/2026/11/28#x-feed">日报 2026-11-28</a> · <a href="https://x.com/WhiteHouse/status/2126725443122512305" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-29 00:11</span> RT @IAGovernor: 首批结果已经出炉，数据继续证明此次行动取得了成功。<span class="meta"><a href="/macro/daily/2026/11/28#x-feed">日报 2026-11-28</a> · <a href="https://x.com/WhiteHouse/status/2126710546787647682" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-29 00:10</span> 处方药价格降幅创60多年来最大，为美国家庭带来实实在在的减负，将患者放在首位。
 
 言出必行。🇺🇸 https://t.co/mWWqXUa4sq<span class="meta"><a href="/macro/daily/2026/11/28#x-feed">日报 2026-11-28</a> · <a href="https://x.com/WhiteHouse/status/2126710374833766755" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-28 21:34</span> RT @EPA: 🚨首批实验室检测结果已经出炉，表明 @USArmy 周三在爱荷华州米德尔敦的爱荷华陆军弹药厂进行的受控爆破，没有导致作为饮用水源的水体中铅含量升高。截至周五晚收到的数据，在爆破后采集的饮用水源样本中未检测出铅。
 
-这些新结果出炉前，EPA 的空气监测行动使用 Xact 空气监测系统，在受控爆破后的连续 30 小时内，测得空气中铅浓度均为 0.0 µg/m^3（也称零检出或未检出）。
-
-随着爆破前后采集的超过 3,200 份空气、土壤、灰尘和水样的实验室检测结果陆续快速出炉并得到验证，我们将在未来几天继续发布最新情况。我们刚收到的这些新数据正在上传至 https://t.co/FbjavC5z3V。
-
-有关此次公告的更多信息，以及我们采样工作和方法的最新情况，请见： https://t.co/SUtj5nn8Tl<span class="meta"><a href="/macro/daily/2026/11/28#x-feed">日报 2026-11-28</a> · <a href="https://x.com/WhiteHouse/status/2126670962888167678" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-28 07:02</span> “州长没有与家属会面，逐一审查这些案件……这是一个一刀切的决定……所以，如果没有特朗普总统，我们就不会在这里讨论这件事，我感谢他的领导。”——Jeremiah LaRue，加利福尼亚州锡斯基尤县现任治安官。https://t.co/obfh9YW5Tc<span class="meta"><a href="/macro/daily/2026/11/28#x-feed">日报 2026-11-28</a> · <a href="https://x.com/WhiteHouse/status/2126451658628772248" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-28 06:52</span> “Gavin Newsom想要为连环杀手撑腰……所以他正在将数百人——548人——的死刑减刑，这些人确实是有史以来最恶劣的人之一。”
+这些新结果出炉前，EPA 的空气监测行动使用 Xact 空气监测系统，在受控爆破后的连续 30 小时内，测得空气中铅浓度均为 0<span class="meta"><a href="/macro/daily/2026/11/28#x-feed">日报 2026-11-28</a> · <a href="https://x.com/WhiteHouse/status/2126670962888167678" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-28 07:02</span> “州长没有与家属会面，逐一审查这些案件……这是一个一刀切的决定……所以，如果没有特朗普总统，我们就不会在这里讨论这件事，我感谢他的领导。”——Jeremiah LaRue，加利福尼亚州锡斯基尤县现任治安官。https://t.co/obfh9YW5Tc<span class="meta"><a href="/macro/daily/2026/11/28#x-feed">日报 2026-11-28</a> · <a href="https://x.com/WhiteHouse/status/2126451658628772248" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-28 06:52</span> “Gavin Newsom想要为连环杀手撑腰……所以他正在将数百人——548人——的死刑减刑，这些人确实是有史以来最恶劣的人之一。”
 
 不要回避。受害者家属讲述了他们令人心碎的故事⬇️ https://t.co/UZSAk0968n<span class="meta"><a href="/macro/daily/2026/11/28#x-feed">日报 2026-11-28</a> · <a href="https://x.com/WhiteHouse/status/2126449108810387647" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-28 05:51</span> RT @FLOTUS: 我将继续致力于我的人道主义工作，帮助家庭团聚。每一名与父母团聚的孩子，都让我们离一个对所有人都更美好的世界更近一步。<span class="meta"><a href="/macro/daily/2026/11/28#x-feed">日报 2026-11-28</a> · <a href="https://x.com/WhiteHouse/status/2126433816248004768" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-28 04:11</span> RT @DHSgov：当美国人与亲人共度感恩节时，ICE 勇敢的工作人员冒着生命危险，逮捕那些令美国社区陷入恐惧的非法移民，其中包括恋童癖者、抢劫犯和毒贩。
 
@@ -90,11 +68,7 @@
 
 在这里，您可以挑选心仪的圣诞树和手工装饰品，还有时令农产品、手工奶酪、蜂蜜、果酱、烘焙食品以及美国牧场主提供的优质肉类。
 
-带上全家来欣赏现场圣诞颂歌，与高地牛近距离接触，参加饰品制作、脸部彩绘，领取赠品，还有更多精彩活动！
-
-我迫不及待想在那里见到大家！
-
-🔗 https://t.co/FTz2cBE17k<span class="meta"><a href="/macro/daily/2026/11/27#x-feed">日报 2026-11-27</a> · <a href="https://x.com/WhiteHouse/status/2126330878104404115" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-27 11:29</span> 总统唐纳德·J·特朗普和第一夫人梅拉尼娅·特朗普在感恩节致电驻扎在世界各地的美军。
+带上全家来欣赏现场<span class="meta"><a href="/macro/daily/2026/11/27#x-feed">日报 2026-11-27</a> · <a href="https://x.com/WhiteHouse/status/2126330878104404115" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-27 11:29</span> 总统唐纳德·J·特朗普和第一夫人梅拉尼娅·特朗普在感恩节致电驻扎在世界各地的美军。
 
 愿上帝保佑美国武装部队勇敢的男女军人，他们的牺牲让美国人民在整个节日期间平安无事。🇺🇸 https://t.co/HLwz9JKfU1<span class="meta"><a href="/macro/daily/2026/11/27#x-feed">日报 2026-11-27</a> · <a href="https://x.com/WhiteHouse/status/2126156447029375249" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-27 07:03</span> RT @RapidResponse47: .@POTUS 在 @RepLoisFrankel 和棕榈滩县委员会成员的陪同下，正式签署重大灾害声明。https://t.co/gGK1LtkRF0<span class="meta"><a href="/macro/daily/2026/11/27#x-feed">日报 2026-11-27</a> · <a href="https://x.com/WhiteHouse/status/2126089428053455100" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-27 07:02</span> RT @RapidResponse47: .@POTUS 和 @FLOTUS 致电 @USArmy 第7防空炮兵团第1营官兵：
 

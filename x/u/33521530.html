@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>swyx · AI 情报 · 信息情报站</title>
   <meta name="description" content="AI 情报 · 模型、产品、编程 Agent 与产业动态">
-  <script>try{var d=document.documentElement,t=localStorage.getItem("pn-theme")||"dark",l=localStorage.getItem("pn-lang"),c=localStorage.getItem("pn-cloud"),u=localStorage.getItem("pn-updown");if(t==="auto"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";d.setAttribute("data-theme-pref","auto")}d.setAttribute("data-theme",t==="light"?"light":"dark");d.setAttribute("data-updown",u==="us"?"us":"cn");d.setAttribute("data-lang-mode",l==="orig"?"orig":"zh");d.setAttribute("data-cloud-mode",c==="sorted"?"sorted":"organic")}catch(e){}</script>
+  <script>try{var d=document.documentElement,t=localStorage.getItem("pn-theme")||"dark",l=localStorage.getItem("pn-lang"),c=localStorage.getItem("pn-cloud"),u=localStorage.getItem("pn-updown"),w=localStorage.getItem("pn-wide");if(t==="auto"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";d.setAttribute("data-theme-pref","auto")}d.setAttribute("data-theme",t==="light"?"light":"dark");d.setAttribute("data-updown",u==="us"?"us":"cn");d.setAttribute("data-lang-mode",l==="orig"?"orig":"zh");d.setAttribute("data-cloud-mode",c==="sorted"?"sorted":"organic");if(w==="1")d.setAttribute("data-wide","1")}catch(e){}</script>
   <meta name="color-scheme" content="dark light">
   <link rel="stylesheet" href="/style.css">
 </head>
@@ -15,16 +15,16 @@
       <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">AI</span><span><b>信息情报站</b><small>AI 情报 · 按工作日整理</small></span></a>
       <nav class="domain-switch" aria-label="切换情报领域"><a href="/" class="is-active" aria-current="true" data-domain="ai">AI 情报</a><a href="/macro" data-domain="macro">全球宏观</a></nav>
       <nav class="nav" aria-label="主导航"><a href="/"><span class="l-zh" data-l="zh">首页</span><span class="l-orig" data-l="orig" lang="en">Home</span></a><a href="/archive">归档</a><a href="/changes">变化追踪</a><a href="/sources">信息源</a><a href="/x" class="is-active" aria-current="page">X 博主墙</a><a href="/talks">访谈与讲座</a><a href="/catalog/products">资料库</a></nav>
-      <div class="hdr-tools"><button type="button" class="search-btn" data-search-open aria-label="搜索全站（⌘K / Ctrl+K）"><span aria-hidden="true">⌕</span><span class="sb-label">搜索</span><kbd>⌘K</kbd></button>
+      <div class="hdr-tools"><button type="button" class="wide-btn" data-wide-toggle aria-pressed="false">宽屏</button><button type="button" class="search-btn" data-search-open aria-label="搜索全站（⌘K / Ctrl+K）"><span aria-hidden="true">⌕</span><span class="sb-label">搜索</span><kbd>⌘K</kbd></button>
       <button type="button" class="icon-btn lang-btn" data-lang-toggle aria-label="当前：中文，点击切换为原文" title="当前：中文（点击切换为原文）"><span class="li-zh"><svg viewBox="0 0 30 30" aria-hidden="true"><defs><clipPath id="fc"><circle cx="15" cy="15" r="15"/></clipPath></defs><g clip-path="url(#fc)"><rect width="45" height="30" x="-4" fill="#de2910"/><polygon fill="#ffde00" points="8,4.2 9.4,8.6 14,8.6 10.3,11.3 11.7,15.7 8,13 4.3,15.7 5.7,11.3 2,8.6 6.6,8.6"/><g fill="#ffde00"><circle cx="16" cy="4.5" r="1.1"/><circle cx="18.6" cy="7.6" r="1.1"/><circle cx="18.6" cy="11.6" r="1.1"/><circle cx="16" cy="14.6" r="1.1"/></g></g></svg></span><span class="li-orig"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span></button><button type="button" class="icon-btn gear-btn" data-settings-open aria-label="设置：主题、涨跌颜色、默认语言" title="设置"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
     </div>
     
   </header>
   <main class="main"><div class="wrap">
 <nav class="crumbs" aria-label="面包屑"><a href="/">AI 情报</a><span aria-hidden="true">›</span><a href="/x">X 博主墙</a><span aria-hidden="true">›</span><span aria-current="page">swyx</span></nav>
-<header class="page-hero"><div><p class="kicker"><a href="/x">X 博主墙</a></p><h1><span class="xwall-avatar"><img src="https://pbs.twimg.com/profile_images/2073162797354217472/hNny55eF_normal.jpg" alt="" onerror="this.remove()"><span class="xwall-fallback" aria-hidden="true">S</span></span> swyx</h1><p class="lede"><a href="https://x.com/swyx" rel="noopener noreferrer" target="_blank">@swyx</a> · 个人 · AI</p><p><span class="tag">资料依据：公开简介</span> 个人账号：简介列出与 smol.ai、Cognition、Temporal、AI Engineer、Latent Space 等的关联，侧重 AI 工程社区与内容。</p><p class="meta">核对于 2026-11-21。资料依据：公开简介，不是独立职业认证。</p></div></header><section class="section"><div class="section-head"><h2>已收录的帖子</h2><span class="meta">189 条</span></div><ul class="plain-list"><li><span class="meta">2026-11-29 03:24</span> gmailmcp
+<header class="page-hero"><div><p class="kicker"><a href="/x">X 博主墙</a></p><h1><span class="xwall-avatar"><img src="https://pbs.twimg.com/profile_images/2073162797354217472/hNny55eF_normal.jpg" alt="" onerror="this.remove()"><span class="xwall-fallback" aria-hidden="true">S</span></span> swyx</h1><p class="lede"><a href="https://x.com/swyx" rel="noopener noreferrer" target="_blank">@swyx</a> · 个人 · AI</p><p><span class="tag">资料依据：公开简介</span> 个人账号：简介列出与 smol.ai、Cognition、Temporal、AI Engineer、Latent Space 等的关联，侧重 AI 工程社区与内容。</p><p class="meta">核对于 2026-11-21。资料依据：公开简介，不是独立职业认证。</p></div></header><section class="section"><div class="section-head"><h2>已收录的帖子</h2><span class="meta">189 条</span></div><ul class="plain-list post-list"><li><span class="meta">2026-11-29 03:24</span> gmailmcp
 
-https://t.co/xd9SfQ2rPf<span class="meta"><a href="/daily/2026/11/28#x-feed">日报 2026-11-28</a> · <a href="https://x.com/swyx/status/2126759034552533027" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-29 01:20</span> Why labs DON&#x27;T usually have an exclusivity clause when buying data from rl env vendors — big surprise moment for me personally chatting with @gabegreenberg https://t.co/eWwNJ73pYB <span class="meta"><a href="/daily/2026/11/28#x-feed">日报 2026-11-28</a> · <a href="https://x.com/swyx/status/2126727822316376312" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-28 22:31</span> @morqon 我理解大家反对从经过聊天调优的模型推断 pplx，但我认为这取决于 pplx 测试集——如果在相当广泛的领域上进行测试，我的怀疑会少一些。当然，aidan 的测试会给出确切结论。<span class="meta"><a href="/daily/2026/11/28#x-feed">日报 2026-11-28</a> · <a href="https://x.com/swyx/status/2126685321060614308" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-28 19:44</span> 关于“开放模型正在追赶闭源模型”，有很多不真诚的说法和一厢情愿的想法。最近还听说，几个顶尖开放模型都针对基准测试刷过分（在任何私有评测中排名都低得多）。
+https://t.co/xd9SfQ2rPf<span class="meta"><a href="/daily/2026/11/28#x-feed">日报 2026-11-28</a> · <a href="https://x.com/swyx/status/2126759034552533027" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-29 01:20</span> 为什么实验室从 RL 环境供应商处购买数据时通常不要求独占条款——和 @gabegreenberg 聊到这点时，我个人感到非常惊讶。https://t.co/eWwNJ73pYB https://t.co/Glx3keASeP<span class="meta"><a href="/daily/2026/11/28#x-feed">日报 2026-11-28</a> · <a href="https://x.com/swyx/status/2126727822316376312" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-28 22:31</span> @morqon 我理解大家反对从经过聊天调优的模型推断 pplx，但我认为这取决于 pplx 测试集——如果在相当广泛的领域上进行测试，我的怀疑会少一些。当然，aidan 的测试会给出确切结论。<span class="meta"><a href="/daily/2026/11/28#x-feed">日报 2026-11-28</a> · <a href="https://x.com/swyx/status/2126685321060614308" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-28 19:44</span> 关于“开放模型正在追赶闭源模型”，有很多不真诚的说法和一厢情愿的想法。最近还听说，几个顶尖开放模型都针对基准测试刷过分（在任何私有评测中排名都低得多）。
 
 这个预训练 pplx 估算可能更能反映实际情况，至少从预训练的角度来看是这样 https://t.co/7LEQjNNnFS https://t.co/h6NqTBcGjr<span class="meta"><a href="/daily/2026/11/28#x-feed">日报 2026-11-28</a> · <a href="https://x.com/swyx/status/2126643285443919993" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-28 19:29</span> 关于“开放模型正在追赶闭源模型”，有很多不真诚的说法和一厢情愿的想法。最近还听说，几个顶尖开放模型都针对基准测试刷过分（在任何私有评测中排名都低得多）。
 
@@ -48,35 +48,7 @@ https://t.co/xd9SfQ2rPf<span class="meta"><a href="/daily/2026/11/28#x-feed">日
 
 我们讨论了：
 ⚬ 为什么 Clay 的销售线索资格评估已经达到饱和状态一年了
-⚬ 如何用大约 $1,500 为 Clay 数据集中的全部 40M 家公司评分
-⚬ 为什么 Clay 不希望自家智能体胜过 Clay + @claudeai Code
-⚬ 为什么 Clay 用户讨厌模型选择器
-⚬ @OpenAI 如何在距离发布仅剩 2 天时取消了 Clay 的 ChatGPT Apps 发布——此前 Clay 已为此投入了 25% 的资源
-……还有很多很多内容。
-
-希望大家喜欢！
-
-时间戳
-0:00 开场
-0:55 认识 Clay 的 AI 负责人 Jeff Barg
-3:27 GTM 工程师到底是做什么的
-8:21 在 Clay 只有 5 人时将 Avenue 卖给 Clay
-16:10 一家以 AI 为先、却没有人专门负责 AI 的公司
-18:45 Claygents 与 Sculptor
-24:49 为什么 Clay 围绕编程智能体重建了自己的智能体
-27:48 后训练和开放权重模型何时能带来回报
-30:35 用 $1,500 评估全球每家公司的潜在客户资格
-32:40 哪些地方仍然需要前沿智能
-34:16 为什么用户讨厌模型选择器
-37:09 Clay 如何评估自己的智能体
-42:15 不用 Temporal，也不用 LangGraph：Clay 自己搭建的技术栈
-45:44 智能体规模扩大后，哪些环节出了问题
-48:26 为什么 Clay 的智能体不应该胜过 Clay + Claude Code
-54:26 OpenAI 在发布前两天取消了 Clay 的发布
-1:00:11 工作流：从遭到用户抵制到由智能体构建
-1:09:59 为什么智能体仍然无法调试自己的执行轨迹
-
-链接在评论区。<span class="meta"><a href="/daily/2026/11/26#x-feed">日报 2026-11-26</a> · <a href="https://x.com/swyx/status/2126043697385218520" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-27 02:17</span> @firenoaa @lulumeservey 认真的？@ericciarla 这个 firecrawl 机器人回复是怎么回事？<span class="meta"><a href="/daily/2026/11/26#x-feed">日报 2026-11-26</a> · <a href="https://x.com/swyx/status/2126017567827570718" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-27 01:31</span> @srinathkrishna @namespacelabs @20thr @southpolesteve 这是个合理的问题，我今天也在问自己。
+⚬ 如何用大约 $1,500 为 Clay 数据集中的全部 40M 家公司评分<span class="meta"><a href="/daily/2026/11/26#x-feed">日报 2026-11-26</a> · <a href="https://x.com/swyx/status/2126043697385218520" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-27 02:17</span> @firenoaa @lulumeservey 认真的？@ericciarla 这个 firecrawl 机器人回复是怎么回事？<span class="meta"><a href="/daily/2026/11/26#x-feed">日报 2026-11-26</a> · <a href="https://x.com/swyx/status/2126017567827570718" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-27 01:31</span> @srinathkrishna @namespacelabs @20thr @southpolesteve 这是个合理的问题，我今天也在问自己。
 
 默认答案是“只是试试看”——forge 是个可以随便折腾坏的玩具，所以我想试什么就试什么，哈哈。另外也听到过各种关于 cf 容器不好用的抱怨，所以想亲自看看。
 

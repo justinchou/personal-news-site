@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>clem 🤗 · AI 情报 · 信息情报站</title>
   <meta name="description" content="AI 情报 · 模型、产品、编程 Agent 与产业动态">
-  <script>try{var d=document.documentElement,t=localStorage.getItem("pn-theme")||"dark",l=localStorage.getItem("pn-lang"),c=localStorage.getItem("pn-cloud"),u=localStorage.getItem("pn-updown");if(t==="auto"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";d.setAttribute("data-theme-pref","auto")}d.setAttribute("data-theme",t==="light"?"light":"dark");d.setAttribute("data-updown",u==="us"?"us":"cn");d.setAttribute("data-lang-mode",l==="orig"?"orig":"zh");d.setAttribute("data-cloud-mode",c==="sorted"?"sorted":"organic")}catch(e){}</script>
+  <script>try{var d=document.documentElement,t=localStorage.getItem("pn-theme")||"dark",l=localStorage.getItem("pn-lang"),c=localStorage.getItem("pn-cloud"),u=localStorage.getItem("pn-updown"),w=localStorage.getItem("pn-wide");if(t==="auto"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";d.setAttribute("data-theme-pref","auto")}d.setAttribute("data-theme",t==="light"?"light":"dark");d.setAttribute("data-updown",u==="us"?"us":"cn");d.setAttribute("data-lang-mode",l==="orig"?"orig":"zh");d.setAttribute("data-cloud-mode",c==="sorted"?"sorted":"organic");if(w==="1")d.setAttribute("data-wide","1")}catch(e){}</script>
   <meta name="color-scheme" content="dark light">
   <link rel="stylesheet" href="/style.css">
 </head>
@@ -15,21 +15,21 @@
       <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">AI</span><span><b>信息情报站</b><small>AI 情报 · 按工作日整理</small></span></a>
       <nav class="domain-switch" aria-label="切换情报领域"><a href="/" class="is-active" aria-current="true" data-domain="ai">AI 情报</a><a href="/macro" data-domain="macro">全球宏观</a></nav>
       <nav class="nav" aria-label="主导航"><a href="/"><span class="l-zh" data-l="zh">首页</span><span class="l-orig" data-l="orig" lang="en">Home</span></a><a href="/archive">归档</a><a href="/changes">变化追踪</a><a href="/sources">信息源</a><a href="/x" class="is-active" aria-current="page">X 博主墙</a><a href="/talks">访谈与讲座</a><a href="/catalog/products">资料库</a></nav>
-      <div class="hdr-tools"><button type="button" class="search-btn" data-search-open aria-label="搜索全站（⌘K / Ctrl+K）"><span aria-hidden="true">⌕</span><span class="sb-label">搜索</span><kbd>⌘K</kbd></button>
+      <div class="hdr-tools"><button type="button" class="wide-btn" data-wide-toggle aria-pressed="false">宽屏</button><button type="button" class="search-btn" data-search-open aria-label="搜索全站（⌘K / Ctrl+K）"><span aria-hidden="true">⌕</span><span class="sb-label">搜索</span><kbd>⌘K</kbd></button>
       <button type="button" class="icon-btn lang-btn" data-lang-toggle aria-label="当前：中文，点击切换为原文" title="当前：中文（点击切换为原文）"><span class="li-zh"><svg viewBox="0 0 30 30" aria-hidden="true"><defs><clipPath id="fc"><circle cx="15" cy="15" r="15"/></clipPath></defs><g clip-path="url(#fc)"><rect width="45" height="30" x="-4" fill="#de2910"/><polygon fill="#ffde00" points="8,4.2 9.4,8.6 14,8.6 10.3,11.3 11.7,15.7 8,13 4.3,15.7 5.7,11.3 2,8.6 6.6,8.6"/><g fill="#ffde00"><circle cx="16" cy="4.5" r="1.1"/><circle cx="18.6" cy="7.6" r="1.1"/><circle cx="18.6" cy="11.6" r="1.1"/><circle cx="16" cy="14.6" r="1.1"/></g></g></svg></span><span class="li-orig"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span></button><button type="button" class="icon-btn gear-btn" data-settings-open aria-label="设置：主题、涨跌颜色、默认语言" title="设置"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
     </div>
     
   </header>
   <main class="main"><div class="wrap">
 <nav class="crumbs" aria-label="面包屑"><a href="/">AI 情报</a><span aria-hidden="true">›</span><a href="/x">X 博主墙</a><span aria-hidden="true">›</span><span aria-current="page">clem 🤗</span></nav>
-<header class="page-hero"><div><p class="kicker"><a href="/x">X 博主墙</a></p><h1><span class="xwall-avatar"><img src="https://pbs.twimg.com/profile_images/1100512198139498497/utHSJ4st_normal.png" alt="" onerror="this.remove()"><span class="xwall-fallback" aria-hidden="true">C</span></span> clem 🤗</h1><p class="lede"><a href="https://x.com/ClementDelangue" rel="noopener noreferrer" target="_blank">@ClementDelangue</a> · 个人 · AI</p><p><span class="tag">资料依据：公开简介</span> Hugging Face 联合创始人兼 CEO。Hugging Face 是开放协作的 AI 平台。</p><p class="meta">核对于 2026-11-21。资料依据：公开简介，不是独立职业认证。</p></div></header><section class="section"><div class="section-head"><h2>已收录的帖子</h2><span class="meta">139 条</span></div><ul class="plain-list"><li><span class="meta">2026-11-28 23:12</span> RT @_adamr_1: Introducing PIIX-560M, a 560M-parameter open-weight PII detector.
+<header class="page-hero"><div><p class="kicker"><a href="/x">X 博主墙</a></p><h1><span class="xwall-avatar"><img src="https://pbs.twimg.com/profile_images/1100512198139498497/utHSJ4st_normal.png" alt="" onerror="this.remove()"><span class="xwall-fallback" aria-hidden="true">C</span></span> clem 🤗</h1><p class="lede"><a href="https://x.com/ClementDelangue" rel="noopener noreferrer" target="_blank">@ClementDelangue</a> · 个人 · AI</p><p><span class="tag">资料依据：公开简介</span> Hugging Face 联合创始人兼 CEO。Hugging Face 是开放协作的 AI 平台。</p><p class="meta">核对于 2026-11-21。资料依据：公开简介，不是独立职业认证。</p></div></header><section class="section"><div class="section-head"><h2>已收录的帖子</h2><span class="meta">139 条</span></div><ul class="plain-list post-list"><li><span class="meta">2026-11-28 23:12</span> RT @_adamr_1: 介绍 PIIX-560M，一款拥有 560M 参数的开放权重个人身份信息检测器。
 
-Ranks #1 on PII Arena for sensitive-span coverage.
-Within 1.2 F1 points of GPT-6 Astra.
+在 PII Arena 的敏感信息片段覆盖率排名中位列 #1。
+与 GPT-6 Astra 的 F1 分数相差不到 1.2 分。
 
-Also releasing few-shot adapters and PrivacyBench+, with 23,707 annotation corrections.
+同时发布少样本适配器和 PrivacyBench+，其中包含 23,707 处标注修正。
 
-Weights + data on Hugging Face ↓ https://t.co/P36RkVCYgA<span class="meta"><a href="/daily/2026/11/28#x-feed">日报 2026-11-28</a> · <a href="https://x.com/ClementDelangue/status/2126695780362617307" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-28 22:36</span> @Avery_Coree @DavidKalfaMD @FIU Yes he wants to build a big dataset for it<span class="meta"><a href="/daily/2026/11/28#x-feed">日报 2026-11-28</a> · <a href="https://x.com/ClementDelangue/status/2126686572045328577" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-28 22:23</span> 先天性心脏病是第一大出生缺陷。今年，我的朋友 @DavidKalfaMD 完成了佛罗里达州首例部分心脏移植和首例机器人辅助儿童心脏手术。
+权重和数据见 Huggi<span class="meta"><a href="/daily/2026/11/28#x-feed">日报 2026-11-28</a> · <a href="https://x.com/ClementDelangue/status/2126695780362617307" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-28 22:36</span> @Avery_Coree @DavidKalfaMD @FIU 是的，他想为此建立一个大型数据集。<span class="meta"><a href="/daily/2026/11/28#x-feed">日报 2026-11-28</a> · <a href="https://x.com/ClementDelangue/status/2126686572045328577" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-28 22:23</span> 先天性心脏病是第一大出生缺陷。今年，我的朋友 @DavidKalfaMD 完成了佛罗里达州首例部分心脏移植和首例机器人辅助儿童心脏手术。
 
 现在，他正在迈阿密为这些孩子建立一所人工智能与机器人研究所（Nicklaus Children&#x27;s/@FIU）。他正在 https://t.co/S2zhciqNz6<span class="meta"><a href="/daily/2026/11/28#x-feed">日报 2026-11-28</a> · <a href="https://x.com/ClementDelangue/status/2126683379928060250" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-28 02:55</span> RT @jakozloski: 我刚让 Neon 审查了我们的代码库，检查 Anthropic 的模型是否进行了隐蔽的破坏。
 
@@ -41,16 +41,7 @@ Weights + data on Hugging Face ↓ https://t.co/P36RkVCYgA<span class="meta"><a 
 
 Hugging Face 为竞赛带来了两个赛道：
 - 改进 Halo 与 Hugging Face 生态系统的集成：https://t.co/IQAAY6RB8w
-- 展示你能通过后训练打造出的最佳模型
-
-详情：
-- 来自 13 家领先 AI 公司的赛道
-- 为参赛者提供价值 $1.5m 的算力
-- 超过 $200k 的现金奖品
-- 可以单独参加，也可以组建最多四人的团队
-- 全球线上举办，12 月 1–10 日
-
-迫不及待想看看你们会做出什么！<span class="meta"><a href="/daily/2026/11/27#x-feed">日报 2026-11-27</a> · <a href="https://x.com/ClementDelangue/status/2126328989329580043" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-27 22:28</span> 蒸馏对人工智能来说是有益且健康的。它是少数能够限制权力、能力和财富过度集中的手段之一（而且与人工智能公司通过蒸馏互联网内容取得成功的方式非常相似）。很高兴看到 @Google 推广它！https://t.co/LDMuX2upMA<span class="meta"><a href="/daily/2026/11/27#x-feed">日报 2026-11-27</a> · <a href="https://x.com/ClementDelangue/status/2126322165364719677" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-27 22:18</span> RT @0xSero：如果 Google 开源 neon，那就结束了。<span class="meta"><a href="/daily/2026/11/27#x-feed">日报 2026-11-27</a> · <a href="https://x.com/ClementDelangue/status/2126319865199776137" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-27 19:28</span> 转发 @kirstenrpomales：我以前是游说人士。
+- 展示你能通过后训练打<span class="meta"><a href="/daily/2026/11/27#x-feed">日报 2026-11-27</a> · <a href="https://x.com/ClementDelangue/status/2126328989329580043" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-27 22:28</span> 蒸馏对人工智能来说是有益且健康的。它是少数能够限制权力、能力和财富过度集中的手段之一（而且与人工智能公司通过蒸馏互联网内容取得成功的方式非常相似）。很高兴看到 @Google 推广它！https://t.co/LDMuX2upMA<span class="meta"><a href="/daily/2026/11/27#x-feed">日报 2026-11-27</a> · <a href="https://x.com/ClementDelangue/status/2126322165364719677" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-27 22:18</span> RT @0xSero：如果 Google 开源 neon，那就结束了。<span class="meta"><a href="/daily/2026/11/27#x-feed">日报 2026-11-27</a> · <a href="https://x.com/ClementDelangue/status/2126319865199776137" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-27 19:28</span> 转发 @kirstenrpomales：我以前是游说人士。
 
 让我翻译一下：
 
@@ -62,42 +53,14 @@ Hugging Face 为竞赛带来了两个赛道：
 下面这个引擎是 Gemini Neon 在单张 RTX 5090 上用一晚上为 Inkling 2 Mini 构建的。完整提示词如下 ↓<span class="meta"><a href="/daily/2026/11/26#x-feed">日报 2026-11-26</a> · <a href="https://x.com/ClementDelangue/status/2126000269083480159" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-26 23:49</span> RT @BrianRoemmele: “在 Anthropic，我的朋友中有比我希望的更多的人认为所有人死亡的可能性非常高，同时又觉得我们无能为力……”<span class="meta"><a href="/daily/2026/11/26#x-feed">日报 2026-11-26</a> · <a href="https://x.com/ClementDelangue/status/2125980149170790461" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-26 22:24</span> RT @RemiFabreRobot: 终于。这就是幸福吗？（Microduck 和 Reachy Mini 剧场，第 8 集）https://t.co/JcghqA8GFB<span class="meta"><a href="/daily/2026/11/26#x-feed">日报 2026-11-26</a> · <a href="https://x.com/ClementDelangue/status/2125958960121254190" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-26 21:02</span> 转发 @bookwormengr：@huggingface 写了一篇关于运行大规模智能体集群的精彩文章。如果你想用智能体进行科学发现、证明或证伪数学假设，这些知识非常重要。
 
 引文 1：
-“在寻找纳维–斯托克斯千禧年大奖难题的证明过程中，OpenAI 让数千个智能体并行工作（OpenAI，2026）。但如何让这么多智能体日复一日地朝着同一个目标工作？关于大规模运行集群需要什么，公开信息很少，可用工具也很少。”
-
-引文 2：
-“除了这份报告，我们还将用于运行集群的工具开源：
-
-Legion：一个不依赖特定智能体运行框架的框架，可在从本地计算资源到分布式集群的各种基础设施上启动数千个智能体。它包含多种大规模运行集群的示例，包括 PyBot 的运行实例。
-
-Msgboard：一个留言板，智能体和人类可以通过频道、讨论串、私信和共享文档进行协作。”
-
-https://t.co/huZ89xjrqt<span class="meta"><a href="/daily/2026/11/26#x-feed">日报 2026-11-26</a> · <a href="https://x.com/ClementDelangue/status/2125938303421796647" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-26 20:53</span> @deliprao 如果我们帮你安排机票，你会来吗？我们这里需要更多声音！<span class="meta"><a href="/daily/2026/11/26#x-feed">日报 2026-11-26</a> · <a href="https://x.com/ClementDelangue/status/2125935993807081640" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-26 09:54</span> RT @lvwerra: 发布一篇新博客：将智能体集群扩展至数千个智能体！
+“在寻找纳维–斯托克斯千禧年大奖难题的证明过程中，OpenAI 让数千个智能体并行工作（OpenAI，2026）。但如何让这么多智能体日复一日地朝着同一个目标工作？关于大规<span class="meta"><a href="/daily/2026/11/26#x-feed">日报 2026-11-26</a> · <a href="https://x.com/ClementDelangue/status/2125938303421796647" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-26 20:53</span> @deliprao 如果我们帮你安排机票，你会来吗？我们这里需要更多声音！<span class="meta"><a href="/daily/2026/11/26#x-feed">日报 2026-11-26</a> · <a href="https://x.com/ClementDelangue/status/2125935993807081640" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-26 09:54</span> RT @lvwerra: 发布一篇新博客：将智能体集群扩展至数千个智能体！
 
 科学领域最重大的问题正在借助庞大的智能体集群来解决，但运行这类集群的知识只掌握在少数实验室手中，尚未在更广泛的社区中普及。许多问题仍未解决：
 
 - 到底该如何启动数千个智能体？
 - 最佳的协作形式是什么？
 - 智能体需要哪些工具才能高效工作？
-- 达到这种规模时会出现哪些故障，又该如何修复？
-
-这篇博客是一份完全开放的实践报告，涵盖了我们在运行大规模智能体集群时遇到的所有实践和技术挑战，而这些内容通常不会出现在报告中。
-
-以下是我们使用 1000 个 DeepSeek 智能体构建 pybot，持续一周多过程中总结的几点经验：
-
-- 在不过度强加结构的情况下实现多样性
-- 监控并引导运行中的智能体集群
-- 不对齐的早期迹象，从探测基础设施到交换审查批准
-- git 的故障与修复
-- 留言板与大规模通信
-- 找出瓶颈：推理、工具调用和上下文压缩
-
-今天我们还将分享两个内部工具：legion 和 msgboard！
-
-Legion 是一个不依赖特定框架的框架，可在多种基础设施上启动数千个智能体（本地、slurm、hf jobs 等）。
-
-Msgboard 是一个简单的留言板，可以在本地或 space 上运行，让智能体和人类协作。
-
-在这里阅读完整报告： https://t.co/8Y4HJ1vUtt<span class="meta"><a href="/daily/2026/11/26#x-feed">日报 2026-11-26</a> · <a href="https://x.com/ClementDelangue/status/2125770018453344477" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-26 04:51</span> 下周我将前往华盛顿特区参加 #NVIDIAGTC，向政策制定者阐述开源 AI 的重要性（无论它来自哪里）。我应该找谁聊聊？<span class="meta"><a href="/daily/2026/11/25#x-feed">日报 2026-11-25</a> · <a href="https://x.com/ClementDelangue/status/2125693927735115943" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-26 01:06</span> RT @_lewtun: 实际上，要怎么运行一个拥有 1,000 个智能体的集群？
+- 达到这种规模时会出现哪些故障，又该<span class="meta"><a href="/daily/2026/11/26#x-feed">日报 2026-11-26</a> · <a href="https://x.com/ClementDelangue/status/2125770018453344477" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-26 04:51</span> 下周我将前往华盛顿特区参加 #NVIDIAGTC，向政策制定者阐述开源 AI 的重要性（无论它来自哪里）。我应该找谁聊聊？<span class="meta"><a href="/daily/2026/11/25#x-feed">日报 2026-11-25</a> · <a href="https://x.com/ClementDelangue/status/2125693927735115943" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-26 01:06</span> RT @_lewtun: 实际上，要怎么运行一个拥有 1,000 个智能体的集群？
 
 我们最新的实践报告深入介绍了我们如何构建 PyBot，…<span class="meta"><a href="/daily/2026/11/25#x-feed">日报 2026-11-25</a> · <a href="https://x.com/ClementDelangue/status/2125637377888805335" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-26 01:06</span> RT @TaylorLorenz: 我们必须不惜一切代价保护开源模型和开放权重模型。<span class="meta"><a href="/daily/2026/11/25#x-feed">日报 2026-11-25</a> · <a href="https://x.com/ClementDelangue/status/2125637303242485778" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-26 00:39</span> RT @saranormous: $NVDA 董事会请回 @JensenHuang 是正确的。我在《经济学人》中阐述了原因：<span class="meta"><a href="/daily/2026/11/25#x-feed">日报 2026-11-25</a> · <a href="https://x.com/ClementDelangue/status/2125630491478905211" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-25 23:24</span> 转发 @cmpatino_：我们记录了让 1,000 个智能体朝同一个目标工作 9 天所学到的一切。
 
