@@ -1035,13 +1035,21 @@ html:not(.js) .nav-group:focus-within .nav-menu { display: grid; gap: 2px; }
   html[data-wide="1"] .daily-hero .daily-lede { grid-column: 1 / -1; grid-row: 3; }
   html[data-wide="1"] .must .hero.hero-stack {
     display: grid; grid-template-columns: minmax(0, 62%) minmax(16rem, 1fr);
-    gap: .85rem 1rem; align-items: start;
+    gap: .85rem 1rem; align-items: stretch;
   }
-  html[data-wide="1"] .must .hero.hero-stack > .item-card.is-lead { margin-bottom: 0; }
-  html[data-wide="1"] .must .hero-rest { flex-direction: column; }
-  html[data-wide="1"] .must .hero-col { display: contents; }
-  html[data-wide="1"] .must .hero-more { grid-column: 1 / -1; margin-top: 0; grid-template-columns: 1fr 1fr; }
+  html[data-wide="1"] .must .hero.hero-stack > .item-card.is-lead { grid-column: 1; grid-row: 1; margin-bottom: 0; height: auto; align-self: stretch; }
+  html[data-wide="1"] .must .hero-rest {
+    display: flex; flex-direction: column; grid-column: 2; grid-row: 1; margin: 0; align-self: stretch;
+  }
+  html[data-wide="1"] .must .hero-rest > .hero-col { display: flex; flex-direction: column; flex: 1; }
+  html[data-wide="1"] .must .hero-rest .item-card { flex: 1 1 auto; }
+  html[data-wide="1"] .must .hero-more { display: grid; grid-column: 1 / -1; margin-top: 0; }
+  html[data-wide="1"] .must .hero-flow { display: contents; }
+  html[data-wide="1"] .must .hero-flow .item-card { display: block; width: auto; margin: 0; }
   html[data-wide="1"] .must .hero-more.n1 { grid-template-columns: 1fr; }
+  html[data-wide="1"] .must .hero-more.n2,
+  html[data-wide="1"] .must .hero-more.n4 { grid-template-columns: 1fr 1fr; }
+  html[data-wide="1"] .must .hero-more.n3 { grid-template-columns: 1fr 1fr 1fr; }
   html[data-wide="1"] .must .hero-more.n1 h3,
   html[data-wide="1"] .must .hero-more.n1 .summary { max-width: 46rem; }
   html[data-wide="1"] .daily-main > .section:has(> .feature-grid.n1 + .item-rows) {
@@ -1316,10 +1324,18 @@ button.mc-d.is-sel { background: var(--accent); color: #fff; opacity: 1; } butto
 .hero-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: .9rem; }
 .hero-rest.is-single .hero-col { flex-basis: 100%; }
 .hero-more { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; margin-top: .9rem; }
+/* Standard width: lead stays full width. Every side card shares two columns. */
+.must .hero-flow { column-count: 2; column-gap: .9rem; }
+.must .hero-flow.n1 { column-count: 1; }
+.must .hero-flow .hero-rest,
+.must .hero-flow .hero-col,
+.must .hero-flow .hero-more { display: contents; }
+.must .hero-flow .item-card { break-inside: avoid; display: inline-block; width: 100%; margin: 0 0 .9rem; }
 @media (max-width: 900px) {
   .hero-rest { flex-direction: column; align-items: stretch; }
   .hero-col { display: contents; }
   .hero-more { grid-template-columns: 1fr; }
+  .must .hero-flow { column-count: 1; }
 }
 /* round 21: macro 今日 uses the shared daily header; small meta line under the date */
 .daily-hero .daily-lede { font-size: .82rem; color: var(--muted); max-width: none; margin: .45rem 0 0; }
