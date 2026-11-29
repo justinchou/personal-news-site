@@ -529,7 +529,7 @@ table.table { width: 100%; border-collapse: collapse; background: var(--card); f
   .filters, .chip-bar { top: calc(var(--header-h) + .35rem); }
 }
 @media (max-width: 900px) {
-  :root { --header-h: 9.6rem; }
+  :root { --header-h: 7.4rem; }
   .daily-layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .daily-main { min-width: 0; }
   .header { padding-bottom: .2rem; }
@@ -738,8 +738,7 @@ body[data-domain="security"] { --accent: #22c55e; --accent-ink: #052e16; }
 [data-theme="light"] body[data-domain="security"] { --accent: #166534; --accent-ink: #fff; }
 @media (max-width: 900px) {
   .header-inner { flex-wrap: wrap; row-gap: .45rem; }
-  .domain-switch { order: 3; }
-  .nav { order: 4; flex-basis: 100%; margin-left: 0; }
+  .nav { order: 3; flex-basis: 100%; margin-left: 0; }
 }
 
 /* ===== macro: indicator cards ===== */
@@ -865,6 +864,15 @@ section h3 { margin-top: 1rem; }
 }
 /* nav: 归档 merges 日报 / 周报 / 月报; 全球 is a dropdown, so both domains fit one row at >=1080px */
 .nav { overflow: visible; flex-wrap: wrap; align-items: center; }
+@media (max-width: 1080px) {
+  .nav { flex-wrap: nowrap; overflow-x: auto; }
+  .domain-switch a { padding: .22rem .48rem; }
+  .header-inner { column-gap: .2rem; }
+}
+@media (max-width: 420px) {
+  .domain-switch a { padding: .2rem .32rem; font-size: .76rem; }
+  .header-inner { column-gap: .15rem; }
+}
 .nav-group { position: relative; }
 .nav-group-btn { position: relative; display: inline-flex; align-items: center; gap: .25rem; border: 0; background: none; font: inherit; color: var(--muted); font-size: .92rem;
   padding: .42rem .8rem; border-radius: 999px; cursor: pointer; white-space: nowrap; transition: color .15s, background .15s; }
