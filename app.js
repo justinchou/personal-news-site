@@ -5,10 +5,19 @@
   const ls = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } },
                set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
   const mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
+  const syncFavicon = () => {
+    const theme = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+    const domain = document.body && document.body.getAttribute("data-domain") === "macro" ? "macro" : "ai";
+    const icon = document.querySelector('link[rel="icon"]');
+    const apple = document.querySelector('link[rel="apple-touch-icon"]');
+    if (icon) icon.href = "/favicon-" + domain + "-" + theme + ".svg";
+    if (apple) apple.href = "/apple-touch-" + domain + "-" + theme + ".png";
+  };
   const applyTheme = (pref) => {
     const t = pref === "auto" ? (mq && mq.matches ? "light" : "dark") : (pref === "light" ? "light" : "dark");
     root.setAttribute("data-theme", t);
     if (pref === "auto") root.setAttribute("data-theme-pref", "auto"); else root.removeAttribute("data-theme-pref");
+    syncFavicon();
   };
   applyTheme(ls.get("pn-theme") || "dark");
   if (mq) (mq.addEventListener ? mq.addEventListener("change", () => { if ((ls.get("pn-theme") || "dark") === "auto") applyTheme("auto"); })

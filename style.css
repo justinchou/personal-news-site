@@ -79,8 +79,8 @@ ul, ol { margin: .4rem 0; padding-left: 1.2rem; }
 .header-inner { display: flex; align-items: center; gap: 1.2rem; padding: .7rem 0; }
 .brand { display: flex; align-items: center; gap: .6rem; color: var(--ink); flex-shrink: 0; }
 .brand:hover { color: var(--ink); }
-.brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; font: 700 .8rem/1 var(--sans); letter-spacing: .02em;
-  color: var(--accent-ink); background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 55%, var(--accent-2))); box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 35%, transparent); }
+.brand-mark { display: block; width: 34px; height: 34px; flex: none; }
+.brand-mark svg { display: block; width: 34px; height: 34px; }
 .brand b { display: block; font-size: .98rem; letter-spacing: .02em; }
 .brand small { display: block; color: var(--muted); font-size: .72rem; line-height: 1.2; }
 .nav { display: flex; gap: .2rem; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
