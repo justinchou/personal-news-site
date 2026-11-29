@@ -966,6 +966,12 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
     var wide = document.documentElement.getAttribute("data-wide") === "1" && window.innerWidth >= 1440;
     return wide ? 3 : 2;
   }
+  // A leftover pair of two in a 3-column list stays on that track, so the cards
+  // keep one-third width. Only a single leftover uses its own full-width row.
+  function pairCols(listCols, take) {
+    if (listCols === 3 && take === 2) return 3;
+    return take;
+  }
   function flattenPairs(box) {
     box.querySelectorAll(".row-body[data-owner]").forEach(function (body) {
       var owner = document.getElementById(body.dataset.owner);
@@ -999,7 +1005,7 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
       cursor += size;
       var pair = document.createElement("div");
       pair.className = "pair" + (take.length < cols ? " is-odd" : "");
-      pair.dataset.cols = String(take.length);
+      pair.dataset.cols = String(pairCols(cols, take.length));
       take.forEach(function (item) { pair.appendChild(toCard(item)); });
       var slot = document.createElement("div");
       slot.className = "pair-read";
