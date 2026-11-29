@@ -1001,16 +1001,13 @@ html:not(.js) .nav-group:focus-within .nav-menu { display: grid; gap: 2px; }
 .pm-table thead th, .ev-table thead th { position: sticky; top: 0; background: var(--card-2); z-index: 2; }
 
 .hdr-tools { display: flex; align-items: center; gap: .4rem; margin-left: auto; flex-shrink: 0; }
-.wide-btn { display: none; border: 1px solid var(--line-2); background: var(--card); color: var(--muted); border-radius: 999px;
-  padding: .32rem .75rem; font: inherit; font-size: .84rem; cursor: pointer; }
-.wide-btn:hover, .wide-btn[aria-pressed="true"] { color: var(--ink); border-color: var(--accent); }
+.run-fresh { margin: 0 0 .85rem; color: var(--muted); font-size: .85rem; line-height: 1.55; max-width: 46rem; }
 .search-btn { display: inline-flex; align-items: center; gap: .45rem; border: 1px solid var(--line-2); background: var(--card); color: var(--muted); border-radius: 999px;
   padding: .32rem .7rem; font: inherit; font-size: .84rem; cursor: pointer; min-width: 9.5rem; }
 .search-btn:hover { color: var(--ink); border-color: var(--accent); }
 .search-btn kbd { margin-left: auto; font: 600 .7rem var(--mono); border: 1px solid var(--line-2); border-radius: 5px; padding: 0 .3rem; color: var(--muted); }
 .ud-btn { font-size: .74rem !important; width: auto !important; padding: 0 .5rem !important; }
 @media (min-width: 1440px) {
-  .wide-btn { display: inline-flex; align-items: center; }
   html[data-wide="1"] .wrap,
   html[data-wide="1"] .header-inner,
   html[data-wide="1"] .footer-inner,
@@ -1026,6 +1023,34 @@ html:not(.js) .nav-group:focus-within .nav-menu { display: grid; gap: 2px; }
   html[data-wide="1"] .post-list { columns: 2; column-gap: 1.25rem; }
   html[data-wide="1"] .post-list > li,
   html[data-wide="1"] .post-list > article { break-inside: avoid; }
+  html[data-wide="1"] .page-hero.daily-hero {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+    column-gap: 1.25rem; row-gap: .15rem;
+  }
+  html[data-wide="1"] .daily-hero-copy,
+  html[data-wide="1"] .daily-title-row { display: contents; }
+  html[data-wide="1"] .daily-hero .kicker { grid-column: 1 / -1; grid-row: 1; }
+  html[data-wide="1"] .daily-hero h1 { grid-column: 1; grid-row: 2; margin-bottom: 0; }
+  html[data-wide="1"] .daily-hero .date-nav { grid-column: 2; grid-row: 2; width: auto; align-self: center; }
+  html[data-wide="1"] .daily-hero .daily-lede { grid-column: 1 / -1; grid-row: 3; }
+  html[data-wide="1"] .must .hero.hero-stack {
+    display: grid; grid-template-columns: minmax(0, 62%) minmax(16rem, 1fr);
+    gap: .85rem 1rem; align-items: start;
+  }
+  html[data-wide="1"] .must .hero.hero-stack > .item-card.is-lead { margin-bottom: 0; }
+  html[data-wide="1"] .must .hero-rest { flex-direction: column; }
+  html[data-wide="1"] .must .hero-col { display: contents; }
+  html[data-wide="1"] .must .hero-more { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 0; }
+  html[data-wide="1"] .daily-main > .section:has(> .feature-grid.n1 + .item-rows) {
+    display: grid; grid-template-columns: minmax(0, 62%) minmax(0, 1fr); column-gap: 1rem; align-items: start;
+  }
+  html[data-wide="1"] .daily-main > .section:has(> .feature-grid.n1 + .item-rows) > .section-head,
+  html[data-wide="1"] .daily-main > .section:has(> .feature-grid.n1 + .item-rows) > details { grid-column: 1 / -1; }
+  html[data-wide="1"] .feature-grid.n1:not(:has(+ .item-rows)) { max-width: 52rem; }
+  html[data-wide="1"] #cross.llm-block:has(.llm-list > li:nth-child(2)) .llm-list {
+    display: grid; grid-template-columns: 1fr 1fr; gap: .35rem 1.4rem;
+  }
+  html[data-wide="1"] #cross.llm-block:not(:has(.llm-list > li:nth-child(2))) { max-width: 60rem; }
   html[data-wide="1"] .search-dlg { width: min(1040px, 92vw); }
   html[data-wide="1"] .sr-group ul { display: grid; grid-template-columns: 1fr 1fr; gap: .15rem .4rem; }
 }
@@ -1284,9 +1309,11 @@ button.mc-d.is-sel { background: var(--accent); color: #fff; opacity: 1; } butto
 .hero-rest { display: flex; gap: .9rem; align-items: flex-start; }
 .hero-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: .9rem; }
 .hero-rest.is-single .hero-col { flex-basis: 100%; }
+.hero-more { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; margin-top: .9rem; }
 @media (max-width: 900px) {
   .hero-rest { flex-direction: column; align-items: stretch; }
   .hero-col { display: contents; }
+  .hero-more { grid-template-columns: 1fr; }
 }
 /* round 21: macro 今日 uses the shared daily header; small meta line under the date */
 .daily-hero .daily-lede { font-size: .82rem; color: var(--muted); max-width: none; margin: .45rem 0 0; }

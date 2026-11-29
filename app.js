@@ -16,8 +16,10 @@
   const dlgS = document.querySelector("[data-settings-dialog]");
   const syncSettings = () => {
     if (!dlgS) return;
+    const wideStored = ls.get("pn-wide");
     const cur = { "pn-theme": ls.get("pn-theme") || "dark", "pn-updown": root.getAttribute("data-updown") === "us" ? "us" : "cn",
-                  "pn-lang": root.getAttribute("data-lang-mode") === "orig" ? "orig" : "zh" };
+                  "pn-lang": root.getAttribute("data-lang-mode") === "orig" ? "orig" : "zh",
+                  "pn-wide": wideStored === "0" || wideStored === "1" ? wideStored : "auto" };
     dlgS.querySelectorAll("input[type=radio]").forEach((i) => { i.checked = cur[i.name] === i.value; });
   };
   document.querySelectorAll("[data-settings-open]").forEach((b) => b.addEventListener("click", () => {
@@ -34,6 +36,7 @@
       if (i.name === "pn-theme") applyTheme(i.value);
       else if (i.name === "pn-updown") root.setAttribute("data-updown", i.value);
       else if (i.name === "pn-lang") { root.setAttribute("data-lang-mode", i.value); document.dispatchEvent(new CustomEvent("pn-lang-change")); }
+      else if (i.name === "pn-wide") relayoutWide();
     });
   }
 
@@ -46,20 +49,15 @@
       b.setAttribute("aria-label", t); b.setAttribute("title", t);
     });
   };
-  const applyWide = (on) => {
+  const wideMq = window.matchMedia ? window.matchMedia("(min-width: 1440px)") : null;
+  const syncWide = () => {
+    const stored = ls.get("pn-wide");
+    const on = stored !== "0" && !!(wideMq && wideMq.matches);
     if (on) root.setAttribute("data-wide", "1"); else root.removeAttribute("data-wide");
-    document.querySelectorAll("[data-wide-toggle]").forEach((b) => {
-      b.setAttribute("aria-pressed", on ? "true" : "false");
-      b.textContent = on ? "标准" : "宽屏";
-    });
   };
-  applyWide(ls.get("pn-wide") === "1");
-  document.querySelectorAll("[data-wide-toggle]").forEach((b) => b.addEventListener("click", () => {
-    const on = root.getAttribute("data-wide") !== "1";
-    ls.set("pn-wide", on ? "1" : "0");
-    applyWide(on);
-    window.dispatchEvent(new Event("resize"));
-  }));
+  const relayoutWide = () => { syncWide(); window.dispatchEvent(new Event("resize")); };
+  syncWide();
+  if (wideMq) (wideMq.addEventListener ? wideMq.addEventListener("change", relayoutWide) : wideMq.addListener(relayoutWide));
 
   setLang(root.getAttribute("data-lang-mode") === "orig" ? "orig" : "zh");
   document.addEventListener("pn-lang-change", () => setLang(root.getAttribute("data-lang-mode") === "orig" ? "orig" : "zh"));
