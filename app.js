@@ -944,6 +944,16 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
     if (n <= 0) return [];
     var sizes = [];
     var left = n;
+    // Wide compact lists are always 3 columns. A remainder of 1 spans the row;
+    // a remainder of 2 fills the last row. Earlier rows stay 3.
+    if (cols === 3) {
+      while (left > 0) {
+        if (left === 1 || left === 2) { sizes.push(left); break; }
+        sizes.push(3);
+        left -= 3;
+      }
+      return sizes;
+    }
     var width = cols < 1 ? 1 : cols;
     while (left > 0) {
       var take = Math.min(width, left);
@@ -952,22 +962,9 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
     }
     return sizes;
   }
-  // One column count for the whole list. 3 only when every row fills, or when
-  // the only leftover is a single item that can span (7, 13, …). Even counts
-  // that 3 cannot fill use 2 (4 → 2×2, never 3+1). A leftover of 1 stays in
-  // that same count and spans the row.
-  function chooseCount(n, maxCols) {
-    if (n <= 1) return 1;
-    if (maxCols < 3) return 2;
-    if (n % 3 === 0) return 3;
-    if (n % 2 === 0) return 2;
-    if (n % 3 === 1) return 3;
-    return 2;
-  }
-  function newsCols(width, n) {
+  function newsCols() {
     var wide = document.documentElement.getAttribute("data-wide") === "1" && window.innerWidth >= 1440;
-    var maxCols = wide && width >= 1200 ? 3 : 2;
-    return chooseCount(n || 0, maxCols);
+    return wide ? 3 : 2;
   }
   function flattenPairs(box) {
     box.querySelectorAll(".row-body[data-owner]").forEach(function (body) {
@@ -1083,10 +1080,9 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
     if (!list || !list.isConnected) return list;
     var w = list.getBoundingClientRect().width;
     if (w < 8) return list;
-    var nItems = list.dataset.paired
-      ? list.querySelectorAll(":scope > .pair > .item-row").length
-      : list.querySelectorAll(":scope > .item-row").length;
-    var cols = w < NARROW ? 2 : newsCols(w, nItems);
+    // Under ~680px the list is a real side column (the n1 feature's right track).
+    // Full-width compact lists stay 3 columns in wide mode, whatever the count.
+    var cols = w < NARROW ? 2 : newsCols();
     if (!list.dataset.paired) list = pairList(list, cols);
     else if (list.dataset.cols !== String(cols)) list = pairList(flattenPairs(list), cols);
     list.classList.toggle("is-narrow", w < NARROW);
