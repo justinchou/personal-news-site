@@ -606,7 +606,8 @@
     else if (e.key === "/" && !dlg.open && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || "")) { e.preventDefault(); open(); }
   });
   const q0 = new URLSearchParams(location.search).get("q");
-  if (q0) { input.value = q0; open(); }
+  // The vulnerability library uses ?q= for its own filter. Don't cover that page with the site search.
+  if (q0 && !document.querySelector("[data-vuln-library]")) { input.value = q0; open(); }
 })();
 
 // ===== round 16: intraday prices from justinchou/personal-news-data (same-origin /live/prices.json) =====
