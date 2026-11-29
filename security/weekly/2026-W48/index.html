@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>周报 2026-W48 · 网络安全 · 信息情报站</title>
+  <meta name="description" content="网络安全 · 漏洞通告、攻击事件与安全研究，便于及时了解并修补自有网站">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" type="image/svg+xml" href="/favicon-security-dark.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-security-dark.png">
+  <script>try{var d=document.documentElement,t=localStorage.getItem("pn-theme")||"dark",l=localStorage.getItem("pn-lang"),c=localStorage.getItem("pn-cloud"),u=localStorage.getItem("pn-updown"),w=localStorage.getItem("pn-wide");if(t==="auto"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";d.setAttribute("data-theme-pref","auto")}d.setAttribute("data-theme",t==="light"?"light":"dark");var th=t==="light"?"light":"dark",ic=document.querySelector('link[rel="icon"]'),ap=document.querySelector('link[rel="apple-touch-icon"]');if(ic)ic.href="/favicon-security-"+th+".svg";if(ap)ap.href="/apple-touch-security-"+th+".png";d.setAttribute("data-updown",u==="us"?"us":"cn");d.setAttribute("data-lang-mode",l==="orig"?"orig":"zh");d.setAttribute("data-cloud-mode",c==="sorted"?"sorted":"organic");if(w!=="0"&&window.matchMedia&&matchMedia("(min-width:1440px)").matches)d.setAttribute("data-wide","1")}catch(e){}</script>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body data-section="archive" data-domain="security" data-domain-name="网络安全">
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="/security"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="var(--accent)" d="M 8.000,0.000 H 24.000 A 8.000,8.000 0 0 1 32.000,8.000 V 24.000 A 8.000,8.000 0 0 1 24.000,32.000 H 8.000 A 8.000,8.000 0 0 1 0.000,24.000 V 8.000 A 8.000,8.000 0 0 1 8.000,0.000 Z"/><path fill="var(--accent-ink)" d="M 8.000,5.000 H 24.000 A 3.000,3.000 0 0 1 27.000,8.000 V 10.000 H 12.000 A 2.000,2.000 0 0 0 10.000,12.000 V 20.000 A 2.000,2.000 0 0 0 12.000,22.000 H 27.000 V 24.000 A 3.000,3.000 0 0 1 24.000,27.000 H 8.000 A 3.000,3.000 0 0 1 5.000,24.000 V 8.000 A 3.000,3.000 0 0 1 8.000,5.000 Z"/><circle fill="var(--accent-ink)" cx="20.25" cy="16" r="4.15"/></svg></span><span><b>信息情报站</b><small>网络安全</small></span></a>
+      <nav class="domain-switch" aria-label="切换情报领域"><a href="/" data-domain="ai">AI 情报</a><a href="/macro" data-domain="macro">全球宏观</a><a href="/security" class="is-active" aria-current="true" data-domain="security">网络安全</a></nav>
+      <nav class="nav" aria-label="主导航"><a href="/security"><span class="l-zh" data-l="zh">首页</span><span class="l-orig" data-l="orig" lang="en">Home</span></a><a href="/security/archive" class="is-active" aria-current="page">归档</a><a href="/security/sources">信息源</a><a href="/security/x">X 博主墙</a></nav>
+      <div class="hdr-tools"><button type="button" class="search-btn" data-search-open aria-label="搜索全站（⌘K / Ctrl+K）"><span aria-hidden="true">⌕</span><span class="sb-label">搜索</span><kbd>⌘K</kbd></button>
+      <button type="button" class="icon-btn lang-btn" data-lang-toggle aria-label="当前：中文，点击切换为原文" title="当前：中文（点击切换为原文）"><span class="li-zh"><svg viewBox="0 0 30 30" aria-hidden="true"><defs><clipPath id="fc"><circle cx="15" cy="15" r="15"/></clipPath></defs><g clip-path="url(#fc)"><rect width="45" height="30" x="-4" fill="#de2910"/><polygon fill="#ffde00" points="8,4.2 9.4,8.6 14,8.6 10.3,11.3 11.7,15.7 8,13 4.3,15.7 5.7,11.3 2,8.6 6.6,8.6"/><g fill="#ffde00"><circle cx="16" cy="4.5" r="1.1"/><circle cx="18.6" cy="7.6" r="1.1"/><circle cx="18.6" cy="11.6" r="1.1"/><circle cx="16" cy="14.6" r="1.1"/></g></g></svg></span><span class="li-orig"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span></button><button type="button" class="icon-btn gear-btn" data-settings-open aria-label="设置：主题、显示宽度、涨跌颜色、默认语言" title="设置"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
+    </div>
+    
+  </header>
+  <main class="main"><div class="wrap">
+<nav class="crumbs" aria-label="面包屑"><a href="/security">网络安全</a><span aria-hidden="true">›</span><a href="/security/archive">归档</a><span aria-hidden="true">›</span><span aria-current="page">周报 2026-W48</span></nav>
+<p class="kicker">一周回顾</p>
+<h1>网络安全周报 · 2026-W48</h1>
+<p class="meta">覆盖工作日：11月28日 · 状态：部分（窗口尚未结束或数据不完整）</p>
+
+
+<section class="section"><div class="section-head"><h2>攻击与泄露</h2></div>
+<div class="items"><article class="item-card " id="item-it_8d5f558db5ea06a0">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">30</span><span class="meta">11月28日 09:18 · DataBreaches.net</span></div>
+  <h3><a href="https://databreaches.net/2026/11/27/cyber-incident-disrupting-services-for-pacific-blue-cross-members/" rel="noopener noreferrer" target="_blank"><span>Cyber incident disrupting services for Pacific Blue Cross members</span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录">CBC reports: Pacific Blue Cross says it’s dealing with a “cyber incident” that has disrupted some of its systems, leaving members unable to access certain services, including its website and contact centre. The Burnaby-based health benefits provider, which serves approximately 1.7 million British Columbians, says it fi…</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">incidents</span></div>
+</article><article class="item-card " id="item-it_98be6a877e816947">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">30</span><span class="meta">11月28日 16:08 · The Hacker News</span></div>
+  <h3><a href="https://thehackernews.com/2026/11/pcloud-password-manager-hit-by-cyber.html" rel="noopener noreferrer" target="_blank"><span>pCloud Password Manager Hit by Cyber Attack Involving Email Address Exposure and Login Attempts</span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录">Cross-platform password manager pCloud Pass has confirmed it was targeted by a cyber attack after users reported seeing unknown devices being connected to their accounts. &quot;A cyber attack targeting pCloud Pass occurred, which was promptly contained by the pCloud team,&quot; the Swiss company said in response to a number of p…</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">incidents</span></div>
+</article><article class="item-card " id="item-it_f43df1ce0443c3cf">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">30</span><span class="meta">11月28日 21:17 · DataBreaches.net</span></div>
+  <h3><a href="https://databreaches.net/2026/11/28/boston-scientific-data-breach-hackers-steal-personal-information-via-voice-phishing-attack/" rel="noopener noreferrer" target="_blank"><span>Boston Scientific Data Breach – Hackers Steal Personal Information via Voice Phishing Attack</span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录">Eswar reports: Boston Scientific has confirmed that a voice phishing (vishing) intrusion exposed personal and medical-related data from its cloud-based IT business applications. The medical technology company began sending breach notices to individuals across multiple U.S. states after it filed a sample notification wi…</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">incidents</span></div>
+</article><article class="item-card " id="item-it_e0eb681b4fc03007">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">30</span><span class="meta">11月28日 21:17 · DataBreaches.net</span></div>
+  <h3><a href="https://databreaches.net/2026/11/28/hk-app-breach-may-expose-500000-construction-workers/" rel="noopener noreferrer" target="_blank"><span>HK: App breach may expose 500,000 construction workers</span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录">rthk.hk reports: The personal data of some 500,000 registered construction workers was potentially exposed on Saturday after unauthorized access was discovered on the Construction Industry Council (CIC) app server. The information that may have been accessed includes names, dates of birth and ID numbers, though no fina…</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">incidents</span></div>
+</article><article class="item-card " id="item-it_3590f41ec7bfedd3">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">30</span><span class="meta">11月28日 21:18 · DataBreaches.net</span></div>
+  <h3><a href="https://databreaches.net/2026/11/28/korea-posts-mobile-service-hacked-with-personal-data-of-at-least-113000-customers-leaked/" rel="noopener noreferrer" target="_blank"><span>Korea Post’s mobile service hacked, with personal data of at least 113,000 customers leaked</span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录">Yonhap News reports: A hacking attack on the internet post office has exposed the personal information of at least 113,855 customers, with the full scope of the breach still under investigation, the postal service said on Saturday. The Korea Post, under the Ministry of Science and ICT, said that it has confirmed that h…</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">incidents</span></div>
+</article><article class="item-card " id="item-it_9643778a7198ec9a">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">30</span><span class="meta">11月28日 21:24 · DataBreaches.net</span></div>
+  <h3><a href="https://databreaches.net/2026/11/28/hong-kongs-smartplay-data-breach-potentially-exposes-90k-users/" rel="noopener noreferrer" target="_blank"><span>Hong Kong’s SmartPLAY data breach potentially exposes 90K users</span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录">Paul Parashchak reports: Hong Kong’s Office of the Privacy Commissioner for Personal Data (PCPD) has launched an investigation into a suspected data breach involving SmartPLAY, the government’s online booking system for public sports and recreational facilities, potentially affecting 90,000 users. The incident emerged…</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">incidents</span></div>
+</article><article class="item-card " id="item-it_a091b7f74a1849aa">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">30</span><span class="meta">11月28日 21:28 · DataBreaches.net</span></div>
+  <h3><a href="https://databreaches.net/2026/11/28/hong-kongs-octopus-cyberattack-exposes-data-of-nearly-30k-customers-and-merchants/" rel="noopener noreferrer" target="_blank"><span>Hong Kong’s Octopus cyberattack exposes data of nearly 30K customers and merchants</span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录">Paul Parashchak reports: Hong Kong’s Octopus smart payment system suffered a cyberattack potentially affecting nearly 30,000 customers and merchants, following separate cybersecurity incidents involving consumer finance company Aeon Credit Service (Asia) and the Leisure and Cultural Services Department’s SmartPLAY app.…</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">incidents</span></div>
+</article><article class="item-card " id="item-it_945f6905fd027a94">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">30</span><span class="meta">11月28日 21:34 · DataBreaches.net</span></div>
+  <h3><a href="https://databreaches.net/2026/11/28/booba-ransomware-attack-on-water-plant-reveals-monitoring-blind-spot/" rel="noopener noreferrer" target="_blank"><span>Booba Ransomware Attack on Water Plant Reveals Monitoring Blind Spot</span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录">Pierluigi Paganini reports: Booba ransomware hit an East Coast water treatment plant in November, then reached the network of the local government overseeing it. ThreatDown, which reported the incident, found no evidence that it disrupted water operations. The Industrial Cyber report describes a network divided between…</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">incidents</span></div>
+</article><article class="item-card " id="item-it_f210681c9f8232fe">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">30</span><span class="meta">11月29日 01:45 · BleepingComputer</span></div>
+  <h3><a href="https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/" rel="noopener noreferrer" target="_blank"><span>College Board confirms data breach after unauthorized password changes</span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录">College Board has confirmed it suffered a data breach after students reported unexpected password changes on Thanksgiving, and the organization said threat actors gained access to its account registration and financial aid application systems. [...]</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">incidents</span></div>
+</article><article class="item-card " id="item-it_a9dd83cbfacc0b9c">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">16</span><span class="meta">11月28日 23:32 · BleepingComputer</span></div>
+  <h3><a href="https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/" rel="noopener noreferrer" target="_blank"><span>Q-Dir and DesktopOK Windows utilities compromised to push Python RAT</span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录">Official distribution channels for the Q-Dir and DesktopOK Windows utilities were compromised to deliver trojanized installers containing Python-based remote access malware. [...]</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span></div>
+</article></div></section>
+<section class="section"><div class="section-head"><h2>安全研究</h2></div>
+<div class="items"><article class="item-card " id="item-it_a2abb748190dc1be">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">14</span><span class="meta">11月28日 06:01 · Schneier on Security</span></div>
+  <h3><a href="https://www.schneier.com/blog/archives/2026/11/friday-squid-blogging-giant-squid-in-newfoundland.html" rel="noopener noreferrer" target="_blank"><span>Friday Squid Blogging: Giant Squid in Newfoundland</span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录">The two have an interesting history . As usual, you can also use this squid post to talk about the security stories in the news that I haven’t covered. Blog moderation policy.</p>
+  
+  
+  <div class="reasons"><span class="chip">研究来源</span></div>
+</article></div></section>
+  </div></main>
+  <footer class="footer"><div class="footer-inner">
+    <p>新闻按北京时间工作日窗口归属。2026-11-18 起新日报为当日 05:30 至次日 05:30（05:30 整点属新的一天）；2026-11-17 及更早的已发布日报仍是当时写入的 04:00 窗口，链接不改。行情观察日和快照抓取时间分开标注，不表示全部数据截至 05:30。原始抓取数据与个人项目细节不在本站点发布。</p>
+  </div></footer>
+  <button type="button" class="back-top" data-back-top aria-label="回到顶部">↑</button>
+  <dialog class="settings-dlg" data-settings-dialog aria-label="设置">
+    <form method="dialog" class="st-form">
+      <div class="st-head"><h2>设置</h2><button type="submit" class="icon-btn" aria-label="关闭">✕</button></div>
+      <fieldset><legend>主题</legend><div class="seg" role="radiogroup">
+        <label><input type="radio" name="pn-theme" value="dark"><span>深色</span></label><label><input type="radio" name="pn-theme" value="light"><span>浅色</span></label><label><input type="radio" name="pn-theme" value="auto"><span>跟随系统</span></label></div></fieldset>
+      <fieldset><legend>显示宽度</legend><div class="seg" role="radiogroup">
+        <label><input type="radio" name="pn-wide" value="0"><span>标准</span></label><label><input type="radio" name="pn-wide" value="1"><span>宽屏</span></label><label><input type="radio" name="pn-wide" value="auto"><span>自动</span></label></div>
+        <p class="meta">自动在视口不小于 1440px 时使用宽屏。小于该宽度时仍是标准版式，选择会保留。</p></fieldset>
+      <fieldset><legend>涨跌颜色</legend><div class="seg" role="radiogroup">
+        <label><input type="radio" name="pn-updown" value="cn"><span><b class="st-up">红涨</b><b class="st-down">绿跌</b></span></label><label><input type="radio" name="pn-updown" value="us"><span><b class="st-down">绿涨</b><b class="st-up">红跌</b></span></label></div></fieldset>
+      <fieldset><legend>默认语言（抓取的新闻与资料）</legend><div class="seg" role="radiogroup">
+        <label><input type="radio" name="pn-lang" value="zh"><span>中文</span></label><label><input type="radio" name="pn-lang" value="orig"><span>原文</span></label></div>
+        <p class="meta">页头的国旗 / 地球图标可随时临时切换。设置只保存在本机浏览器（localStorage）。</p></fieldset>
+    </form>
+  </dialog>
+  <dialog class="search-dlg" data-search-dialog data-index="/search-index.json" aria-label="全站搜索">
+    <div class="sd-head"><input type="search" placeholder="搜索页面、指标、标的、国家、议题、关键词、事件…" aria-label="搜索关键词" autocomplete="off" enterkeyhint="go"><button type="button" class="icon-btn" data-search-close aria-label="关闭">✕</button></div>
+    <div class="sd-scope" role="group" aria-label="搜索范围"><button type="button" data-scope="all" aria-pressed="true">全部</button><button type="button" data-scope="ai" aria-pressed="false">AI 情报</button><button type="button" data-scope="macro" aria-pressed="false">全球宏观</button><button type="button" data-scope="security" aria-pressed="false">网络安全</button></div>
+    <div class="sd-results" data-search-results></div>
+  </dialog>
+  <script src="/app.js" defer></script>
+</body>
+</html>
