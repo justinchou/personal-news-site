@@ -940,6 +940,28 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
     while (li.firstChild) card.appendChild(li.firstChild);
     return card;
   }
+  function rowSizes(n, cols) {
+    if (n <= 0) return [];
+    if (cols !== 3) {
+      var plain = [];
+      for (var i = 0; i < n; i += cols) plain.push(Math.min(cols, n - i));
+      return plain;
+    }
+    var sizes = [];
+    var left = n;
+    while (left > 0) {
+      if (left === 4) { sizes.push(2, 2); break; }
+      if (left <= 3) { sizes.push(left); break; }
+      sizes.push(3);
+      left -= 3;
+      if (left === 1) {
+        sizes[sizes.length - 1] = 2;
+        sizes.push(2);
+        break;
+      }
+    }
+    return sizes;
+  }
   function newsCols(width) {
     var wide = document.documentElement.getAttribute("data-wide") === "1" && window.innerWidth >= 1440;
     if (wide && width >= 1200) return 3;
@@ -971,18 +993,21 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
     box.className = "item-rows";
     box.dataset.paired = "1";
     box.dataset.cols = String(cols);
-    for (var i = 0; i < items.length; i += cols) {
+    var sizes = rowSizes(items.length, cols);
+    var cursor = 0;
+    sizes.forEach(function (size) {
+      var take = items.slice(cursor, cursor + size);
+      cursor += size;
       var pair = document.createElement("div");
-      var take = items.slice(i, i + cols);
       pair.className = "pair" + (take.length < cols ? " is-odd" : "");
-      pair.dataset.cols = String(cols);
+      pair.dataset.cols = String(take.length);
       take.forEach(function (item) { pair.appendChild(toCard(item)); });
       var slot = document.createElement("div");
       slot.className = "pair-read";
       slot.hidden = true;
       pair.appendChild(slot);
       box.appendChild(pair);
-    }
+    });
     list.parentNode.replaceChild(box, list);
     if (ro) ro.observe(box);
     return box;
