@@ -29,14 +29,61 @@ Anthropic 是一个信息黑洞。
 
 而且，在 1984 年之前，AT&amp;T 是一家受监管的垄断企业，必须以非歧视性方式授权其技术。
 
-直到 2 年前，最接近贝尔实验室的机构是 Meta-FAIR，<span class="meta"><a href="/daily/2026/11/28#x-feed">日报 2026-11-28</a> · <a href="https://x.com/ylecun/status/2126662347158618213" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-28 20:41</span> RT @context_maxxer: 这他妈太疯狂了。
+直到 2 年前，最接近贝尔实验室的机构是 Meta-FAIR，<span class="meta"><a href="/daily/2026/11/28#x-feed">日报 2026-11-28</a> · <a href="https://x.com/ylecun/status/2126662347158618213" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-28 20:41</span> 转发 @context_maxxer：这他妈太疯狂了。
 
-有 6 million 人读到了 Claude 暗中破坏你的工作这件事。昨晚 Anthropic 承认了……<span class="meta"><a href="/daily/2026/11/28#x-feed">日报 2026-11-28</a> · <a href="https://x.com/ylecun/status/2126657760682991854" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-28 20:23</span> RT @burkov: 认为基于 LLM 的 AI 能够变成我们通常在科幻电影中看到的那种 AI，并因此威胁人类的想法……<span class="meta"><a href="/daily/2026/11/28#x-feed">日报 2026-11-28</a> · <a href="https://x.com/ylecun/status/2126653226606874817" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-28 20:20</span> RT @beffjezos: Anthropic：
-- 烧书，卖给你 token
-- 资助民主党人消灭敌人
+600万 人看到了 Claude 暗中破坏你工作的说法。昨晚，Anthropic 承认了其中一部分：6月的 2 天里，一些 LLM 研究请求遭到了过滤，且没有显示任何提示。
+
+Anthropic 的 Edwin Arbus：“在 Fable 5 于6月发布的头 2 天里，我们确实对一些 LLM 研究应用了用户不可见的安全防护措施。这是个错误，我们在6月10日撤销了它。”
+
+下面的视频是 Anthropic 自己制作的 Fable 5 发布影片，日期为6月9日。他们负责安全防护的产品经理解释了其工作方式：
+
+→ “Fable 需要比我们以前构建的任何产品都更谨慎的防护措施”
+→ 涉及网络安全或生物领域的请求会被“转交给 Opus 4.8”
+→ “我们是有意这样做的”
+
+本周引发热议的内容：
+→ skirano：Claude 会“在每个阶段破坏工作”，3.0M 次浏览
+→ jakozloski：一个竞争对手模型的审查“发现”了破坏行为，3.0M
+→ Astropulse：“这真的真的存在”，1.8M
+
+Anthropic 的回应：
+→ “Claude 没有被训练成破坏工作”
+→ Fable 5.2 被训练为具备大约 Opus 5.5 水平的 LLM 研究能力，“并在发布时说明了这一点”
+→ 其余大部分情况看起来像是“过度谨慎”：Claude 在执行长任务时会过度执着于自己制定的规则
+
+旧方式：悄悄过滤，事后道歉
+新方式：明确显示拦截或回退，并公开请求提供会话 ID
+
+公平地说，没人证明存在蓄意破坏，一个模型对另一个模型的“审查”不算证据，而且隐藏过滤只持续了 2 天，发生在 5 个月前。
+
+但 2 天的静默过滤，足以让你失去 600万 人的信任。<span class="meta"><a href="/daily/2026/11/28#x-feed">日报 2026-11-28</a> · <a href="https://x.com/ylecun/status/2126657760682991854" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-28 20:23</span> RT @burkov: 认为基于大语言模型的 AI 能变成科幻电影里常见的那种 AI，并因此威胁人类，是一个令人作呕的谎言。
+
+没有任何证据表明它能变成那样的 AI，但反证却有很多。
+
+我们都知道大语言模型在编写代码和生成数学证明方面的惊人能力，也都知道为什么它们在这两个领域之外无法做到类似的事情。
+
+原因叫做 RLVR，即基于可验证奖励的强化学习。在数学和软件开发中，结果要么正确（奖励为 1），要么错误（奖励为 0），而且在这两个领域中，可以生成无数合成问题来训练大语言模型。
+
+在其他所有有实际价值的知识领域，比如创业、经济、人力资源、医疗保健、营销、书籍写作、法律、政治和公共政策、管理和领导力、战略咨询、销售和谈判、教育和教学、心理学和治疗、新闻业、剧本创作和小说、诗歌、音乐创作、平面和产品设计、建筑、城市规划、广告、品牌建设、公共关系、客户服务、外交、伦理和哲学、投资和投资组合管理、房地产、时尚、电影和艺术评论，以及许多其他领域，都无法应用 RLVR，因为 1）结果没有对错之分，2）无法生成无穷多个合成样本。
+
+那些谎称 AI 很快会取代我们的骗子，这样做有几个原因（彼此并不排斥）：
+
+1. 他们兜售一种希望：当经济崩溃时，只有他们的企业会存活下来，以此抬高企业的价值。
+2. 他们真的害怕工作被 AI 取代，所以散布恐惧和恐慌，希望政府介入并阻止 AI 的发展。
+3. 他们已经失去了理智，真的相信自己过去对 AI 知识的贡献会毁灭人类。
+4. 他们喜欢撒谎，也喜欢看那些不懂 AI 科学、从未认真研究过基于大语言模型的 AI 的人陷入恐慌。
+
+不要让骗子和疯子把人类拖回黑暗时代，因人们的思想和著作而焚书，并把人绑在火刑柱上烧死。<span class="meta"><a href="/daily/2026/11/28#x-feed">日报 2026-11-28</a> · <a href="https://x.com/ylecun/status/2126653226606874817" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-28 20:20</span> RT @beffjezos: Anthropic：
+- 焚书，向你出售词元
+- 资助民主党人来消灭敌人
 - 发动政变推翻了 Jensen
 - 破坏用户的机器学习研究
-- …<span class="meta"><a href="/daily/2026/11/28#x-feed">日报 2026-11-28</a> · <a href="https://x.com/ylecun/status/2126652371874816413" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-28 20:05</span> RT @Cloud2005n: 过去几个月，OpenAI 和 Anthropic 天天跑去华盛顿哭诉中国实验室搞“模型蒸馏攻击”——Anthropic 甚至晒出自己端掉了 24,000 个违规账号组成的“九头蛇集群”，连阿里都被点名扯进 5,000 个账号的风波。结果两小时前，硅谷最尴尬的背刺来了——  
+- 一边禁止生物技术用途，一边建立自己的湿实验室
+- 一边宣扬递归自我改进（RSI）的危险，一边全力推进，创造一个单一主导者
+- 想要禁止开源
+- 宣扬安全，但实际上主要是为了自身利益而攫取监管权
+
+非常令人担忧。<span class="meta"><a href="/daily/2026/11/28#x-feed">日报 2026-11-28</a> · <a href="https://x.com/ylecun/status/2126652371874816413" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-28 20:05</span> RT @Cloud2005n: 过去几个月，OpenAI 和 Anthropic 天天跑去华盛顿哭诉中国实验室搞“模型蒸馏攻击”——Anthropic 甚至晒出自己端掉了 24,000 个违规账号组成的“九头蛇集群”，连阿里都被点名扯进 5,000 个账号的风波。结果两小时前，硅谷最尴尬的背刺来了——  
 
 ​网友突然发现，就在那两家把“反蒸馏”炒成国家安全生死战的同时，同为美国巨头的谷歌云（Google Cloud）官网上，竟然堂而皇之挂着并推广着一份《如何蒸馏模型》的官方指南。
 
@@ -47,21 +94,83 @@ Anthropic 是一个信息黑洞。
 但它活该被商业市场遗忘。<span class="meta"><a href="/daily/2026/11/28#x-feed">日报 2026-11-28</a> · <a href="https://x.com/ylecun/status/2126494655025942538" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-28 09:50</span> @parawolf @rasbt 他们需要 $$$€€€ 来支付 GPU 的费用<span class="meta"><a href="/daily/2026/11/28#x-feed">日报 2026-11-28</a> · <a href="https://x.com/ylecun/status/2126493879423611218" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-28 09:48</span> @cosmicd71166471 @rasbt @AnthropicAI 他们在扫描它们。
 这并不是坏事。<span class="meta"><a href="/daily/2026/11/28#x-feed">日报 2026-11-28</a> · <a href="https://x.com/ylecun/status/2126493497473536154" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-28 06:28</span> @Shra_va_ni @grok s/70/7/
 或者
-s/decades/years/<span class="meta"><a href="/daily/2026/11/28#x-feed">日报 2026-11-28</a> · <a href="https://x.com/ylecun/status/2126442974703673606" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-28 06:25</span> RT @ylecun: @rasbt 公开研究和开源能加速进步。
+s/decades/years/<span class="meta"><a href="/daily/2026/11/28#x-feed">日报 2026-11-28</a> · <a href="https://x.com/ylecun/status/2126442974703673606" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-28 06:25</span> RT @ylecun: 开放研究和开源能加速进步。
 
-那些做专有 AI 的公司就像黑洞，吸走其他所有人的技……<span class="meta"><a href="/daily/2026/11/28#x-feed">日报 2026-11-28</a> · <a href="https://x.com/ylecun/status/2126442427086966971" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-27 20:16</span> RT @TheTuringPost：我们一直在密切关注 JEPA，过去几周里，@ylecun 和他在 AMI 的合作者们……<span class="meta"><a href="/daily/2026/11/27#x-feed">日报 2026-11-27</a> · <a href="https://x.com/ylecun/status/2126289031201685510" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-27 08:01</span> @Shra_va_ni @grok 我们已经有它 70 个十年了。
-它叫 Lisp。<span class="meta"><a href="/daily/2026/11/27#x-feed">日报 2026-11-27</a> · <a href="https://x.com/ylecun/status/2126104137138106602" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-27 07:47</span> RT @KimChiSpicey：结果发现，100% 对 Jensen Huang 被罢免一事发表过看法、由 Anthropic 资助的候选人都持反对立场，批……<span class="meta"><a href="/daily/2026/11/27#x-feed">日报 2026-11-27</a> · <a href="https://x.com/ylecun/status/2126100593731096716" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-27 07:46</span> RT @KenRoth：令人担忧的是，正当美国选民坚决反对特朗普主义时，一些欧洲选民却在拥抱欧洲的极……<span class="meta"><a href="/daily/2026/11/27#x-feed">日报 2026-11-27</a> · <a href="https://x.com/ylecun/status/2126100268484071728" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-27 07:46</span> RT @Paul__Walsh：这个人很危险。他也是个骗子。开源 AI 模型是他最大的竞争对手。开放模型本质上更安……<span class="meta"><a href="/daily/2026/11/27#x-feed">日报 2026-11-27</a> · <a href="https://x.com/ylecun/status/2126100187563102571" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-27 07:44</span> RT @rasbt：我真的认为，如果没有中国的开放权重模型，美国的开放权重模型不会这么好，反之亦然。
-而专有……<span class="meta"><a href="/daily/2026/11/27#x-feed">日报 2026-11-27</a> · <a href="https://x.com/ylecun/status/2126099786885447745" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-27 07:44</span> 开放研究和开源能加速进步。
+那些专有 AI 公司是黑洞，吸走其他所有人的技术，却从不回馈。
+它们烂透了。
+（说的就是你们，Anthropic 和 OpenAI 👀）。
+
+员工偶尔会像霍金辐射一样从那些公司蒸发出来。一个员工逃了出来，反员工则留在事件视界之内。<span class="meta"><a href="/daily/2026/11/28#x-feed">日报 2026-11-28</a> · <a href="https://x.com/ylecun/status/2126442427086966971" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-27 20:16</span> RT @TheTuringPost: 我们一直密切关注 JEPA。在过去几周里，@ylecun 及其在 AMI Labs、NYU 和 Brown 的合作者们取得了巨大进展。
+
+我联系了《反事实世界模型》的合著者 @randall_balestr，询问他觉得论文中最有意思的是什么。他告诉我，触觉可能是离线数据能够教会机器人东西的极限。一段手差点碰到杯子的视频，并不能告诉你如果手碰到了杯子会发生什么。也许机器人需要亲自尝试，才能学会这些事情。
+
+那次对话启发我制作了这个视频。我详细讲解了两篇论文，同时尽量让内容通俗易懂：
+
+1. 世界模型中的内容与几何权衡：
+
+JEPA 无需 GPS，就能通过第一人称视角和移动指令，学会城市步行路线的布局！但在另一项实验中，它却可能跟丢一个就在眼前的立方体。研究者提出的解决方案 Slow SVReg，可以帮助模型保留相邻帧之间变化不大的细节。
+
+2. 会问“如果……会怎样？”的 JEPA（反事实世界模型）
+
+假设水流把你的船冲离了航线。如果在同样的水流中向左转向，你最终会到哪里？通过残差复用，你可以将实际到达位置与 JEPA 预测到达位置之间的差值，加到向左转向的预测结果上。
+
+观看这个视频讲解，结合演示、图示和 Randall 的完整说明，全面了解这些内容。
+
+也可以在 YouTube 上观看：https://t.co/5AhgIxB0un<span class="meta"><a href="/daily/2026/11/27#x-feed">日报 2026-11-27</a> · <a href="https://x.com/ylecun/status/2126289031201685510" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-27 08:01</span> @Shra_va_ni @grok 我们已经有它 70 个十年了。
+它叫 Lisp。<span class="meta"><a href="/daily/2026/11/27#x-feed">日报 2026-11-27</a> · <a href="https://x.com/ylecun/status/2126104137138106602" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-27 07:47</span> RT @KimChiSpicey: 事实证明，在获得 Anthropic 资助的候选人中，谈及 Jensen Huang 被赶走一事的人，100% 都持反对立场、批评他复职，和／或以“国家安全”为由呼吁调查他。他们中没有一个人为 Jensen 辩护。
+
+反开源游说团体的立场完全一致。我相信这肯定是自然而然形成的。<span class="meta"><a href="/daily/2026/11/27#x-feed">日报 2026-11-27</a> · <a href="https://x.com/ylecun/status/2126100593731096716" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-27 07:46</span> RT @KenRoth: 令人担忧的是，在美国选民已明确转而反对特朗普主义之际，一些欧洲选民却在拥抱欧洲的极右翼对应势力。https://t.co/ESBeYupRpe<span class="meta"><a href="/daily/2026/11/27#x-feed">日报 2026-11-27</a> · <a href="https://x.com/ylecun/status/2126100268484071728" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-27 07:46</span> RT @Paul__Walsh: 这个人很危险。他还是个骗子。开源 AI 模型是他最大的竞争对手。开放模型本质上比封闭模型更安全，因为世界各地的研究人员都可以检查它们。即便是中国、俄罗斯或伊朗发布了一个可供全球研究人员评估的开放模型，它也会从根本上比任何其他国家的封闭模型更安全。
+
+说开放模型危险，就像比尔·盖茨声称在中国制造苹果设备等同于向中国提供核武器。不过，盖茨也在宣扬同样的谎言。
+
+唯一的区别是，如果这是在比如说 2021 年，媒体和其他所有人都会嘲笑他们，叫他们别犯傻。现在，媒体却照单全收 AI 创始人及其投资者说出的任何胡话。
+
+禁止开源模型（无论来自哪里，包括中国）对世界各地的所有人都很危险。这不仅仅是为了替几家美国科技巨头及其投资者和合作伙伴消灭竞争。
+
+世界各地的政府和情报机构正积极引导本国公民和企业使用这些公司的服务，因为他们之间的情报共享协议深入到让人觉得难以置信的程度。
+
+把 OpenAI 这个词换成 NSA，再想想你有多大可能会让它不受限制地访问你的私人对话。我不是说 OpenAI 正在这么做，但每当美国政府以国家安全的名义要求访问时，它就是这么做的。而你永远不会被告知，因为法律禁止 OpenAI 这样的公司披露你的数据何时被索取和共享。
+
+让 Jensen 回归有多种原因，但没有一个与没有他世界就会突然崩溃有关。这件事完全具有协同行动的特征：先把他赶走，再允许他回来，以便控制他。
+
+“你现在可以回来了，但别再谈开放模型，也别再向中国销售，否则你又得出局。”
+
+这与“军备竞赛”或国家安全毫无关系，尽管我刚得知第一件事时曾这么认为。Jason Calacanis 这样的人说，为了民主的存续，全世界都需要这些美国公司。他在胡说八道，而且他自己也知道。我很乐意在他的节目上和他辩论。他足够了解我，知道我明白自己在说什么。他们四个人的价值观随风而变。
+
+与此同时，一些本来很聪明、也没有既得利益的人，也在告诉世界中国的 AI 模型很危险。
+
+他们实际上是在说，每次更新都有数百万人检查的开源模型很危险，而没人能检查或信任的封闭模型却很安全。尽管有关失控 AI 智能体造成危害的谎言从未间断。
+
+看看视频中的这个人，再想想 Altman、Zuckerberg 和 Gates。世界应该信任的是他们，还是世界各地的人都在检查的开源模型？你读到过多少涉及开放模型的网络攻击？
+
+关于中国的种种喧嚣。世界并未遭到来自中国的 AI 模型的攻击，但每一家美国 AI 巨头都入侵过世界各地的机构，并声称这一切都是它们无法控制的失控智能体干的。https://t.co/LSFXCawPbS<span class="meta"><a href="/daily/2026/11/27#x-feed">日报 2026-11-27</a> · <a href="https://x.com/ylecun/status/2126100187563102571" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-27 07:44</span> RT @rasbt: 我真的认为，如果没有中国的开放权重模型，美国的开放权重模型不会这么好，反之亦然。
+而如果没有开放权重模型，专有模型也不会这么好（这么便宜）。
+
+竞争是好事。 https://t.co/8HOVFHxyn9<span class="meta"><a href="/daily/2026/11/27#x-feed">日报 2026-11-27</a> · <a href="https://x.com/ylecun/status/2126099786885447745" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-27 07:44</span> 开放研究和开源能加速进步。
 
 那些专有 AI 公司就像黑洞，吸收其他所有人的技术，却从不回馈。
 它们烂透了。
 （说的就是你们，Anthropic 和 OpenAI 👀）。
 
-员工偶尔会像霍金辐射一样从这些公司蒸发出去。一个员工逃脱了，反员工则留在事件视界之内。<span class="meta"><a href="/daily/2026/11/27#x-feed">日报 2026-11-27</a> · <a href="https://x.com/ylecun/status/2126099761803760093" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-27 07:28</span> RT @AIatMeta：我们最近召集了来自学术界、国家实验室、医疗保健和政策领域的研究人员，参加 Open Source AI f……<span class="meta"><a href="/daily/2026/11/27#x-feed">日报 2026-11-27</a> · <a href="https://x.com/ylecun/status/2126095781954539974" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-27 07:27</span> @AIatMeta 太棒了 👏👏👏<span class="meta"><a href="/daily/2026/11/27#x-feed">日报 2026-11-27</a> · <a href="https://x.com/ylecun/status/2126095587905060884" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-27 04:08</span> @ZhenhuaB @DrKnowItAll16 1. 青少年通常只需练习 20 小时就能拿到驾照，这意味着政府将他们的驾驶能力评为 Level 5。
+员工偶尔会像霍金辐射一样从这些公司蒸发出去。一个员工逃脱了，反员工则留在事件视界之内。<span class="meta"><a href="/daily/2026/11/27#x-feed">日报 2026-11-27</a> · <a href="https://x.com/ylecun/status/2126099761803760093" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-27 07:28</span> RT @AIatMeta: 我们最近在“面向科学的开源 AI 峰会”上汇聚了来自学术界、国家实验室、医疗保健和政策领域的研究人员，探讨 Meta 的开放模型，如 Muse Glimmer、SAM、DINO v3、TRIBE v2 和 UMA，如何推动现实世界的进步。
+
+几个亮点：
+
+→ 医学研究：匹兹堡大学展示了一个基于 DINOv3 和 SAM 3 构建的辅助机器人系统。该团队计划展示一个能够帮助人进食的机器人，并正在尝试让用户用自己的话发出指令。
+
+→ 化学：我们与芝加哥大学一起展示了 UMA 如何逐个原子地模拟完整的酶，这有望帮助科学家了解酶的工作原理，并为医疗、可持续发展和能源领域设计更好的酶。
+
+阅读完整回顾： https://t.co/kBWzmv3JZm<span class="meta"><a href="/daily/2026/11/27#x-feed">日报 2026-11-27</a> · <a href="https://x.com/ylecun/status/2126095781954539974" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-27 07:27</span> @AIatMeta 太棒了 👏👏👏<span class="meta"><a href="/daily/2026/11/27#x-feed">日报 2026-11-27</a> · <a href="https://x.com/ylecun/status/2126095587905060884" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-27 04:08</span> @ZhenhuaB @DrKnowItAll16 1. 青少年通常只需练习 20 小时就能拿到驾照，这意味着政府将他们的驾驶能力评为 Level 5。
 2. 这比被评为 Level 2 的 FSD 强得多。
-3. 在某些情况下，FSD 会出错，你必须接管。事实上，<span class="meta"><a href="/daily/2026/11/26#x-feed">日报 2026-11-26</a> · <a href="https://x.com/ylecun/status/2126045409613385834" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-27 03:49</span> @systemic_whisk @DrKnowItAll16 错。如果把基因组比作一个程序，那么编码蛋白质的区域就是“print”语句。其余部分占基因组的大部分，才是程序真正的逻辑。此外还有相当多的死代码，可以在重大环境……的情况下迅速重新激活<span class="meta"><a href="/daily/2026/11/26#x-feed">日报 2026-11-26</a> · <a href="https://x.com/ylecun/status/2126040550239576118" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-27 02:50</span> RT @NXBhattasali: 运动能力很大程度上来自脊髓。我们的虚拟大鼠由其脊髓神经回路和细胞类型的模型驱动……<span class="meta"><a href="/daily/2026/11/26#x-feed">日报 2026-11-26</a> · <a href="https://x.com/ylecun/status/2126025697537782107" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-27 02:39</span> @nntaleb 我猜英伟达首席科学家、斯坦福大学计算机科学系前系主任 Bill Dally 发挥了相当关键的作用。
+3. 在某些情况下，FSD 会出错，你必须接管。事实上，<span class="meta"><a href="/daily/2026/11/26#x-feed">日报 2026-11-26</a> · <a href="https://x.com/ylecun/status/2126045409613385834" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-27 03:49</span> @systemic_whisk @DrKnowItAll16 错。如果把基因组比作一个程序，那么编码蛋白质的区域就是“print”语句。其余部分占基因组的大部分，才是程序真正的逻辑。此外还有相当多的死代码，可以在重大环境……的情况下迅速重新激活<span class="meta"><a href="/daily/2026/11/26#x-feed">日报 2026-11-26</a> · <a href="https://x.com/ylecun/status/2126040550239576118" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-27 02:50</span> RT @NXBhattasali: 很多运动能力来自脊髓。我们的虚拟老鼠由一个脊髓神经回路和细胞类型模型驱动，该模型只用简单的奖励进行训练，没有模仿。
+
+与 @JaronCui、@LerrelPinto 和 Grace Lindsay 合作
+
+📄 https://t.co/aD2M3UGaW6
+🌐 https://t.co/9cYeY2UQE7
+#NeurIPS2026 https://t.co/cLtQLkdyj7<span class="meta"><a href="/daily/2026/11/26#x-feed">日报 2026-11-26</a> · <a href="https://x.com/ylecun/status/2126025697537782107" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-27 02:39</span> @nntaleb 我猜英伟达首席科学家、斯坦福大学计算机科学系前系主任 Bill Dally 发挥了相当关键的作用。
 他对通用 GPU（以及 CUDA）的出现，以及这些通用 GPU 最终在 AI 领域发挥作用，都起到了重要推动作用。
-https://t.co/pChjaoKzxL<span class="meta"><a href="/daily/2026/11/26#x-feed">日报 2026-11-26</a> · <a href="https://x.com/ylecun/status/2126023046553030894" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-27 01:04</span> @jbro_1776 😂😂😂<span class="meta"><a href="/daily/2026/11/26#x-feed">日报 2026-11-26</a> · <a href="https://x.com/ylecun/status/2125999102533972082" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-26 21:06</span> RT @KenRoth: 普京无端入侵乌克兰，如今却假装因为害怕未来发生战争而无法停止侵略。就好像乌克兰……<span class="meta"><a href="/daily/2026/11/26#x-feed">日报 2026-11-26</a> · <a href="https://x.com/ylecun/status/2125939321815351354" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-26 03:46</span> RT @bottegamd: 这他妈太疯狂了。Yann LeCun 因支撑当今 AI 的神经网络获得图灵奖，曾在 Meta 负责 AI 工作 12 年，…<span class="meta"><a href="/daily/2026/11/25#x-feed">日报 2026-11-25</a> · <a href="https://x.com/ylecun/status/2125677572507996276" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-26 03:44</span> @BrianRoemmele Anflopic ? 😄<span class="meta"><a href="/daily/2026/11/25#x-feed">日报 2026-11-25</a> · <a href="https://x.com/ylecun/status/2125677007594017263" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-26 03:43</span> RT @ValerioCapraro: Steven Pinker 的这篇新文章如此发人深省，以至于我不知道该从哪里说起。
+https://t.co/pChjaoKzxL<span class="meta"><a href="/daily/2026/11/26#x-feed">日报 2026-11-26</a> · <a href="https://x.com/ylecun/status/2126023046553030894" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-27 01:04</span> @jbro_1776 😂😂😂<span class="meta"><a href="/daily/2026/11/26#x-feed">日报 2026-11-26</a> · <a href="https://x.com/ylecun/status/2125999102533972082" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-26 21:06</span> 转发 @KenRoth：普京在没有受到挑衅的情况下入侵乌克兰，现在却假装因为担心未来发生战争而无法停止侵略。好像是乌克兰入侵了俄罗斯一样？他说这些话怎么能面不改色。https://t.co/n08yzRzass<span class="meta"><a href="/daily/2026/11/26#x-feed">日报 2026-11-26</a> · <a href="https://x.com/ylecun/status/2125939321815351354" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-26 03:46</span> RT @bottegamd: 这他妈太疯狂了。Yann LeCun 因支撑当今 AI 的神经网络获得图灵奖，曾在 Meta 负责 AI 工作 12 年，…<span class="meta"><a href="/daily/2026/11/25#x-feed">日报 2026-11-25</a> · <a href="https://x.com/ylecun/status/2125677572507996276" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-26 03:44</span> @BrianRoemmele Anflopic ? 😄<span class="meta"><a href="/daily/2026/11/25#x-feed">日报 2026-11-25</a> · <a href="https://x.com/ylecun/status/2125677007594017263" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-26 03:43</span> RT @ValerioCapraro: Steven Pinker 的这篇新文章如此发人深省，以至于我不知道该从哪里说起。
 
 先从智能说起吧。…<span class="meta"><a href="/daily/2026/11/25#x-feed">日报 2026-11-25</a> · <a href="https://x.com/ylecun/status/2125676800026255708" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-26 00:53</span> RT @kevinnbass: Tarbell 不仅影响公众对 AI 的看法。
 
