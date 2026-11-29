@@ -7,7 +7,7 @@
   const mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
   const syncFavicon = () => {
     const theme = root.getAttribute("data-theme") === "light" ? "light" : "dark";
-    const domain = document.body && document.body.getAttribute("data-domain") === "macro" ? "macro" : "ai";
+    const domain = (document.body && document.body.getAttribute("data-domain")) || "ai";
     const icon = document.querySelector('link[rel="icon"]');
     const apple = document.querySelector('link[rel="apple-touch-icon"]');
     if (icon) icon.href = "/favicon-" + domain + "-" + theme + ".svg";
@@ -493,7 +493,12 @@
 (() => {
   const root = document.documentElement;
   const curDomain = document.body.getAttribute("data-domain") || "ai";
-  const DOM = { ai: "AI 情报", macro: "全球宏观" };
+  const domainLabel = (id) => {
+    const link = document.querySelector('.domain-switch a[data-domain="' + id + '"]');
+    if (link && link.textContent.trim()) return link.textContent.trim();
+    if (id === curDomain) return document.body.getAttribute("data-domain-name") || id;
+    return id;
+  };
 
 
   // --- back to top ---
@@ -565,7 +570,7 @@
       html += `<div class="sr-group"><p class="sr-type">${esc(k)} <span>${groups.get(k).length}</span></p><ul>`;
       list.forEach((e) => {
         const i = flat.push(e) - 1;
-        html += `<li><a class="sr-item" href="${esc(e.u)}" data-i="${i}"><span class="sr-dom d-${esc(e.d)}">${esc(DOM[e.d] || e.d)}</span><b>${hl(e.t, terms)}</b>${e.s ? `<small>${hl(e.s, terms)}</small>` : ""}</a></li>`;
+        html += `<li><a class="sr-item" href="${esc(e.u)}" data-i="${i}"><span class="sr-dom d-${esc(e.d)}">${esc(domainLabel(e.d))}</span><b>${hl(e.t, terms)}</b>${e.s ? `<small>${hl(e.s, terms)}</small>` : ""}</a></li>`;
       });
       html += "</ul></div>";
     });

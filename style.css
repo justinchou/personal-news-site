@@ -734,6 +734,8 @@ html.cloud-js[data-cloud-mode="organic"] [data-cloud-sorted] { display: none; }
 .domain-switch a.is-active { color: var(--accent-ink); background: var(--accent); box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 30%, transparent); }
 body[data-domain="macro"] { --accent: #6aa8ff; --accent-ink: #06121f; }
 [data-theme="light"] body[data-domain="macro"] { --accent: #1d5fd1; --accent-ink: #fff; }
+body[data-domain="security"] { --accent: #22c55e; --accent-ink: #052e16; }
+[data-theme="light"] body[data-domain="security"] { --accent: #166534; --accent-ink: #fff; }
 @media (max-width: 900px) {
   .header-inner { flex-wrap: wrap; row-gap: .45rem; }
   .domain-switch { order: 3; }
