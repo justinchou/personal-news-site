@@ -942,30 +942,32 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
   }
   function rowSizes(n, cols) {
     if (n <= 0) return [];
-    if (cols !== 3) {
-      var plain = [];
-      for (var i = 0; i < n; i += cols) plain.push(Math.min(cols, n - i));
-      return plain;
-    }
     var sizes = [];
     var left = n;
+    var width = cols < 1 ? 1 : cols;
     while (left > 0) {
-      if (left === 4) { sizes.push(2, 2); break; }
-      if (left <= 3) { sizes.push(left); break; }
-      sizes.push(3);
-      left -= 3;
-      if (left === 1) {
-        sizes[sizes.length - 1] = 2;
-        sizes.push(2);
-        break;
-      }
+      var take = Math.min(width, left);
+      sizes.push(take);
+      left -= take;
     }
     return sizes;
   }
-  function newsCols(width) {
-    var wide = document.documentElement.getAttribute("data-wide") === "1" && window.innerWidth >= 1440;
-    if (wide && width >= 1200) return 3;
+  // One column count for the whole list. 3 only when every row fills, or when
+  // the only leftover is a single item that can span (7, 13, …). Even counts
+  // that 3 cannot fill use 2 (4 → 2×2, never 3+1). A leftover of 1 stays in
+  // that same count and spans the row.
+  function chooseCount(n, maxCols) {
+    if (n <= 1) return 1;
+    if (maxCols < 3) return 2;
+    if (n % 3 === 0) return 3;
+    if (n % 2 === 0) return 2;
+    if (n % 3 === 1) return 3;
     return 2;
+  }
+  function newsCols(width, n) {
+    var wide = document.documentElement.getAttribute("data-wide") === "1" && window.innerWidth >= 1440;
+    var maxCols = wide && width >= 1200 ? 3 : 2;
+    return chooseCount(n || 0, maxCols);
   }
   function flattenPairs(box) {
     box.querySelectorAll(".row-body[data-owner]").forEach(function (body) {
@@ -1081,7 +1083,10 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
     if (!list || !list.isConnected) return list;
     var w = list.getBoundingClientRect().width;
     if (w < 8) return list;
-    var cols = w < NARROW ? 2 : newsCols(w);
+    var nItems = list.dataset.paired
+      ? list.querySelectorAll(":scope > .pair > .item-row").length
+      : list.querySelectorAll(":scope > .item-row").length;
+    var cols = w < NARROW ? 2 : newsCols(w, nItems);
     if (!list.dataset.paired) list = pairList(list, cols);
     else if (list.dataset.cols !== String(cols)) list = pairList(flattenPairs(list), cols);
     list.classList.toggle("is-narrow", w < NARROW);
@@ -1146,13 +1151,12 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
     card.style.left = "";
     card.style.width = "";
   }
-  // Default X feed is one column. Wide mode uses two, or three when the wall is wide enough
-  // for a card around 420–520px. News rows stay at two until the same wide mode.
+  // Default X feed is one column. Wide mode uses two, so a name can wrap
+  // instead of being squeezed to an ellipsis. News rows stay at two until wide.
   var X_GAP = 13;
   function xColumnCount(width) {
     if (document.documentElement.getAttribute("data-wide") !== "1" || window.innerWidth < 1440) return 1;
-    if (!width || width < 860) return 2;
-    return width >= 1280 ? 3 : 2;
+    return 2;
   }
   function placeWall(wall, recolumn) {
     if (!shown(wall)) return;
