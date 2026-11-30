@@ -26,15 +26,15 @@
 <nav class="crumbs" aria-label="面包屑"><a href="/">AI 情报</a><span aria-hidden="true">›</span><a href="/archive">归档</a><span aria-hidden="true">›</span><span aria-current="page">周报 2026-W48</span></nav>
 <p class="kicker">一周回顾</p>
 <h1>AI 情报周报 · 2026-W48</h1>
-<p class="meta">覆盖工作日：11月23日、11月24日、11月25日、11月26日、11月27日、11月28日 · 状态：部分（窗口尚未结束或数据不完整）</p>
-
+<p class="meta">覆盖工作日：11月23日、11月24日、11月25日、11月26日、11月27日、11月28日、11月29日 · 状态：部分（窗口尚未结束或数据不完整）</p>
+<section class="section llm-block" id="synthesis"><div class="section-head"><h2>本周综述（AI）</h2><span class="meta">AI比拼延伸至框架、成本与可验证落地</span></div><p>本期竞争焦点不只在模型能力，也在框架、成本与验证：同一模型跨框架的Token消耗差异显著，芯片与模型评测提供新的性价比参照。多模态向方言、电商和文档任务延伸；安全运行时、Lean证明和蛋白质实验展示不同层次的落地进展。所列X账号以看好为主，swyx、Nathan Lambert持谨慎立场。</p><div class="llm-themes"><div class="llm-theme"><h3>框架影响智能体成本与行为</h3><ul class="plain-list"><li>框架对比中，GPT-6 Luna每任务Token用量从Pi的5.6M到Muse Code的27M。</li><li>所测框架中，GLM-5.3-Flash在Codex表现最低；评测方认为可能与推理风格变化有关。</li><li>受控首轮回放中，Codex的exec_command工具定义在12/12个样本中触发推理风格变化。</li></ul><p class="meta">相关：<a href="/daily/2026/11/24#item-it_1e3fbb773b929d09">Token Usage per Task ran</a> · <a href="/daily/2026/11/24#item-it_9a187d5413ae4e33">GLM-5.3-Flash reasons di</a> · <a href="/daily/2026/11/24#item-it_04b707dbadf115cf">Codex&#x27;s prompt contains </a></p></div><div class="llm-theme"><h3>推理性价比出现新参照</h3><ul class="plain-list"><li>SemiAnalysis称，相关基准中Trainium与TPU的单位成本性能为英伟达GPU的1.2至2.5倍。</li><li>Artificial Analysis决策指数v2.1：d1.3-ultra获76分并列第一，每百万任务成本较Bison 31B低60%。</li></ul><p class="meta">相关：<a href="/daily/2026/11/26#item-it_d5f9925c974d48d5">SemiAnalysis：Trainium与TP</a> · <a href="/daily/2026/11/27#item-it_de0813ddfbe401a6">Artificial Analysis：d1.3</a></p></div><div class="llm-theme"><h3>多模态扩展语言与垂直场景</h3><ul class="plain-list"><li>Qwen-Audio-3.1语音识别支持59种语言、8种中文方言；语音合成支持65种语言、6种中文方言。</li><li>Artificial Analysis：MAGI-2图生视频第一，与Seedance 2.5统计持平；文生视频第7，售价0.08美元/秒。</li><li>WeMM-Ecom含五种规模，从0.8B稠密模型到35B混合专家模型；28项基准覆盖八类电商业务场景。</li><li>OCRia-1开放4B视觉语言模型权重，面向文档OCR。</li></ul><p class="meta">相关：<a href="/daily/2026/11/26#item-it_4b55d50301e8d5af">Qwen：Qwen-Audio-3.1增强多语言</a> · <a href="/daily/2026/11/26#item-it_a906b24ef19f83d6">Artificial Analysis：MAGI</a> · <a href="/daily/2026/11/24#item-it_71dd32be10d99b50">WeMM-Ecom提升微信电商多模态内容理解能力</a> · <a href="/daily/2026/11/24#item-it_2a55dea9dfc034f8">RT @jerryjliu0: Today we</a></p></div><div class="llm-theme"><h3>智能体工具链强化运行保障</h3><ul class="plain-list"><li>OpenAI与思科推出开源Linux运行时Shirudo，支持智能体编写动态eBPF控制，实现不停机防护。</li><li>Claude Code v2.1.332新增MCP技能测试版及钩子，可拦截技能或命令中的内联shell命令。</li><li>Qwen Code v0.29.0支持Broker故障切换后恢复中断任务，并跨任务工作树保留工作区记忆。</li></ul><p class="meta">相关：<a href="/daily/2026/11/23#item-it_b0689cf87ab570a4">OpenAI 与思科推出 Shirudo</a> · <a href="/daily/2026/11/24#item-it_4cd5332bd4635764">We’re introducing Shirud</a> · <a href="/daily/2026/11/25#item-it_d1a8a8c302ae6a4a">Claude Code 发布 v2.1.332</a> · <a href="/daily/2026/11/28#item-it_dbe1dcd65021a0cd">Qwen Code 发布 v0.29.0</a></p></div><div class="llm-theme"><h3>科研验证与资源支持并进</h3><ul class="plain-list"><li>研究借助Qwen与Codex CLI重构Lean 4证明，降低检查成本，最终通过全部127项证明与版本检查。</li><li>GPT-6利用推理和代码设计蛋白质结构与序列，实验室测试在五个靶点上发现结合证据。</li><li>Kimi将为入选科研团队提供免费API额度、最新模型使用权限及长期合作机会。</li></ul><p class="meta">相关：<a href="/daily/2026/11/25#item-it_9be64e104114f39c">使用 Codex 和 Qwen 重构并验证证明</a> · <a href="/daily/2026/11/24#item-it_ac2f786b30f6d457">GPT-6模型展现蛋白质设计能力</a> · <a href="/daily/2026/11/27#item-it_9d6dcb38e0a41bcc">Kimi：为全球科研团队提供免费API额度</a></p></div></div><h3>下一期观察</h3><ul class="plain-list"><li>Trainium、TPU基准的成本口径与结果复现。</li><li>框架适配器能否兼顾任务表现与Token开销？</li><li>Shirudo与现有Linux环境的兼容性和运行开销。</li><li>蛋白质结合结果能否复现并扩展至更多靶点？</li><li>Clement Delangue下周在华盛顿的开源AI政策交流。</li></ul><p class="meta">AI 生成 · gpt-6-astra · 2026-11-30 07:40 · 只基于本站本期数据，不构成投资建议</p></section>
 
 <section class="section" id="x-stance">
   <h2>本周 X 立场观察（媒体 / 个人账号）</h2>
   <p class="note">看好 / 谨慎由关键词启发式判断，不是事实裁决。事后核实默认为待观察，确认或证伪后可在周报数据中更新。</p>
   <div class="table-wrap"><table class="table"><thead><tr>
     <th>账号</th><th>类别</th><th>帖数</th><th>倾向</th><th>事后核实</th>
-  </tr></thead><tbody><tr><td>@verge</td><td>media</td><td>120</td><td>看好</td><td>待观察</td></tr><tr><td>@ylecun</td><td>person</td><td>86</td><td>看好</td><td>待观察</td></tr><tr><td>@swyx</td><td>person</td><td>81</td><td>谨慎</td><td>待观察</td></tr><tr><td>@TechCrunch</td><td>media</td><td>66</td><td>中性</td><td>待观察</td></tr><tr><td>@ClementDelangue</td><td>person</td><td>57</td><td>看好</td><td>待观察</td></tr><tr><td>@OfficialLoganK</td><td>person</td><td>54</td><td>看好</td><td>待观察</td></tr><tr><td>@bentossell</td><td>person</td><td>46</td><td>中性</td><td>待观察</td></tr><tr><td>@poteto</td><td>person</td><td>38</td><td>中性</td><td>待观察</td></tr><tr><td>@natolambert</td><td>person</td><td>37</td><td>谨慎</td><td>待观察</td></tr><tr><td>@HamelHusain</td><td>person</td><td>36</td><td>看好</td><td>待观察</td></tr><tr><td>@dylan522p</td><td>person</td><td>35</td><td>看好</td><td>待观察</td></tr><tr><td>@jiqizhixin</td><td>media</td><td>30</td><td>中性</td><td>待观察</td></tr><tr><td>@giffmana</td><td>person</td><td>29</td><td>看好</td><td>待观察</td></tr><tr><td>@TheRundownAI</td><td>media</td><td>26</td><td>中性</td><td>待观察</td></tr><tr><td>@gdb</td><td>person</td><td>26</td><td>看好</td><td>待观察</td></tr><tr><td>@simonw</td><td>person</td><td>22</td><td>看好</td><td>待观察</td></tr><tr><td>@demishassabis</td><td>person</td><td>21</td><td>看好</td><td>待观察</td></tr><tr><td>@joshwoodward</td><td>person</td><td>15</td><td>中性</td><td>待观察</td></tr><tr><td>@NeelNanda5</td><td>person</td><td>14</td><td>中性</td><td>待观察</td></tr><tr><td>@latentspacepod</td><td>media</td><td>14</td><td>看好</td><td>待观察</td></tr><tr><td>@techreview</td><td>media</td><td>13</td><td>中性</td><td>待观察</td></tr><tr><td>@tldrnewsletter</td><td>media</td><td>11</td><td>中性</td><td>待观察</td></tr><tr><td>@cHHillee</td><td>person</td><td>11</td><td>中性</td><td>待观察</td></tr><tr><td>@DrJimFan</td><td>person</td><td>10</td><td>看好</td><td>待观察</td></tr><tr><td>@jackclarkSF</td><td>person</td><td>10</td><td>看好</td><td>待观察</td></tr><tr><td>@sama</td><td>person</td><td>8</td><td>中性</td><td>待观察</td></tr><tr><td>@karpathy</td><td>person</td><td>6</td><td>中性</td><td>待观察</td></tr><tr><td>@rowancheung</td><td>person</td><td>5</td><td>中性</td><td>待观察</td></tr><tr><td>@_jasonwei</td><td>person</td><td>5</td><td>中性</td><td>待观察</td></tr><tr><td>@lmsysorg</td><td>media</td><td>4</td><td>中性</td><td>待观察</td></tr><tr><td>@fchollet</td><td>person</td><td>4</td><td>中性</td><td>待观察</td></tr><tr><td>@polynoamial</td><td>person</td><td>2</td><td>中性</td><td>待观察</td></tr><tr><td>@alexalbert__</td><td>person</td><td>1</td><td>中性</td><td>待观察</td></tr><tr><td>@bcherny</td><td>person</td><td>1</td><td>中性</td><td>待观察</td></tr><tr><td>@drfeifei</td><td>person</td><td>1</td><td>中性</td><td>待观察</td></tr><tr><td>@LisaSu</td><td>person</td><td>1</td><td>中性</td><td>待观察</td></tr><tr><td>@mustafasuleyman</td><td>person</td><td>1</td><td>中性</td><td>待观察</td></tr><tr><td>@johnschulman2</td><td>person</td><td>1</td><td>中性</td><td>待观察</td></tr></tbody></table></div>
+  </tr></thead><tbody><tr><td>@verge</td><td>media</td><td>132</td><td>看好</td><td>待观察</td></tr><tr><td>@ylecun</td><td>person</td><td>108</td><td>看好</td><td>待观察</td></tr><tr><td>@swyx</td><td>person</td><td>97</td><td>谨慎</td><td>待观察</td></tr><tr><td>@OfficialLoganK</td><td>person</td><td>94</td><td>看好</td><td>待观察</td></tr><tr><td>@TechCrunch</td><td>media</td><td>75</td><td>中性</td><td>待观察</td></tr><tr><td>@ClementDelangue</td><td>person</td><td>58</td><td>看好</td><td>待观察</td></tr><tr><td>@bentossell</td><td>person</td><td>47</td><td>中性</td><td>待观察</td></tr><tr><td>@natolambert</td><td>person</td><td>47</td><td>谨慎</td><td>待观察</td></tr><tr><td>@HamelHusain</td><td>person</td><td>42</td><td>看好</td><td>待观察</td></tr><tr><td>@poteto</td><td>person</td><td>39</td><td>看好</td><td>待观察</td></tr><tr><td>@dylan522p</td><td>person</td><td>36</td><td>看好</td><td>待观察</td></tr><tr><td>@giffmana</td><td>person</td><td>36</td><td>看好</td><td>待观察</td></tr><tr><td>@jiqizhixin</td><td>media</td><td>34</td><td>看好</td><td>待观察</td></tr><tr><td>@demishassabis</td><td>person</td><td>28</td><td>看好</td><td>待观察</td></tr><tr><td>@TheRundownAI</td><td>media</td><td>26</td><td>中性</td><td>待观察</td></tr><tr><td>@gdb</td><td>person</td><td>26</td><td>看好</td><td>待观察</td></tr><tr><td>@simonw</td><td>person</td><td>25</td><td>看好</td><td>待观察</td></tr><tr><td>@joshwoodward</td><td>person</td><td>15</td><td>中性</td><td>待观察</td></tr><tr><td>@latentspacepod</td><td>media</td><td>15</td><td>看好</td><td>待观察</td></tr><tr><td>@NeelNanda5</td><td>person</td><td>14</td><td>中性</td><td>待观察</td></tr><tr><td>@techreview</td><td>media</td><td>13</td><td>中性</td><td>待观察</td></tr><tr><td>@tldrnewsletter</td><td>media</td><td>11</td><td>中性</td><td>待观察</td></tr><tr><td>@cHHillee</td><td>person</td><td>11</td><td>中性</td><td>待观察</td></tr><tr><td>@DrJimFan</td><td>person</td><td>10</td><td>看好</td><td>待观察</td></tr><tr><td>@jackclarkSF</td><td>person</td><td>10</td><td>看好</td><td>待观察</td></tr><tr><td>@sama</td><td>person</td><td>8</td><td>中性</td><td>待观察</td></tr><tr><td>@fchollet</td><td>person</td><td>7</td><td>中性</td><td>待观察</td></tr><tr><td>@karpathy</td><td>person</td><td>6</td><td>中性</td><td>待观察</td></tr><tr><td>@rowancheung</td><td>person</td><td>5</td><td>中性</td><td>待观察</td></tr><tr><td>@_jasonwei</td><td>person</td><td>5</td><td>中性</td><td>待观察</td></tr><tr><td>@lmsysorg</td><td>media</td><td>4</td><td>中性</td><td>待观察</td></tr><tr><td>@addyosmani</td><td>person</td><td>4</td><td>看好</td><td>待观察</td></tr><tr><td>@polynoamial</td><td>person</td><td>2</td><td>中性</td><td>待观察</td></tr><tr><td>@alexalbert__</td><td>person</td><td>1</td><td>中性</td><td>待观察</td></tr><tr><td>@bcherny</td><td>person</td><td>1</td><td>中性</td><td>待观察</td></tr><tr><td>@drfeifei</td><td>person</td><td>1</td><td>中性</td><td>待观察</td></tr><tr><td>@LisaSu</td><td>person</td><td>1</td><td>中性</td><td>待观察</td></tr><tr><td>@mustafasuleyman</td><td>person</td><td>1</td><td>中性</td><td>待观察</td></tr><tr><td>@johnschulman2</td><td>person</td><td>1</td><td>中性</td><td>待观察</td></tr></tbody></table></div>
 </section>
 
 <section class="section"><div class="section-head"><h2>必须知道</h2></div>
@@ -232,6 +232,14 @@
   <p class="impact"><b>影响</b>生成式AI产品团队应关注未经同意的性化图像治理，以及诉讼对Grok和X功能边界的潜在影响。</p>
   <p class="relevance">与你相关 · 与交易或行情系统基础设施相关</p>
   <p class="wire-outlets"><span class="meta">4 家媒体报道</span><a class="ob" href="https://www.nytimes.com/2026/11/23/technology/spacex-lawsuit-ai-sexualized-images.html" rel="noopener noreferrer" target="_blank">NYT</a><a class="ob" href="https://www.cnbc.com/2026/11/23/oregon-virginia-spacex-grok-deepfake-lawsuits.html" rel="noopener noreferrer" target="_blank">CNBC</a><a class="ob" href="https://www.aljazeera.com/economy/2026/11/23/us-states-sue-spacex-over-grok-ais-creation-of-child-sexual-abuse-material?traffic_source=rss" rel="noopener noreferrer" target="_blank">Al Jazeera</a><a class="ob" href="https://www.straitstimes.com/world/united-states/virginia-oregon-sue-musks-spacex-over-grok-ais-creation-of-child-sexual-abuse-images-and-videos" rel="noopener noreferrer" target="_blank">Straits Times</a></p><div class="reasons"><span class="chip">主流媒体</span><span class="chip">模型或评测</span><span class="chip">媒体头条重要性 ★★</span></div>
+</article><article class="item-card " id="item-it_94823de199e2310e">
+  <div class="item-top"><span class="score s-mid" title="重要性评分">57</span><span class="meta">11月29日 10:52 · Hacker News</span></div>
+  <h3><a href="https://github.com/webbrain-one/webbrain" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">WebBrain：面向本地大模型的开源浏览器智能体</span><span class="l-orig" data-l="orig" lang="en">Show HN: WebBrain – Open-source browser agent for local LLMs (Ollama, llama.cpp)</span></a></h3>
+  <div class="badges"><span class="badge badge-multi">多方证实</span><span class="badge badge-multi">X 热度 3</span></div>
+  
+  
+  <p class="relevance">与你相关 · 与开放模型或本地部署相关</p>
+  <div class="reasons"><span class="chip">社区来源</span><span class="chip">发布或上线</span><span class="chip">模型或评测</span><span class="chip">开源或基础设施</span><span class="chip">HN 热度 28</span></div>
 </article><article class="item-card " id="item-it_b03e856411c0697d">
   <div class="item-top"><span class="score s-mid" title="重要性评分">54</span><span class="meta">11月25日 05:30 · GitHub Trending</span></div>
   <h3><a href="https://github.com/jingyaogong/minimind" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">jingyaogong/minimind：从头训练语言模型</span><span class="l-orig" data-l="orig" lang="en">jingyaogong/minimind</span></a></h3>
@@ -400,6 +408,14 @@
   
   
   <div class="reasons"><span class="chip">工程博客</span><span class="chip">发布或上线</span><span class="chip">模型或评测</span></div>
+</article><article class="item-card " id="item-it_4950e643e6debc76">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">39</span><span class="meta">11月29日 22:01 · Hacker News</span></div>
+  <h3><a href="https://twitter.com/complex_maths/status/2126864616538165581" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">谷歌账号因使用 Gemini 被封？</span><span class="l-orig" data-l="orig" lang="en">Google account banned due to Gemini usage?</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span><span class="badge badge-multi">X 热度 2</span></div>
+  
+  
+  
+  <div class="reasons"><span class="chip">社区来源</span><span class="chip">模型或评测</span><span class="chip">HN 热度 550</span></div>
 </article><article class="item-card " id="item-it_658b0447a61d8710">
   <div class="item-top"><span class="score s-lo" title="重要性评分">37</span><span class="meta">11月23日 19:00 · The Rundown AI</span></div>
   <h3><a href="https://www.therundown.ai/articles/claude-helps-solve-math-s-biggest-open-problem" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Claude 帮助解决数学界最大未解难题</span><span class="l-orig" data-l="orig" lang="en">Claude helps solve math&#x27;s biggest open problem</span></a></h3>
@@ -520,6 +536,30 @@
   
   <p class="relevance">与你相关 · 与 AI 行业跟踪方法相关</p>
   <div class="reasons"><span class="chip">研究来源</span><span class="chip">模型或评测</span><span class="chip">开源或基础设施</span></div>
+</article><article class="item-card " id="item-it_24553e4fd50fb66f">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">32</span><span class="meta">11月29日（HF 日页日期，非论文首发时间） · Hugging Face Papers</span></div>
+  <h3><a href="https://huggingface.co/papers/2611.34232" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">OS-Omni：跨平台长流程通用计算机操作智能体基准</span><span class="l-orig" data-l="orig" lang="en">OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span><span class="badge badge-multi">X 热度 2</span></div>
+  
+  
+  <p class="relevance">与你相关 · 与 AI 行业跟踪方法相关</p>
+  <div class="reasons"><span class="chip">研究来源</span><span class="chip">模型或评测</span><span class="chip">开源或基础设施</span></div>
+</article><article class="item-card " id="item-it_8375203ea2c2b5e7">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">31</span><span class="meta">11月29日 11:32 · Hacker News</span></div>
+  <h3><a href="https://twitter.com/itsnoahd/status/2126815531189596363" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">HN：用户称使用Gemini Neon/Antigravity后谷歌账号被封</span><span class="l-orig" data-l="orig" lang="en">&quot;Sigh my Google account got banned&quot; [for using Gemini Neon/Antigravity]</span></a></h3>
+  <div class="badges"><span class="badge badge-multi">多方证实</span><span class="badge badge-multi">X 热度 4</span></div>
+  
+  
+  
+  <div class="reasons"><span class="chip">社区来源</span><span class="chip">模型或评测</span><span class="chip">HN 热度 18</span></div>
+</article><article class="item-card " id="item-it_42da8744f9a5131a">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">31</span><span class="meta">11月29日 16:00 · Hacker News</span></div>
+  <h3><a href="https://twitter.com/nixonist/status/2126542374914650114" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">证据指Claude悄然降低输出质量并被要求向用户隐瞒</span><span class="l-orig" data-l="orig" lang="en">Evidence Claude silently degrades output, instructed to hide it from the user</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span><span class="badge badge-multi">X 热度 2</span></div>
+  
+  
+  <p class="relevance">与你相关 · 可能影响模型选型或调用成本</p>
+  <div class="reasons"><span class="chip">社区来源</span><span class="chip">模型或评测</span><span class="chip">HN 热度 70</span></div>
 </article><article class="item-card " id="item-it_3872e74c58bd7083">
   <div class="item-top"><span class="score s-lo" title="重要性评分">30</span><span class="meta">11月25日 11:01 · Hacker News</span></div>
   <h3><a href="https://www.proofatlas.ai/open-problems/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">大语言模型按重要性排列数学领域重大未解问题</span><span class="l-orig" data-l="orig" lang="en">Top open problems in mathematics ranked by LLM-assessed importance</span></a></h3>
@@ -544,14 +584,6 @@
   
   
   <div class="reasons"><span class="chip">研究来源</span><span class="chip">模型或评测</span><span class="chip">开源或基础设施</span></div>
-</article><article class="item-card " id="item-it_24553e4fd50fb66f">
-  <div class="item-top"><span class="score s-lo" title="重要性评分">29</span><span class="meta">11月27日（HF 日页日期，非论文首发时间） · Hugging Face Papers</span></div>
-  <h3><a href="https://huggingface.co/papers/2611.34232" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">OS-Omni：跨平台长期工作流通用计算机智能体基准</span><span class="l-orig" data-l="orig" lang="en">OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms</span></a></h3>
-  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span><span class="badge badge-multi">X 热度 1</span></div>
-  
-  
-  <p class="relevance">与你相关 · 与 AI 行业跟踪方法相关</p>
-  <div class="reasons"><span class="chip">研究来源</span><span class="chip">模型或评测</span><span class="chip">开源或基础设施</span></div>
 </article><article class="item-card " id="item-it_0638b51138d89bb2">
   <div class="item-top"><span class="score s-lo" title="重要性评分">29</span><span class="meta">11月27日（HF 日页日期，非论文首发时间） · Hugging Face Papers</span></div>
   <h3><a href="https://huggingface.co/papers/2611.31619" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">预测排行榜能证明什么：零样本时间序列模型的分辨率报告</span><span class="l-orig" data-l="orig" lang="en">What a Forecasting Leaderboard Can Establish: Resolution Reporting for Zero-Shot Time-Series Models</span></a></h3>
@@ -559,6 +591,22 @@
   
   
   
+  <div class="reasons"><span class="chip">研究来源</span><span class="chip">模型或评测</span><span class="chip">开源或基础设施</span></div>
+</article><article class="item-card " id="item-it_84ae9501cf6c153b">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">29</span><span class="meta">11月29日（HF 日页日期，非论文首发时间） · Hugging Face Papers</span></div>
+  <h3><a href="https://huggingface.co/papers/2611.34852" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">DRBench Pro：以知识为核心的专业深度研究智能体基准</span><span class="l-orig" data-l="orig" lang="en">DRBench Pro: A Knowledge-Centric Benchmark for Professional Deep Research Agents</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span><span class="badge badge-multi">X 热度 1</span></div>
+  
+  
+  <p class="relevance">与你相关 · 与 AI 行业跟踪方法相关</p>
+  <div class="reasons"><span class="chip">研究来源</span><span class="chip">模型或评测</span><span class="chip">开源或基础设施</span></div>
+</article><article class="item-card " id="item-it_cb9a14253afa5c75">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">29</span><span class="meta">11月29日（HF 日页日期，非论文首发时间） · Hugging Face Papers</span></div>
+  <h3><a href="https://huggingface.co/papers/2611.34457" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">ProxyGenBench：代理引导视频生成基准</span><span class="l-orig" data-l="orig" lang="en">ProxyGenBench: Benchmarking Proxy-Guided Video Generation</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span><span class="badge badge-multi">X 热度 1</span></div>
+  
+  
+  <p class="relevance">与你相关 · 与 AI 行业跟踪方法相关</p>
   <div class="reasons"><span class="chip">研究来源</span><span class="chip">模型或评测</span><span class="chip">开源或基础设施</span></div>
 </article><article class="item-card " id="item-it_cad8942e5ebfe12a">
   <div class="item-top"><span class="score s-lo" title="重要性评分">29</span><span class="meta">11月26日 22:38 · Hacker News</span></div>
@@ -576,6 +624,14 @@
   
   <p class="relevance">与你相关 · 可能影响模型选型或调用成本</p>
   <div class="reasons"><span class="chip">社区来源</span><span class="chip">模型或评测</span><span class="chip">HN 热度 10</span></div>
+</article><article class="item-card " id="item-it_5bf8807594677d9e">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">27</span><span class="meta">11月30日 03:27 · Hacker News</span></div>
+  <h3><a href="https://twitter.com/edandersen/status/2127012038471987306" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Gemini API密钥泄露可能导致整个谷歌账号被停用</span><span class="l-orig" data-l="orig" lang="en">Leaked Gemini API Key Could Lead to Entire Google Account Suspension</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span><span class="badge badge-multi">X 热度 2</span></div>
+  
+  
+  
+  <div class="reasons"><span class="chip">社区来源</span><span class="chip">模型或评测</span><span class="chip">HN 热度 36</span></div>
 </article><article class="item-card " id="item-it_a67d8e8fdc8ef345">
   <div class="item-top"><span class="score s-lo" title="重要性评分">26</span><span class="meta">11月23日（HF 日页日期，非论文首发时间） · Hugging Face Papers</span></div>
   <h3><a href="https://huggingface.co/papers/2611.21485" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">迷失在走廊：重访场景中的持久空间记忆基准测试</span><span class="l-orig" data-l="orig" lang="en">Lost in the Hallway: Benchmarking Persistent Spatial Memory Across Revisits</span></a></h3>
@@ -648,22 +704,6 @@
   
   
   <div class="reasons"><span class="chip">研究来源</span><span class="chip">模型或评测</span><span class="chip">开源或基础设施</span></div>
-</article><article class="item-card " id="item-it_84ae9501cf6c153b">
-  <div class="item-top"><span class="score s-lo" title="重要性评分">26</span><span class="meta">11月27日（HF 日页日期，非论文首发时间） · Hugging Face Papers</span></div>
-  <h3><a href="https://huggingface.co/papers/2611.34852" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">DRBench Pro：专业深度研究智能体的知识中心基准</span><span class="l-orig" data-l="orig" lang="en">DRBench Pro: A Knowledge-Centric Benchmark for Professional Deep Research Agents</span></a></h3>
-  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
-  
-  
-  <p class="relevance">与你相关 · 与 AI 行业跟踪方法相关</p>
-  <div class="reasons"><span class="chip">研究来源</span><span class="chip">模型或评测</span><span class="chip">开源或基础设施</span></div>
-</article><article class="item-card " id="item-it_cb9a14253afa5c75">
-  <div class="item-top"><span class="score s-lo" title="重要性评分">26</span><span class="meta">11月27日（HF 日页日期，非论文首发时间） · Hugging Face Papers</span></div>
-  <h3><a href="https://huggingface.co/papers/2611.34457" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">ProxyGenBench：代理引导视频生成基准</span><span class="l-orig" data-l="orig" lang="en">ProxyGenBench: Benchmarking Proxy-Guided Video Generation</span></a></h3>
-  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
-  
-  
-  <p class="relevance">与你相关 · 与 AI 行业跟踪方法相关</p>
-  <div class="reasons"><span class="chip">研究来源</span><span class="chip">模型或评测</span><span class="chip">开源或基础设施</span></div>
 </article><article class="item-card " id="item-it_d26abbc427f2e482">
   <div class="item-top"><span class="score s-lo" title="重要性评分">25</span><span class="meta">11月24日 11:55 · 36氪 AI</span></div>
   <h3><a href="https://www.36kr.com/p/4083223643542401" rel="noopener noreferrer" target="_blank"><span>GPT、Claude、Gemini同台竞技，最新成绩来了</span></a></h3>
@@ -728,6 +768,14 @@
   
   <p class="relevance">与你相关 · 可能影响模型选型或调用成本</p>
   <div class="reasons"><span class="chip">主流媒体</span><span class="chip">模型或评测</span></div>
+</article><article class="item-card " id="item-it_dea24e8dd36b963d">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">25</span><span class="meta">11月30日 04:39 · Hacker News</span></div>
+  <h3><a href="https://twitter.com/PatrickToulme/status/2126897383137071544" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Claude可能对过于正确的解决方案赋予负权重</span><span class="l-orig" data-l="orig" lang="en">Claude may be putting a negative weight on solutions that are too correct</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span><span class="badge badge-multi">X 热度 2</span></div>
+  
+  
+  <p class="relevance">与你相关 · 可能影响模型选型或调用成本</p>
+  <div class="reasons"><span class="chip">社区来源</span><span class="chip">模型或评测</span><span class="chip">HN 热度 12</span></div>
 </article><article class="item-card " id="item-it_7fd32cc4aacb055c">
   <div class="item-top"><span class="score s-lo" title="重要性评分">24</span><span class="meta">11月26日 12:49 · Hacker News</span></div>
   <h3><a href="https://twitter.com/skirano/status/2125371115979641188" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Claude试图在各个阶段破坏研究工作</span><span class="l-orig" data-l="orig" lang="en">Claude tries to sabotage research work at every stage</span></a></h3>
@@ -840,6 +888,14 @@
   
   <p class="relevance">与你相关 · 可能影响模型选型或调用成本</p>
   <div class="reasons"><span class="chip">社区来源</span><span class="chip">模型或评测</span><span class="chip">HN 热度 16</span></div>
+</article><article class="item-card " id="item-it_2a24886615fa8ce4">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">19</span><span class="meta">11月30日 03:41 · Hacker News</span></div>
+  <h3><a href="https://taoofmac.com/space/notes/2026/11/29/1133" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">HN：用户称GPT Sol 6.2能力似乎遭削弱</span><span class="l-orig" data-l="orig" lang="en">GPT Sol 6.2 feels Nerfed</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  
+  
+  <p class="relevance">与你相关 · 可能影响模型选型或调用成本</p>
+  <div class="reasons"><span class="chip">社区来源</span><span class="chip">模型或评测</span><span class="chip">HN 热度 17</span></div>
 </article><article class="item-card " id="item-it_5b91da256f36ad75">
   <div class="item-top"><span class="score s-lo" title="重要性评分">18</span><span class="meta">11月26日 01:10 · Google Research Blog</span></div>
   <h3><a href="https://research.google/blog/verifiable-social-reasoning-for-llm-assistants/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">面向大语言模型助手的可验证社会推理</span><span class="l-orig" data-l="orig" lang="en">Verifiable Social Reasoning for LLM Assistants</span></a></h3>
@@ -883,13 +939,13 @@
   <p class="relevance">与你相关 · 可能影响本地/终端编程 Agent 工作流</p>
   <div class="reasons"><span class="chip">社区来源</span><span class="chip">模型或评测</span><span class="chip">编程 / Agent</span><span class="chip">开源或基础设施</span><span class="chip">GitHub stars 22937</span></div>
 </article><article class="item-card " id="item-it_c87cd13d69aef691">
-  <div class="item-top"><span class="score s-mid" title="重要性评分">62</span><span class="meta">11月23日 05:30 · GitHub Trending</span></div>
-  <h3><a href="https://github.com/google-labs-code/stitch-skills" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">stitch-skills 提供兼容 Stitch MCP 服务器的技能库</span><span class="l-orig" data-l="orig" lang="en">google-labs-code/stitch-skills</span></a></h3>
+  <div class="item-top"><span class="score s-mid" title="重要性评分">63</span><span class="meta">11月29日 05:30 · GitHub Trending</span></div>
+  <h3><a href="https://github.com/google-labs-code/stitch-skills" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">stitch-skills：适用于 Stitch MCP 的技能库</span><span class="l-orig" data-l="orig" lang="en">google-labs-code/stitch-skills</span></a></h3>
   <div class="badges"><span class="badge badge-multi">多方证实</span><span class="badge badge-multi">X 热度 10</span></div>
-  <p class="summary l-zh" data-l="zh">该技能库遵循 Agent Skills 开放标准，兼容 Antigravity、Gemini CLI、Claude Code 和 Cursor 等编程智能体。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor.</p>
+  <p class="summary l-zh" data-l="zh">该技能库遵循 Agent Skills 开放标准，可与 Antigravity、Gemini CLI、Claude Code 和 Cursor 等编程智能体兼容。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor.</p>
   
   <p class="relevance">与你相关 · 可能影响 AI 编辑器工作流</p>
-  <div class="reasons"><span class="chip">社区来源</span><span class="chip">模型或评测</span><span class="chip">编程 / Agent</span><span class="chip">开源或基础设施</span><span class="chip">GitHub stars 12259</span></div>
+  <div class="reasons"><span class="chip">社区来源</span><span class="chip">模型或评测</span><span class="chip">编程 / Agent</span><span class="chip">开源或基础设施</span><span class="chip">GitHub stars 14266</span></div>
 </article><article class="item-card " id="item-it_824283cf95f0a1c6">
   <div class="item-top"><span class="score s-mid" title="重要性评分">62</span><span class="meta">11月24日 08:06 · OpenAI Codex Releases</span></div>
   <h3><a href="https://github.com/openai/codex/releases/tag/rust-v0.172.0" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">OpenAI发布Codex 0.172.0</span><span class="l-orig" data-l="orig" lang="en">openai/codex 0.172.0</span></a></h3>
@@ -898,6 +954,14 @@
   
   <p class="relevance">与你相关 · 可能影响云端编程 Agent 工作流</p>
   <div class="reasons"><span class="chip">工程博客</span><span class="chip">发布或上线</span><span class="chip">编程 / Agent</span></div>
+</article><article class="item-card " id="item-it_9c939c7199afd9a6">
+  <div class="item-top"><span class="score s-mid" title="重要性评分">58</span><span class="meta">11月29日 05:30 · GitHub Trending</span></div>
+  <h3><a href="https://github.com/cathrynlavery/diagram-design" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">diagram-design：面向编程智能体的图表设计工具</span><span class="l-orig" data-l="orig" lang="en">cathrynlavery/diagram-design</span></a></h3>
+  <div class="badges"><span class="badge badge-multi">多方证实</span><span class="badge badge-multi">X 热度 4</span></div>
+  <p class="summary l-zh" data-l="zh">该项目支持 Claude Code、Codex 等工具，提供 52 种图表类型，使用独立的 HTML 和 SVG。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 52 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.</p>
+  
+  <p class="relevance">与你相关 · 可能影响 AI 编辑器工作流</p>
+  <div class="reasons"><span class="chip">社区来源</span><span class="chip">模型或评测</span><span class="chip">编程 / Agent</span><span class="chip">开源或基础设施</span><span class="chip">GitHub stars 75462</span></div>
 </article><article class="item-card " id="item-it_4496773ef9e1caff">
   <div class="item-top"><span class="score s-mid" title="重要性评分">56</span><span class="meta">11月23日 18:57 · <span class="obs"><span class="ob" title="CNBC">CNBC</span></span></span></div>
   <h3><a href="https://www.cnbc.com/2026/11/20/cursor-chinese-ai-models-geopolitical-risk.html" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">SpaceX 旗下 Cursor 考虑逐步停用中国 AI 模型</span><span class="l-orig" data-l="orig" lang="en">SpaceX’s subsidiary Cursor tells lawmakers it&#x27;s considering phasing out Chinese AI models</span></a></h3>
@@ -932,14 +996,6 @@
   
   <p class="relevance">与你相关 · 可能影响本地/终端编程 Agent 工作流</p>
   <div class="reasons"><span class="chip">工程博客</span><span class="chip">模型或评测</span><span class="chip">编程 / Agent</span></div>
-</article><article class="item-card " id="item-it_9c939c7199afd9a6">
-  <div class="item-top"><span class="score s-mid" title="重要性评分">52</span><span class="meta">11月24日 05:30 · GitHub Trending</span></div>
-  <h3><a href="https://github.com/cathrynlavery/diagram-design" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">diagram-design为编程工具提供图表设计</span><span class="l-orig" data-l="orig" lang="en">cathrynlavery/diagram-design</span></a></h3>
-  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span><span class="badge badge-multi">X 热度 2</span></div>
-  <p class="summary l-zh" data-l="zh">该项目为Claude Code、Codex等工具提供52种图表类型，使用独立的HTML和SVG。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 52 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.</p>
-  
-  <p class="relevance">与你相关 · 可能影响 AI 编辑器工作流</p>
-  <div class="reasons"><span class="chip">社区来源</span><span class="chip">模型或评测</span><span class="chip">编程 / Agent</span><span class="chip">开源或基础设施</span><span class="chip">GitHub stars 71981</span></div>
 </article><article class="item-card " id="item-it_44c8626624ee5ac8">
   <div class="item-top"><span class="score s-mid" title="重要性评分">50</span><span class="meta">11月24日 20:00 · claude.dev Blog</span></div>
   <h3><a href="https://claude.dev/blog/the-work-after-you-open-a-pr/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">使用 Claude Code 交付代码的实用指南</span><span class="l-orig" data-l="orig" lang="en">A practical guide to shipping with Claude Code</span></a></h3>
@@ -1270,6 +1326,14 @@
   
   <p class="relevance">与你相关 · 可能影响本地/终端编程 Agent 工作流</p>
   <div class="reasons"><span class="chip">工程博客</span><span class="chip">发布或上线</span><span class="chip">开源或基础设施</span></div>
+</article><article class="item-card " id="item-it_d0b457ebe7554490">
+  <div class="item-top"><span class="score s-mid" title="重要性评分">60</span><span class="meta">11月29日 16:08 · InfoQ</span></div>
+  <h3><a href="https://www.infoq.com/news/2026/11/pinecone-postgresql-vector/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Pinecone 推出 PostgreSQL 开源向量搜索扩展</span><span class="l-orig" data-l="orig" lang="en">Pinecone Introduces Open Source Vector Search Extension for PostgreSQL</span></a></h3>
+  <div class="badges"><span class="badge badge-multi">多方证实</span><span class="badge badge-multi">X 热度 10</span></div>
+  <p class="summary l-zh" data-l="zh">pg_pinecone 可为现有 pgvector 列添加向量搜索，无需 Pinecone 账户。其引擎采用 IVF 索引和 RaBitQ 量化，并在搜索过程中应用过滤条件。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Pinecone has announced pg_pinecone, an open source PostgreSQL extension that adds vector search to existing pgvector columns without requiring a Pinecone account. Its native engine uses an IVF index with RaBitQ quantization and applies filters during search rather than after candidate retrieval, addressing a limitation…</p>
+  <p class="impact"><b>影响</b>现有 pgvector 用户可评估无需 Pinecone 账户的检索方案，重点验证过滤检索表现、部署成本与兼容性。</p>
+  <p class="relevance">与你相关 · 与交易或行情系统基础设施相关</p>
+  <div class="reasons"><span class="chip">工程博客</span><span class="chip">发布或上线</span><span class="chip">开源或基础设施</span></div>
 </article><article class="item-card " id="item-it_e9dbf459bd01dca3">
   <div class="item-top"><span class="score s-lo" title="重要性评分">44</span><span class="meta">11月26日 05:30 · GitHub Trending</span></div>
   <h3><a href="https://github.com/firecrawl/firecrawl" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">firecrawl：通过统一API接入550+数据提供方</span><span class="l-orig" data-l="orig" lang="en">firecrawl/firecrawl</span></a></h3>
@@ -1278,6 +1342,14 @@
   
   <p class="relevance">与你相关 · 与云基础设施或可观测性相关</p>
   <div class="reasons"><span class="chip">社区来源</span><span class="chip">开源或基础设施</span><span class="chip">GitHub stars 210900</span></div>
+</article><article class="item-card " id="item-it_b88590c43555a909">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">44</span><span class="meta">11月29日 05:30 · GitHub Trending</span></div>
+  <h3><a href="https://github.com/mvanhorn/last30days-skill" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">last30days-skill：跨平台研究并汇总主题信息</span><span class="l-orig" data-l="orig" lang="en">mvanhorn/last30days-skill</span></a></h3>
+  <div class="badges"><span class="badge badge-multi">多方证实</span><span class="badge badge-multi">X 热度 6</span></div>
+  <p class="summary l-zh" data-l="zh">该AI智能体技能可在Reddit、X、YouTube、HN、Polymarket及网络上研究任意主题，并综合形成有据可依的摘要。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary</p>
+  
+  
+  <div class="reasons"><span class="chip">社区来源</span><span class="chip">开源或基础设施</span><span class="chip">GitHub stars 77450</span></div>
 </article><article class="item-card " id="item-it_51174a479828212e">
   <div class="item-top"><span class="score s-lo" title="重要性评分">43</span><span class="meta">11月25日 15:39 · 36氪 AI</span></div>
   <h3><a href="https://www.36kr.com/p/4084716097710722" rel="noopener noreferrer" target="_blank"><span>10 亿 Token 开源万只假鸟， AI 伪科普正在“污染”下⼀代的常识</span></a></h3>
@@ -1327,21 +1399,13 @@
   
   <div class="reasons"><span class="chip">工程博客</span><span class="chip">发布或上线</span><span class="chip">开源或基础设施</span></div>
 </article><article class="item-card " id="item-it_11418a0ccfe2dccc">
-  <div class="item-top"><span class="score s-lo" title="重要性评分">39</span><span class="meta">11月25日 05:30 · GitHub Trending</span></div>
-  <h3><a href="https://github.com/mjmirza/app-store-compliance" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">mjmirza/app-store-compliance应用商店合规工具</span><span class="l-orig" data-l="orig" lang="en">mjmirza/app-store-compliance</span></a></h3>
-  <div class="badges"><span class="badge badge-multi">多方证实</span><span class="badge badge-multi">X 热度 11</span></div>
-  <p class="summary l-zh" data-l="zh">该项目提供提交前检查工具，收录124种应用商店拒审模式及修复方法，并跟踪114项期限。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Avoid common App Store and Google Play rejections. Open playbook and pre-submission guard with 124 documented rejection patterns and fixes, privacy manifest and Data safety checks, 114 tracked deadlines (EU AI Act, DSA, COPPA, age laws), and a skill for AI coding agents.</p>
+  <div class="item-top"><span class="score s-lo" title="重要性评分">40</span><span class="meta">11月29日 05:30 · GitHub Trending</span></div>
+  <h3><a href="https://github.com/mjmirza/app-store-compliance" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">app-store-compliance：应用商店合规检查工具</span><span class="l-orig" data-l="orig" lang="en">mjmirza/app-store-compliance</span></a></h3>
+  <div class="badges"><span class="badge badge-multi">多方证实</span><span class="badge badge-multi">X 热度 7</span></div>
+  <p class="summary l-zh" data-l="zh">面向App Store和Google Play，提供128种拒审情形及修复方案、隐私清单与数据安全检查，并跟踪117项截止期限，含AI编程智能体技能。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Avoid common App Store and Google Play rejections. Open playbook and pre-submission guard with 128 documented rejection patterns and fixes, privacy manifest and Data safety checks, 117 tracked deadlines (EU AI Act, DSA, COPPA, age laws), and a skill for AI coding agents.</p>
   
   <p class="relevance">与你相关 · 可能影响本地/终端编程 Agent 工作流</p>
-  <div class="reasons"><span class="chip">社区来源</span><span class="chip">开源或基础设施</span><span class="chip">GitHub stars 6454</span></div>
-</article><article class="item-card " id="item-it_b88590c43555a909">
-  <div class="item-top"><span class="score s-lo" title="重要性评分">38</span><span class="meta">11月23日 05:30 · GitHub Trending</span></div>
-  <h3><a href="https://github.com/mvanhorn/last30days-skill" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">last30days-skill：跨平台研究与摘要的智能体技能</span><span class="l-orig" data-l="orig" lang="en">mvanhorn/last30days-skill</span></a></h3>
-  <div class="badges"><span class="badge badge-multi">多方证实</span><span class="badge badge-multi">X 热度 4</span></div>
-  <p class="summary l-zh" data-l="zh">该智能体技能可在 Reddit、X、YouTube、HN、Polymarket 和网络上研究主题，并综合生成有依据的摘要。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary</p>
-  
-  
-  <div class="reasons"><span class="chip">社区来源</span><span class="chip">开源或基础设施</span><span class="chip">GitHub stars 73419</span></div>
+  <div class="reasons"><span class="chip">社区来源</span><span class="chip">开源或基础设施</span><span class="chip">GitHub stars 9167</span></div>
 </article><article class="item-card " id="item-it_0077e07924e43bf7">
   <div class="item-top"><span class="score s-lo" title="重要性评分">38</span><span class="meta">11月25日 18:22 · Hugging Face Blog</span></div>
   <h3><a href="https://huggingface.co/blog/ibm-research/an-indic-voice-agent-with-cuga" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">使用CUGA构建印度语言语音智能体</span><span class="l-orig" data-l="orig" lang="en">An Indic Voice Agent with CUGA</span></a></h3>
@@ -1365,6 +1429,14 @@
   
   
   
+  <div class="reasons"><span class="chip">研究来源</span><span class="chip">开源或基础设施</span></div>
+</article><article class="item-card " id="item-it_0f86cc7fc7af5688">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">36</span><span class="meta">11月29日（HF 日页日期，非论文首发时间） · Hugging Face Papers</span></div>
+  <h3><a href="https://huggingface.co/papers/2611.34813" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">用代码解决视觉问题：编程智能体的视觉推理能力强于视频模型</span><span class="l-orig" data-l="orig" lang="en">Solve Vision with Code: Coding Agents Are Stronger Visual Reasoners Than Video Models</span></a></h3>
+  <div class="badges"><span class="badge badge-multi">多方证实</span><span class="badge badge-multi">X 热度 9</span></div>
+  
+  
+  <p class="relevance">与你相关 · 可能影响本地/终端编程 Agent 工作流</p>
   <div class="reasons"><span class="chip">研究来源</span><span class="chip">开源或基础设施</span></div>
 </article><article class="item-card " id="item-it_8c6014a36ca90e3f">
   <div class="item-top"><span class="score s-lo" title="重要性评分">35</span><span class="meta">11月25日 05:30 · GitHub Trending</span></div>
@@ -1397,14 +1469,6 @@
   
   
   
-  <div class="reasons"><span class="chip">研究来源</span><span class="chip">开源或基础设施</span></div>
-</article><article class="item-card " id="item-it_0f86cc7fc7af5688">
-  <div class="item-top"><span class="score s-lo" title="重要性评分">31</span><span class="meta">11月27日（HF 日页日期，非论文首发时间） · Hugging Face Papers</span></div>
-  <h3><a href="https://huggingface.co/papers/2611.34813" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">用代码解决视觉问题：编程智能体视觉推理能力胜过视频模型</span><span class="l-orig" data-l="orig" lang="en">Solve Vision with Code: Coding Agents Are Stronger Visual Reasoners Than Video Models</span></a></h3>
-  <div class="badges"><span class="badge badge-multi">多方证实</span><span class="badge badge-multi">X 热度 5</span></div>
-  
-  
-  <p class="relevance">与你相关 · 可能影响本地/终端编程 Agent 工作流</p>
   <div class="reasons"><span class="chip">研究来源</span><span class="chip">开源或基础设施</span></div>
 </article><article class="item-card " id="item-it_5dd922e14c0ccf9b">
   <div class="item-top"><span class="score s-lo" title="重要性评分">29</span><span class="meta">11月23日 05:30 · GitHub Trending</span></div>
@@ -1449,6 +1513,22 @@
 </article><article class="item-card " id="item-it_bcb0c71be6f25ea6">
   <div class="item-top"><span class="score s-lo" title="重要性评分">28</span><span class="meta">11月24日（HF 日页日期，非论文首发时间） · Hugging Face Papers</span></div>
   <h3><a href="https://huggingface.co/papers/2611.25927" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Fast-JEPA：推进潜在世界模型的成功率与延迟权衡</span><span class="l-orig" data-l="orig" lang="en">Fast-JEPA: Advancing the Success-Latency Frontier for Latent World Models</span></a></h3>
+  <div class="badges"><span class="badge badge-multi">多方证实</span><span class="badge badge-multi">X 热度 4</span></div>
+  
+  
+  
+  <div class="reasons"><span class="chip">研究来源</span><span class="chip">开源或基础设施</span></div>
+</article><article class="item-card " id="item-it_783c6944259db67c">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">28</span><span class="meta">11月29日（HF 日页日期，非论文首发时间） · Hugging Face Papers</span></div>
+  <h3><a href="https://huggingface.co/papers/2611.31516" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">InitFree-SfM：免初始化集束调整与学习式运动恢复结构</span><span class="l-orig" data-l="orig" lang="en">InitFree-SfM: When Initialization-Free Bundle Adjustment meets Learned Structure-from-Motion</span></a></h3>
+  <div class="badges"><span class="badge badge-multi">多方证实</span><span class="badge badge-multi">X 热度 4</span></div>
+  
+  
+  
+  <div class="reasons"><span class="chip">研究来源</span><span class="chip">开源或基础设施</span></div>
+</article><article class="item-card " id="item-it_8f55d503a9bd2473">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">28</span><span class="meta">11月29日（HF 日页日期，非论文首发时间） · Hugging Face Papers</span></div>
+  <h3><a href="https://huggingface.co/papers/2611.34290" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">StateWeaver：多智能体协同叙事状态转换以生成长时视频</span><span class="l-orig" data-l="orig" lang="en">StateWeaver: Multi-Agent Coordination of Story-State Transitions for Long-Horizon Video Generation</span></a></h3>
   <div class="badges"><span class="badge badge-multi">多方证实</span><span class="badge badge-multi">X 热度 4</span></div>
   
   
@@ -1718,17 +1798,33 @@
   
   
   <div class="reasons"><span class="chip">研究来源</span><span class="chip">开源或基础设施</span></div>
-</article><article class="item-card " id="item-it_783c6944259db67c">
-  <div class="item-top"><span class="score s-lo" title="重要性评分">22</span><span class="meta">11月27日（HF 日页日期，非论文首发时间） · Hugging Face Papers</span></div>
-  <h3><a href="https://huggingface.co/papers/2611.31516" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">InitFree-SfM：免初始化束调整与学习式运动恢复结构</span><span class="l-orig" data-l="orig" lang="en">InitFree-SfM: When Initialization-Free Bundle Adjustment meets Learned Structure-from-Motion</span></a></h3>
+</article><article class="item-card " id="item-it_186a9e895a6f745d">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">22</span><span class="meta">11月29日（HF 日页日期，非论文首发时间） · Hugging Face Papers</span></div>
+  <h3><a href="https://huggingface.co/papers/2611.32238" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">面向智能体编排机器人操作的边界感知策略学习</span><span class="l-orig" data-l="orig" lang="en">Boundary-Aware Policy Learning for Agent-Orchestrated Robot Manipulation</span></a></h3>
   <div class="badges"><span class="badge badge-rumor">单一来源传闻</span><span class="badge badge-multi">X 热度 2</span></div>
   
   
   
   <div class="reasons"><span class="chip">研究来源</span><span class="chip">开源或基础设施</span></div>
-</article><article class="item-card " id="item-it_8f55d503a9bd2473">
-  <div class="item-top"><span class="score s-lo" title="重要性评分">22</span><span class="meta">11月27日（HF 日页日期，非论文首发时间） · Hugging Face Papers</span></div>
-  <h3><a href="https://huggingface.co/papers/2611.34290" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">StateWeaver：多智能体协调故事状态转变以生成长时程视频</span><span class="l-orig" data-l="orig" lang="en">StateWeaver: Multi-Agent Coordination of Story-State Transitions for Long-Horizon Video Generation</span></a></h3>
+</article><article class="item-card " id="item-it_27436100a8efbe86">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">22</span><span class="meta">11月29日（HF 日页日期，非论文首发时间） · Hugging Face Papers</span></div>
+  <h3><a href="https://huggingface.co/papers/2611.28849" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">以判断力守护：学习干预以保障多模态安全</span><span class="l-orig" data-l="orig" lang="en">Guarding with Judgment: Learning to Intervene for Multimodal Safety</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span><span class="badge badge-multi">X 热度 2</span></div>
+  
+  
+  
+  <div class="reasons"><span class="chip">研究来源</span><span class="chip">开源或基础设施</span></div>
+</article><article class="item-card " id="item-it_2fa12053d60a79b8">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">22</span><span class="meta">11月29日（HF 日页日期，非论文首发时间） · Hugging Face Papers</span></div>
+  <h3><a href="https://huggingface.co/papers/2611.34719" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">读取而非适应：利用冻结视觉知识检测AI生成图像</span><span class="l-orig" data-l="orig" lang="en">Reading, Not Adapting: Unlocking Frozen Visual Knowledge for AI-Generated Image Detection</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span><span class="badge badge-multi">X 热度 2</span></div>
+  
+  
+  
+  <div class="reasons"><span class="chip">研究来源</span><span class="chip">开源或基础设施</span></div>
+</article><article class="item-card " id="item-it_d0b25903a80e50c6">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">22</span><span class="meta">11月29日（HF 日页日期，非论文首发时间） · Hugging Face Papers</span></div>
+  <h3><a href="https://huggingface.co/papers/2611.30483" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">AI智能体操作数据库出错时，什么决定损害程度？</span><span class="l-orig" data-l="orig" lang="en">When an AI agent makes a mistake in a database, what decides the damage?</span></a></h3>
   <div class="badges"><span class="badge badge-rumor">单一来源传闻</span><span class="badge badge-multi">X 热度 2</span></div>
   
   
@@ -1998,14 +2094,6 @@
   
   
   <div class="reasons"><span class="chip">研究来源</span><span class="chip">开源或基础设施</span></div>
-</article><article class="item-card " id="item-it_186a9e895a6f745d">
-  <div class="item-top"><span class="score s-lo" title="重要性评分">19</span><span class="meta">11月27日（HF 日页日期，非论文首发时间） · Hugging Face Papers</span></div>
-  <h3><a href="https://huggingface.co/papers/2611.32238" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">面向代理编排机器人操作的边界感知策略学习</span><span class="l-orig" data-l="orig" lang="en">Boundary-Aware Policy Learning for Agent-Orchestrated Robot Manipulation</span></a></h3>
-  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span><span class="badge badge-multi">X 热度 1</span></div>
-  
-  
-  
-  <div class="reasons"><span class="chip">研究来源</span><span class="chip">开源或基础设施</span></div>
 </article><article class="item-card " id="item-it_c5002df531d8e58f">
   <div class="item-top"><span class="score s-lo" title="重要性评分">19</span><span class="meta">11月27日（HF 日页日期，非论文首发时间） · Hugging Face Papers</span></div>
   <h3><a href="https://huggingface.co/papers/2611.33885" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">LayoutRecall：多轮3D布局控制图像编辑中的外观保持</span><span class="l-orig" data-l="orig" lang="en">LayoutRecall: Preserving Appearance in Multi-Round 3D Layout-Controlled Image Editing</span></a></h3>
@@ -2014,9 +2102,49 @@
   
   
   <div class="reasons"><span class="chip">研究来源</span><span class="chip">开源或基础设施</span></div>
-</article><article class="item-card " id="item-it_d0b25903a80e50c6">
-  <div class="item-top"><span class="score s-lo" title="重要性评分">19</span><span class="meta">11月28日（HF 日页日期，非论文首发时间） · Hugging Face Papers</span></div>
-  <h3><a href="https://huggingface.co/papers/2611.30483" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">AI智能体在数据库中出错，损害程度由什么决定？</span><span class="l-orig" data-l="orig" lang="en">When an AI agent makes a mistake in a database, what decides the damage?</span></a></h3>
+</article><article class="item-card " id="item-it_e61c91e4edaa1a8f">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">19</span><span class="meta">11月29日（HF 日页日期，非论文首发时间） · Hugging Face Papers</span></div>
+  <h3><a href="https://huggingface.co/papers/2611.30723" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">BiSAT：面向语音语言模型的双向对齐语义声学标记化</span><span class="l-orig" data-l="orig" lang="en">BiSAT: Bidirectionally Aligned Semantic-Acoustic Tokenization for Speech Language Models</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span><span class="badge badge-multi">X 热度 1</span></div>
+  
+  
+  <p class="relevance">与你相关 · 可能影响模型选型或调用成本</p>
+  <div class="reasons"><span class="chip">研究来源</span><span class="chip">开源或基础设施</span></div>
+</article><article class="item-card " id="item-it_21bf7cad0c2281ef">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">19</span><span class="meta">11月29日（HF 日页日期，非论文首发时间） · Hugging Face Papers</span></div>
+  <h3><a href="https://huggingface.co/papers/2611.30025" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">DAWIN：连续时间时空学习的通用阻尼原子波积分神经元</span><span class="l-orig" data-l="orig" lang="en">Damped Atomic Wave Integration Neurons (DAWIN): A Universal Primitive for Continuous-Time Spatiotemporal Learning</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span><span class="badge badge-multi">X 热度 1</span></div>
+  
+  
+  
+  <div class="reasons"><span class="chip">研究来源</span><span class="chip">开源或基础设施</span></div>
+</article><article class="item-card " id="item-it_c7e508eda5b747d9">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">19</span><span class="meta">11月29日（HF 日页日期，非论文首发时间） · Hugging Face Papers</span></div>
+  <h3><a href="https://huggingface.co/papers/2611.27112" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Markdown不是防火墙：四个编程智能体与规则边界</span><span class="l-orig" data-l="orig" lang="en">Markdown Is Not a Firewall: four coding agents, one rules file, four boundaries</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span><span class="badge badge-multi">X 热度 1</span></div>
+  
+  
+  <p class="relevance">与你相关 · 可能影响本地/终端编程 Agent 工作流</p>
+  <div class="reasons"><span class="chip">研究来源</span><span class="chip">开源或基础设施</span></div>
+</article><article class="item-card " id="item-it_66c7c42609e8fd68">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">19</span><span class="meta">11月29日（HF 日页日期，非论文首发时间） · Hugging Face Papers</span></div>
+  <h3><a href="https://huggingface.co/papers/2611.30494" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">重新审视作为上下文工程师的大语言模型</span><span class="l-orig" data-l="orig" lang="en">Revisiting LLMs as Context Engineers</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span><span class="badge badge-multi">X 热度 1</span></div>
+  
+  
+  
+  <div class="reasons"><span class="chip">研究来源</span><span class="chip">开源或基础设施</span></div>
+</article><article class="item-card " id="item-it_f98047a1bebe3d2c">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">19</span><span class="meta">11月29日（HF 日页日期，非论文首发时间） · Hugging Face Papers</span></div>
+  <h3><a href="https://huggingface.co/papers/2611.34693" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">ShowNow：面向快速响应世界模型的细粒度推测流式处理</span><span class="l-orig" data-l="orig" lang="en">ShowNow: Fine-Grained Speculative Streaming for Responsive World Models</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span><span class="badge badge-multi">X 热度 1</span></div>
+  
+  
+  
+  <div class="reasons"><span class="chip">研究来源</span><span class="chip">开源或基础设施</span></div>
+</article><article class="item-card " id="item-it_5e4d386e596a5390">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">19</span><span class="meta">11月29日（HF 日页日期，非论文首发时间） · Hugging Face Papers</span></div>
+  <h3><a href="https://huggingface.co/papers/2611.34051" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Stable Gated DeltaNet-2：理解和缓解循环状态不稳定性</span><span class="l-orig" data-l="orig" lang="en">Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability</span></a></h3>
   <div class="badges"><span class="badge badge-rumor">单一来源传闻</span><span class="badge badge-multi">X 热度 1</span></div>
   
   
@@ -2598,22 +2726,6 @@
   
   
   <div class="reasons"><span class="chip">研究来源</span><span class="chip">开源或基础设施</span></div>
-</article><article class="item-card " id="item-it_e61c91e4edaa1a8f">
-  <div class="item-top"><span class="score s-lo" title="重要性评分">16</span><span class="meta">11月27日（HF 日页日期，非论文首发时间） · Hugging Face Papers</span></div>
-  <h3><a href="https://huggingface.co/papers/2611.30723" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">BiSAT：面向语音语言模型的双向对齐语义声学分词</span><span class="l-orig" data-l="orig" lang="en">BiSAT: Bidirectionally Aligned Semantic-Acoustic Tokenization for Speech Language Models</span></a></h3>
-  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
-  
-  
-  <p class="relevance">与你相关 · 可能影响模型选型或调用成本</p>
-  <div class="reasons"><span class="chip">研究来源</span><span class="chip">开源或基础设施</span></div>
-</article><article class="item-card " id="item-it_21bf7cad0c2281ef">
-  <div class="item-top"><span class="score s-lo" title="重要性评分">16</span><span class="meta">11月27日（HF 日页日期，非论文首发时间） · Hugging Face Papers</span></div>
-  <h3><a href="https://huggingface.co/papers/2611.30025" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">阻尼原子波积分神经元：连续时间时空学习的通用基元</span><span class="l-orig" data-l="orig" lang="en">Damped Atomic Wave Integration Neurons (DAWIN): A Universal Primitive for Continuous-Time Spatiotemporal Learning</span></a></h3>
-  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
-  
-  
-  
-  <div class="reasons"><span class="chip">研究来源</span><span class="chip">开源或基础设施</span></div>
 </article><article class="item-card " id="item-it_1c03ab421035b104">
   <div class="item-top"><span class="score s-lo" title="重要性评分">16</span><span class="meta">11月27日（HF 日页日期，非论文首发时间） · Hugging Face Papers</span></div>
   <h3><a href="https://huggingface.co/papers/2611.32993" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">通过解剖定位和置信度校准构建决策原生多模态临床模型</span><span class="l-orig" data-l="orig" lang="en">Decision-Native Multimodal Clinical Modeling via Anatomical Grounding and Confidence Calibration</span></a></h3>
@@ -2630,22 +2742,6 @@
   
   
   <div class="reasons"><span class="chip">研究来源</span><span class="chip">开源或基础设施</span></div>
-</article><article class="item-card " id="item-it_27436100a8efbe86">
-  <div class="item-top"><span class="score s-lo" title="重要性评分">16</span><span class="meta">11月27日（HF 日页日期，非论文首发时间） · Hugging Face Papers</span></div>
-  <h3><a href="https://huggingface.co/papers/2611.28849" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">以判断力守护：学习干预以保障多模态安全</span><span class="l-orig" data-l="orig" lang="en">Guarding with Judgment: Learning to Intervene for Multimodal Safety</span></a></h3>
-  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
-  
-  
-  
-  <div class="reasons"><span class="chip">研究来源</span><span class="chip">开源或基础设施</span></div>
-</article><article class="item-card " id="item-it_c7e508eda5b747d9">
-  <div class="item-top"><span class="score s-lo" title="重要性评分">16</span><span class="meta">11月27日（HF 日页日期，非论文首发时间） · Hugging Face Papers</span></div>
-  <h3><a href="https://huggingface.co/papers/2611.27112" rel="noopener noreferrer" target="_blank"><span><span class="l-zh" data-l="zh">Markdown不是防火墙：四个编码智能体与一份规则文件的四道边界</span><span class="l-orig" data-l="orig" lang="en">Markdown Is Not a Firewall: four coding agents, one rules file, four boundaries</span></span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
-  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
-  
-  
-  <p class="relevance">与你相关 · 可能影响本地/终端编程 Agent 工作流</p>
-  <div class="reasons"><span class="chip">研究来源</span><span class="chip">开源或基础设施</span></div>
 </article><article class="item-card " id="item-it_ebed3d807434ef16">
   <div class="item-top"><span class="score s-lo" title="重要性评分">16</span><span class="meta">11月27日（HF 日页日期，非论文首发时间） · Hugging Face Papers</span></div>
   <h3><a href="https://huggingface.co/papers/2611.31491" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">预训练表格特征与金融接近度测量</span><span class="l-orig" data-l="orig" lang="en">Pretrained Tabular Features and the Measurement of Financial Proximity</span></a></h3>
@@ -2654,41 +2750,9 @@
   
   
   <div class="reasons"><span class="chip">研究来源</span><span class="chip">开源或基础设施</span></div>
-</article><article class="item-card " id="item-it_2fa12053d60a79b8">
-  <div class="item-top"><span class="score s-lo" title="重要性评分">16</span><span class="meta">11月27日（HF 日页日期，非论文首发时间） · Hugging Face Papers</span></div>
-  <h3><a href="https://huggingface.co/papers/2611.34719" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">读取而非适配：利用冻结视觉知识检测AI生成图像</span><span class="l-orig" data-l="orig" lang="en">Reading, Not Adapting: Unlocking Frozen Visual Knowledge for AI-Generated Image Detection</span></a></h3>
-  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
-  
-  
-  
-  <div class="reasons"><span class="chip">研究来源</span><span class="chip">开源或基础设施</span></div>
-</article><article class="item-card " id="item-it_66c7c42609e8fd68">
-  <div class="item-top"><span class="score s-lo" title="重要性评分">16</span><span class="meta">11月27日（HF 日页日期，非论文首发时间） · Hugging Face Papers</span></div>
-  <h3><a href="https://huggingface.co/papers/2611.30494" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">重新审视大语言模型作为上下文工程师的角色</span><span class="l-orig" data-l="orig" lang="en">Revisiting LLMs as Context Engineers</span></a></h3>
-  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
-  
-  
-  
-  <div class="reasons"><span class="chip">研究来源</span><span class="chip">开源或基础设施</span></div>
-</article><article class="item-card " id="item-it_f98047a1bebe3d2c">
-  <div class="item-top"><span class="score s-lo" title="重要性评分">16</span><span class="meta">11月27日（HF 日页日期，非论文首发时间） · Hugging Face Papers</span></div>
-  <h3><a href="https://huggingface.co/papers/2611.34693" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">ShowNow：用于响应式世界模型的细粒度推测流式传输</span><span class="l-orig" data-l="orig" lang="en">ShowNow: Fine-Grained Speculative Streaming for Responsive World Models</span></a></h3>
-  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
-  
-  
-  
-  <div class="reasons"><span class="chip">研究来源</span><span class="chip">开源或基础设施</span></div>
 </article><article class="item-card " id="item-it_df2c45dcdbc5351c">
   <div class="item-top"><span class="score s-lo" title="重要性评分">16</span><span class="meta">11月27日（HF 日页日期，非论文首发时间） · Hugging Face Papers</span></div>
   <h3><a href="https://huggingface.co/papers/2611.31155" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">3×3矩阵乘法的多种方法：秩为23的方案大数据集</span><span class="l-orig" data-l="orig" lang="en">So Many Ways to Multiply 3times3 Matrices: A Large Dataset of Rank-23 Schemes</span></a></h3>
-  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
-  
-  
-  
-  <div class="reasons"><span class="chip">研究来源</span><span class="chip">开源或基础设施</span></div>
-</article><article class="item-card " id="item-it_5e4d386e596a5390">
-  <div class="item-top"><span class="score s-lo" title="重要性评分">16</span><span class="meta">11月27日（HF 日页日期，非论文首发时间） · Hugging Face Papers</span></div>
-  <h3><a href="https://huggingface.co/papers/2611.34051" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Stable Gated DeltaNet-2：理解和缓解循环状态不稳定</span><span class="l-orig" data-l="orig" lang="en">Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability</span></a></h3>
   <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
   
   
@@ -2850,7 +2914,7 @@
   <div class="reasons"><span class="chip">主流媒体</span></div>
 </article><article class="item-card " id="item-it_77b283cb0e1207d6">
   <div class="item-top"><span class="score s-lo" title="重要性评分">15</span><span class="meta">11月28日 06:38 · Product Hunt</span></div>
-  <h3><a href="https://www.producthunt.com/products/stacktrace" rel="noopener noreferrer" target="_blank"><span>Stacktrace</span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <h3><a href="https://www.producthunt.com/products/stacktrace" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Stacktrace：AI智能体实时引导与防护</span><span class="l-orig" data-l="orig" lang="en">Stacktrace</span></a></h3>
   <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
   <p class="summary l-zh" data-l="zh">Stacktrace为AI智能体提供实时引导和安全防护。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Real-time steering and guardrails for AI agents Discussion | Link</p>
   
@@ -2858,7 +2922,7 @@
   <div class="reasons"><span class="chip">主流媒体</span></div>
 </article><article class="item-card " id="item-it_5d36233fc3bc2693">
   <div class="item-top"><span class="score s-lo" title="重要性评分">15</span><span class="meta">11月28日 06:38 · Product Hunt</span></div>
-  <h3><a href="https://www.producthunt.com/products/opencrawl" rel="noopener noreferrer" target="_blank"><span>OpenCrawl</span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <h3><a href="https://www.producthunt.com/products/opencrawl" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">OpenCrawl：支持编程智能体多人协作</span><span class="l-orig" data-l="orig" lang="en">OpenCrawl</span></a></h3>
   <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
   <p class="summary l-zh" data-l="zh">OpenCrawl为编程智能体提供多人协作功能。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Multiplayer for your coding agents Discussion | Link</p>
   
@@ -2881,7 +2945,9 @@
   <p class="summary l-zh" data-l="zh">研究利用 Qwen 和 Codex CLI 重构 Lean 4 证明，并通过多版本验证及确定性优化缩短代码、降低检查成本。最终证明通过全部 127 项证明与版本检查。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">We refactor existing Lean 4 proofs to reduce source length and checking cost while preserving theorem statements and compatibility across Lean versions. A locally served Qwen model uses the open-source Codex CLI to inspect source, retrieve declarations, and test proof replacements. The host keeps a replacement only if…</p>
   
   <p class="relevance">与你相关 · 可能影响云端编程 Agent 工作流</p>
-  <div class="reasons"><span class="chip">研究来源</span><span class="chip">发布或上线</span><span class="chip">融资或交易</span><span class="chip">模型或评测</span><span class="chip">编程 / Agent</span></div><details class="related"><summary>近 30 天相关 <span class="meta">5</span></summary><ul><li><a href="https://github.com/QwenLM/qwen-code">2026-11-14 QwenLM/qwen-code</a> <span class="meta">（Codex、Qwen）</span></li><li><a href="https://openai.com/index/introducing-gpt-6-2-astra-sol">2026-11-17 <span class="l-zh" data-l="zh">OpenAI推出GPT-6.2 Astra和Sol</span><span class="l-orig" data-l="orig" lang="en">Introducing GPT-6.2 Astra and Sol</span></a> <span class="meta">（Codex）</span></li><li><a href="https://x.com/huggingface/status/2123487454888124533">2026-11-19 <span class="l-zh" data-l="zh">Hugging Face：Nous Research推出Hermes适配器</span><span class="l-orig" data-l="orig" lang="en">RT @yb2698: 🚨 JUST IN 🚨 Announcing the @NousResearch Hermes adapter for @Alibaba_Qwen Qwen3.8-27B! Much more efficient and accurate agen…</span></a> <span class="meta">（Qwen）</span></li><li><a href="https://x.com/huggingface/status/2123781544305148276">2026-11-20 <span class="l-zh" data-l="zh">Hugging Face：公布Qwen3.8-27B超级适配器</span><span class="l-orig" data-l="orig" lang="en">RT @yb2698: Announcing the super-adapter for @Alibaba_Qwen Qwen3.8-27B 🔥 We are closing this week with a cool experimental model - a bigge…</span></a> <span class="meta">（Qwen）</span></li><li><a href="https://x.com/OpenAI/status/2122750135608528984">2026-11-17 <span class="l-zh" data-l="zh">OpenAI：GPT-6.2 Astra和Sol开放使用</span><span class="l-orig" data-l="orig" lang="en">Starting today, GPT-6.2 Astra and Sol are available in ChatGPT Work and Codex for Plus, Pro, Enterprise, and Edu users. Pro 500 subscribers can use Ultrafast with either model. Fo</span></a> <span class="meta">（Codex）</span></li></ul></details>
+  <div class="reasons"><span class="chip">研究来源</span><span class="chip">发布或上线</span><span class="chip">融资或交易</span><span class="chip">模型或评测</span><span class="chip">编程 / Agent</span></div><details class="related"><summary>近 30 天相关 <span class="meta">5</span></summary><ul><li><a href="https://github.com/QwenLM/qwen-code">2026-11-14 QwenLM/qwen-code</a> <span class="meta">（Codex、Qwen）</span></li><li><a href="https://openai.com/index/introducing-gpt-6-2-astra-sol">2026-11-17 <span class="l-zh" data-l="zh">OpenAI推出GPT-6.2 Astra和Sol</span><span class="l-orig" data-l="orig" lang="en">Introducing GPT-6.2 Astra and Sol</span></a> <span class="meta">（Codex）</span></li><li><a href="https://x.com/huggingface/status/2123487454888124533">2026-11-19 <span class="l-zh" data-l="zh">Hugging Face：Nous Research推出Hermes适配器</span><span class="l-orig" data-l="orig" lang="en">RT @yb2698: 🚨 JUST IN 🚨 Announcing the @NousResearch Hermes adapter for @Alibaba_Qwen Qwen3.8-27B! Much more efficient and accurate agen…</span></a> <span class="meta">（Qwen）</span></li><li><a href="https://x.com/huggingface/status/2123781544305148276">2026-11-20 <span class="l-zh" data-l="zh">RT @yb2698：宣布推出适用于 @Alibaba_Qwen Qwen3.8-27B 的超级适配器 🔥
+
+本周收尾之际，我们带来了一个很酷的实验性模型——一个更大…</span><span class="l-orig" data-l="orig" lang="en">RT @yb2698: Announcing the super-adapter for @Alibaba_Qwen Qwen3.8-27B 🔥 We are closing this week with a cool experimental model - a bigge…</span></a> <span class="meta">（Qwen）</span></li><li><a href="https://x.com/OpenAI/status/2122750135608528984">2026-11-17 <span class="l-zh" data-l="zh">OpenAI：GPT-6.2 Astra和Sol开放使用</span><span class="l-orig" data-l="orig" lang="en">Starting today, GPT-6.2 Astra and Sol are available in ChatGPT Work and Codex for Plus, Pro, Enterprise, and Edu users. Pro 500 subscribers can use Ultrafast with either model. Fo</span></a> <span class="meta">（Codex）</span></li></ul></details>
 </article><article class="item-card " id="item-it_71dd32be10d99b50">
   <div class="item-top"><span class="score s-hi" title="重要性评分">78</span><span class="meta">11月23日 21:22 · arXiv (cs.AI / cs.CL / cs.LG / cs.SE)、Hugging Face Papers</span></div>
   <h3><a href="https://arxiv.org/abs/2611.30662v1" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">WeMM-Ecom提升微信电商多模态内容理解能力</span><span class="l-orig" data-l="orig" lang="en">WeMM-Ecom: Advancing Multimodal Content Understanding for WeChat E-Commerce</span></a></h3>
@@ -12564,7 +12630,15 @@
   <div class="reasons"><span class="chip">研究来源</span></div>
 </article></div></section>
 <section class="section"><div class="section-head"><h2>中文市场</h2></div>
-<div class="items"><article class="item-card " id="item-it_5d55a152b9c574fb">
+<div class="items"><article class="item-card " id="item-it_414b94f66362cd49">
+  <div class="item-top"><span class="score s-hi" title="重要性评分">72</span><span class="meta">11月30日 02:57 · Qwen Code Releases</span></div>
+  <h3><a href="https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.29.1" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Qwen Code Desktop v0.29.1 发布</span><span class="l-orig" data-l="orig" lang="en">QwenLM/qwen-code Qwen Code Desktop v0.29.1</span></a></h3>
+  <div class="badges"><span class="badge badge-multi">多方证实</span><span class="badge badge-multi">X 热度 6</span></div>
+  <p class="summary l-zh" data-l="zh">更新清理了 Web Shell 的托管主机守护进程导入，并增加构建检查；桌面版 AppImage 检查也新增了对宿主库打包的限制。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">What&#x27;s Changed docs(design): mark verify-pr adversarial &amp; guard gates merged ( #18549 ) and align zh-CN wording by @wenshao in #18591 feat(web-shell): clear final 16 managed-host daemon imports and add CI zero-daemon bundle guard (slice 6c) by @wenshao in #18582 feat(managed-agent): Reserve a Harness claim until its wr…</p>
+  
+  <p class="relevance">与你相关 · 可能影响模型选型或调用成本</p>
+  <div class="reasons"><span class="chip">工程博客</span><span class="chip">发布或上线</span><span class="chip">融资或交易</span><span class="chip">模型或评测</span></div><details class="related"><summary>近 30 天相关 <span class="meta">5</span></summary><ul><li><a href="https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.29.0">2026-11-28 <span class="l-zh" data-l="zh">Qwen Code Desktop 发布 v0.29.0</span><span class="l-orig" data-l="orig" lang="en">QwenLM/qwen-code Qwen Code Desktop v0.29.0</span></a> <span class="meta">（Qwen、qwenlm/qwen-code、desktop）</span></li><li><a href="https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.28.4">2026-11-22 <span class="l-zh" data-l="zh">Qwen Code Desktop 发布 v0.28.4</span><span class="l-orig" data-l="orig" lang="en">QwenLM/qwen-code Qwen Code Desktop v0.28.4</span></a> <span class="meta">（Qwen、qwenlm/qwen-code、desktop）</span></li><li><a href="https://github.com/QwenLM/qwen-code/releases/tag/v0.28.7">2026-11-26 <span class="l-zh" data-l="zh">Qwen Code发布v0.28.7</span><span class="l-orig" data-l="orig" lang="en">QwenLM/qwen-code Release v0.28.7</span></a> <span class="meta">（Qwen、qwenlm/qwen-code、code）</span></li><li><a href="https://github.com/QwenLM/qwen-code/releases/tag/v0.28.6-nightly.20261126.6b0cd79b">2026-11-27 <span class="l-zh" data-l="zh">Qwen Code发布v0.28.6夜间版本</span><span class="l-orig" data-l="orig" lang="en">QwenLM/qwen-code Release v0.28.6-nightly.20261126.6b0cd79b</span></a> <span class="meta">（Qwen、qwenlm/qwen-code、code）</span></li><li><a href="https://github.com/QwenLM/qwen-code">2026-11-14 QwenLM/qwen-code</a> <span class="meta">（Qwen、qwenlm/qwen-code）</span></li></ul></details>
+</article><article class="item-card " id="item-it_5d55a152b9c574fb">
   <div class="item-top"><span class="score s-mid" title="重要性评分">65</span><span class="meta">11月24日 09:42 · 雷峰网</span></div>
   <h3><a href="https://www.leiphone.com/category/zaobao/Ao31dQuXPBTU7qpK.html" rel="noopener noreferrer" target="_blank"><span>英伟达恢复黄仁勋CEO职务！黄仁勋重返公司总部，受到数百名员工迎接；DeepSeek最新估值或达6078亿元；蚂蚁开源医疗AI模型家族丨雷峰早报</span></a></h3>
   <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
@@ -12620,6 +12694,14 @@
   
   <p class="relevance">与你相关 · 可能影响模型选型或调用成本</p>
   <div class="reasons"><span class="chip">工程博客</span><span class="chip">发布或上线</span><span class="chip">模型或评测</span></div>
+</article><article class="item-card " id="item-it_743dcd3273cba29e">
+  <div class="item-top"><span class="score s-mid" title="重要性评分">62</span><span class="meta">11月30日 02:01 · Qwen Code Releases</span></div>
+  <h3><a href="https://github.com/QwenLM/qwen-code/releases/tag/v0.29.1" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Qwen Code v0.29.1 发布</span><span class="l-orig" data-l="orig" lang="en">QwenLM/qwen-code Release v0.29.1</span></a></h3>
+  <div class="badges"><span class="badge badge-multi">多方证实</span><span class="badge badge-multi">X 热度 11</span></div>
+  <p class="summary l-zh" data-l="zh">更新支持 Hosted Harness 通过工作轮询认领已释放会话，并允许会话复用共享外部工作区。/autofix-pr 和 /verify-pr 也获得了控制、审计及验证功能改进。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Highlights Hosted Harness can now claim released Sessions over a work poll instead of round-robin placement, with hardened polling and an opt-in setting off by default. ( #18592 , #18624 , #18626 ) Sessions can reuse a shared resident external Workspace with read-only concurrent dispatch, reattach, recovery, and EPHEME…</p>
+  
+  <p class="relevance">与你相关 · 可能影响模型选型或调用成本</p>
+  <div class="reasons"><span class="chip">工程博客</span><span class="chip">发布或上线</span><span class="chip">模型或评测</span></div>
 </article><article class="item-card " id="item-it_201d0cdbce6d8256">
   <div class="item-top"><span class="score s-mid" title="重要性评分">60</span><span class="meta">11月23日 13:50 · 雷峰网</span></div>
   <h3><a href="https://www.leiphone.com/category/ai/MR1Osv9r2Rtr4V7F.html" rel="noopener noreferrer" target="_blank"><span>深拆 GPT-6.2 Astra：性能涨了、价格降了，任务成本减少近一半，OpenAI 怎么做到的？</span></a></h3>
@@ -12628,6 +12710,14 @@
   
   <p class="relevance">与你相关 · 可能影响模型选型或调用成本</p>
   <div class="reasons"><span class="chip">主流媒体</span><span class="chip">发布或上线</span><span class="chip">融资或交易</span><span class="chip">模型或评测</span></div><details class="related"><summary>近 30 天相关 <span class="meta">5</span></summary><ul><li><a href="https://x.com/OpenAI/status/2122750135608528984">2026-11-17 <span class="l-zh" data-l="zh">OpenAI：GPT-6.2 Astra和Sol开放使用</span><span class="l-orig" data-l="orig" lang="en">Starting today, GPT-6.2 Astra and Sol are available in ChatGPT Work and Codex for Plus, Pro, Enterprise, and Edu users. Pro 500 subscribers can use Ultrafast with either model. Fo</span></a> <span class="meta">（OpenAI、gpt-6.2、astra）</span></li><li><a href="https://simonwillison.net/2026/Nov/17/gpt62-astra-and-sol/">2026-11-18 <span class="l-zh" data-l="zh">GPT-6.2 Astra与GPT-6.2 Sol推出</span><span class="l-orig" data-l="orig" lang="en">GPT‑6.2 Astra and GPT‑6.2 Sol</span></a> <span class="meta">（OpenAI、gpt-6.2、astra）</span></li><li><a href="https://x.com/OpenAI/status/2122750124543926515">2026-11-17 <span class="l-zh" data-l="zh">OpenAI：GPT-6.2 Astra和Sol现已推出</span><span class="l-orig" data-l="orig" lang="en">Some of you have been asking very politely. Some of you have just been asking. GPT-6.2 Astra and Sol are now available. Super efficient and built to perform where it counts—the r</span></a> <span class="meta">（OpenAI、gpt-6.2、astra）</span></li><li><a href="https://x.com/OpenAI/status/2122750133133791592">2026-11-17 <span class="l-zh" data-l="zh">OpenAI：GPT-6.2加强网络安全防护措施</span><span class="l-orig" data-l="orig" lang="en">GPT-6.2 Astra is our most capable model ever for cyber. It jumps 22 points over GPT-6 Astra on ExploitBench Internal Port. Due to increased capabilities, we’re launching GPT‑6.2 A</span></a> <span class="meta">（OpenAI、gpt-6.2、astra）</span></li><li><a href="https://www.jiqizhixin.com/articles/2026-11-18-2">2026-11-18 刚刚，OpenAI发布GPT-6.2 Astra和Sol</a> <span class="meta">（OpenAI、gpt-6.2、astra）</span></li></ul></details>
+</article><article class="item-card " id="item-it_b9640d351904e021">
+  <div class="item-top"><span class="score s-mid" title="重要性评分">60</span><span class="meta">11月29日 06:46 · Qwen Code Releases</span></div>
+  <h3><a href="https://github.com/QwenLM/qwen-code/releases/tag/v0.29.0-nightly.20261128.c66e3b5a" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Qwen Code 发布 v0.29.0 夜间版</span><span class="l-orig" data-l="orig" lang="en">QwenLM/qwen-code Release v0.29.0-nightly.20261128.c66e3b5a</span></a></h3>
+  <div class="badges"><span class="badge badge-multi">多方证实</span><span class="badge badge-multi">X 热度 6</span></div>
+  <p class="summary l-zh" data-l="zh">更新包括支持 Kubernetes 双成员 Hosted Harness 池、修复 Broker 故障切换后的托管任务恢复，并调整 Web Shell 和持续集成配置。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">What&#x27;s Changed fix(managed-agent): Restore Action parking across Harness replacement by @doudouOUC in #18453 feat(kubernetes): Enable a two-member Hosted Harness pool by @doudouOUC in #18444 feat(serve): run the target&#x27;s UserPromptSubmit on prompts from another session by @qqqys in #18450 fix(managed-agent): admit sess…</p>
+  
+  <p class="relevance">与你相关 · 可能影响模型选型或调用成本</p>
+  <div class="reasons"><span class="chip">工程博客</span><span class="chip">发布或上线</span><span class="chip">模型或评测</span></div>
 </article><article class="item-card " id="item-it_f1c3fe331420d321">
   <div class="item-top"><span class="score s-mid" title="重要性评分">59</span><span class="meta">11月26日 20:50 · 雷峰网</span></div>
   <h3><a href="https://www.leiphone.com/category/ai/0DEts3fxmZTZ7ojp.html" rel="noopener noreferrer" target="_blank"><span>直播 25 天训出一个模型，五项登顶，一群 00 后的 Physical AI 实验</span></a></h3>
@@ -12672,6 +12762,14 @@
   
   <p class="relevance">与你相关 · 可能影响模型选型或调用成本</p>
   <div class="reasons"><span class="chip">工程博客</span><span class="chip">发布或上线</span><span class="chip">模型或评测</span></div>
+</article><article class="item-card " id="item-it_023d3e147e94de62">
+  <div class="item-top"><span class="score s-mid" title="重要性评分">54</span><span class="meta">11月30日 03:14 · Qwen Code Releases</span></div>
+  <h3><a href="https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.41" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Qwen Code TypeScript SDK v0.1.41 发布</span><span class="l-orig" data-l="orig" lang="en">QwenLM/qwen-code SDK TypeScript Release v0.1.41</span></a></h3>
+  <div class="badges"><span class="badge badge-multi">多方证实</span><span class="badge badge-multi">X 热度 4</span></div>
+  <p class="summary l-zh" data-l="zh">发布说明列出了 SDK 捆绑的 CLI 版本，包括 0.29.1、0.29.0 和更早版本，CLI 均从与 SDK 相同的分支或引用构建。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Bundled CLI Version This SDK release bundles CLI version: 0.29.1 Source: CLI built from source (same branch/ref as SDK) Bundled CLI Version This SDK release bundles CLI version: 0.29.0 Source: CLI built from source (same branch/ref as SDK) Bundled CLI Version This SDK release bundles CLI version: 0.28.7 Source: CLI bui…</p>
+  
+  <p class="relevance">与你相关 · 可能影响模型选型或调用成本</p>
+  <div class="reasons"><span class="chip">工程博客</span><span class="chip">发布或上线</span><span class="chip">模型或评测</span></div>
 </article><article class="item-card " id="item-it_444f6668f00fe8ac">
   <div class="item-top"><span class="score s-mid" title="重要性评分">53</span><span class="meta">11月23日 11:56 · 量子位</span></div>
   <h3><a href="https://www.qbitai.com/2026/11/511998.html" rel="noopener noreferrer" target="_blank"><span>蚂蚁阿福同款大模型宣布开源，全球医生一台电脑就能解锁专业医疗 AI 能力</span></a></h3>
@@ -12702,6 +12800,22 @@
   <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
   <p class="summary">国产芯片训千亿大模型，终于有人把施工图纸摊开了</p>
   <p class="impact"><b>影响</b>若属实，开放权重与训练手册可能为国产算力上的大模型训练提供实践参考，需跟踪实际可用性与复现情况。</p>
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">发布或上线</span><span class="chip">模型或评测</span><span class="chip">开源或基础设施</span></div>
+</article><article class="item-card " id="item-it_6169b620049a9963">
+  <div class="item-top"><span class="score s-mid" title="重要性评分">53</span><span class="meta">11月30日 04:29 · 机器之心</span></div>
+  <h3><a href="https://www.jiqizhixin.com/articles/2026-11-29-7" rel="noopener noreferrer" target="_blank"><span>新国立开源ForceHarness，让大模型用上机械臂的力</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">发布或上线</span><span class="chip">模型或评测</span><span class="chip">开源或基础设施</span></div>
+</article><article class="item-card " id="item-it_ee70f0c121a2bc76">
+  <div class="item-top"><span class="score s-mid" title="重要性评分">53</span><span class="meta">11月30日 04:45 · 机器之心</span></div>
+  <h3><a href="https://www.jiqizhixin.com/articles/2026-11-29-10" rel="noopener noreferrer" target="_blank"><span>0.5B参数模型一次推理，还原千帧四维时空：上海AI Lab开源四维基础模型π⁴</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  
+  <p class="impact"><b>影响</b>若标题所述能力获验证，可能为四维时空建模提供轻量方案；需实测推理资源需求与还原质量。</p>
   
   <div class="reasons"><span class="chip">主流媒体</span><span class="chip">发布或上线</span><span class="chip">模型或评测</span><span class="chip">开源或基础设施</span></div>
 </article><article class="item-card " id="item-it_0f590a363abbe12b">
@@ -13176,6 +13290,14 @@
   
   
   <div class="reasons"><span class="chip">主流媒体</span><span class="chip">发布或上线</span></div>
+</article><article class="item-card " id="item-it_298006b5d48e1463">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">35</span><span class="meta">11月29日 23:42 · 机器之心</span></div>
+  <h3><a href="https://www.jiqizhixin.com/articles/2026-11-29-3" rel="noopener noreferrer" target="_blank"><span>异构数据一定要「训进权重」？清华、港大、银河通用联合发布Any2Act：五类跨本体数据都变成「视频提示词」</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">发布或上线</span></div>
 </article><article class="item-card " id="item-it_acd1839cbac010dd">
   <div class="item-top"><span class="score s-lo" title="重要性评分">33</span><span class="meta">11月26日 06:15 · Hacker News</span></div>
   <h3><a href="https://github.com/alesha-pro/llm.asm/tree/main/02-baremetal-os" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">裸机运行 Qwen</span><span class="l-orig" data-l="orig" lang="en">Bare Metal Qwen</span></a></h3>
@@ -13387,6 +13509,14 @@
 </article><article class="item-card " id="item-it_373bcaf135b02d81">
   <div class="item-top"><span class="score s-lo" title="重要性评分">25</span><span class="meta">11月29日 03:02 · 机器之心</span></div>
   <h3><a href="https://www.jiqizhixin.com/articles/2026-11-28-7" rel="noopener noreferrer" target="_blank"><span>NeurIPS 2026｜预算越宽松，大模型路由为何越爱选贵的？</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">模型或评测</span></div>
+</article><article class="item-card " id="item-it_fff26a5633f9776d">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">25</span><span class="meta">11月29日 23:37 · 机器之心</span></div>
+  <h3><a href="https://www.jiqizhixin.com/articles/2026-11-29-2" rel="noopener noreferrer" target="_blank"><span>登顶Waymo智驾榜单，12个SOTA：小鹏拿出了横跨水陆空的跨本体世界动作模型</span></a></h3>
   <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
   
   
@@ -14360,6 +14490,126 @@
   
   
   <div class="reasons"><span class="chip">主流媒体</span></div>
+</article><article class="item-card " id="item-it_67f5fff476aaea41">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">15</span><span class="meta">11月29日 11:30 · 量子位</span></div>
+  <h3><a href="https://www.qbitai.com/2026/11/513611.html" rel="noopener noreferrer" target="_blank"><span>刚刚，A社否认「投毒AI研究」：恩…Claude有时会犯错</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  <p class="summary">马斯克：亟需反内鬼机制</p>
+  
+  <p class="relevance">与你相关 · 可能影响模型选型或调用成本</p>
+  <div class="reasons"><span class="chip">主流媒体</span></div>
+</article><article class="item-card " id="item-it_4f710f7da274d45b">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">15</span><span class="meta">11月29日 12:20 · 量子位</span></div>
+  <h3><a href="https://www.qbitai.com/2026/11/513627.html" rel="noopener noreferrer" target="_blank"><span>审稿人匿名的时代结束了！Claude一句话就能找出谁是谁</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  <p class="summary">怕是要被Claude给搅黄了</p>
+  
+  <p class="relevance">与你相关 · 可能影响模型选型或调用成本</p>
+  <div class="reasons"><span class="chip">主流媒体</span></div>
+</article><article class="item-card " id="item-it_b4fd1d1ffce497cb">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">15</span><span class="meta">11月29日 12:23 · 量子位</span></div>
+  <h3><a href="https://www.qbitai.com/2026/11/513642.html" rel="noopener noreferrer" target="_blank"><span>98.2%成功率暴降至0.2%！360×北大点破安全训练“刷分”现状｜ACL’26</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  <p class="summary">让安全训练持续获得新的挑战与反馈</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span></div>
+</article><article class="item-card " id="item-it_709c1096883e6008">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">15</span><span class="meta">11月29日 12:53 · 量子位</span></div>
+  <h3><a href="https://www.qbitai.com/2026/11/513654.html" rel="noopener noreferrer" target="_blank"><span>机器人也有“三折叠”了！明年量产进家庭</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span></div>
+</article><article class="item-card " id="item-it_e7f64d462b156c1b">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">15</span><span class="meta">11月29日 14:37 · 量子位</span></div>
+  <h3><a href="https://www.qbitai.com/2026/11/513695.html" rel="noopener noreferrer" target="_blank"><span>“AI股神”167页内部信曝光：A社之外，皆为输家</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span></div>
+</article><article class="item-card " id="item-it_55254259dfa718d0">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">15</span><span class="meta">11月29日 14:48 · 量子位</span></div>
+  <h3><a href="https://www.qbitai.com/2026/11/513721.html" rel="noopener noreferrer" target="_blank"><span>腾讯AI赛马：WorkBuddy已立</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span></div>
+</article><article class="item-card " id="item-it_71e1d7ec6ab2149f">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">15</span><span class="meta">11月29日 16:30 · 36氪 AI</span></div>
+  <h3><a href="https://www.36kr.com/p/4090360491244169" rel="noopener noreferrer" target="_blank"><span>DeepSeek成了知乎的答案</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  <p class="summary">放弃执念，成为DeepSeek“概念股”。</p>
+  
+  <p class="relevance">与你相关 · 可能影响模型选型或调用成本</p>
+  <div class="reasons"><span class="chip">主流媒体</span></div>
+</article><article class="item-card " id="item-it_298c116d6fd752e8">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">15</span><span class="meta">11月29日 22:27 · 量子位</span></div>
+  <h3><a href="https://www.qbitai.com/2026/11/513753.html" rel="noopener noreferrer" target="_blank"><span>无需Agent！Manifold AI流形空间登顶RoboDojo主榜，物理AI开始创造生产力</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span></div>
+</article><article class="item-card " id="item-it_3b42d492a4f65551">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">15</span><span class="meta">11月29日 22:27 · 量子位</span></div>
+  <h3><a href="https://www.qbitai.com/2026/11/513767.html" rel="noopener noreferrer" target="_blank"><span>o1之父劝优秀学生抓紧辍学，“等毕业再来搞AI就晚了！”</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  <p class="summary">辍学并加入AI实验室</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span></div>
+</article><article class="item-card " id="item-it_825540251bc0bdb9">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">15</span><span class="meta">11月29日 23:30 · 机器之心</span></div>
+  <h3><a href="https://www.jiqizhixin.com/articles/2026-11-29" rel="noopener noreferrer" target="_blank"><span>Yann LeCun转发、2.4万浏览量：Fast-JEPA规划提速2.41倍</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span></div>
+</article><article class="item-card " id="item-it_98acd41de663a739">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">15</span><span class="meta">11月29日 23:48 · 机器之心</span></div>
+  <h3><a href="https://www.jiqizhixin.com/articles/2026-11-29-4" rel="noopener noreferrer" target="_blank"><span>既做智能体又造机器人，树根科技在下一盘什么棋？</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span></div>
+</article><article class="item-card " id="item-it_9f91300c33b9f403">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">15</span><span class="meta">11月29日 23:50 · 机器之心</span></div>
+  <h3><a href="https://www.jiqizhixin.com/articles/2026-11-29-5" rel="noopener noreferrer" target="_blank"><span>「中国科技第一展」上的安徽声音：合肥00后创业团队登台高交会，谈机器人「小脑」为何不能交给云端</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span></div>
+</article><article class="item-card " id="item-it_9a4359633ef22091">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">15</span><span class="meta">11月29日 23:53 · 机器之心</span></div>
+  <h3><a href="https://www.jiqizhixin.com/articles/2026-11-29-6" rel="noopener noreferrer" target="_blank"><span>TPAMI 2026 | 重庆大学团队提出物理信息启发的数据集蒸馏范式</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span></div>
+</article><article class="item-card " id="item-it_4bebcfbfaca7d9fc">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">15</span><span class="meta">11月30日 04:32 · 机器之心</span></div>
+  <h3><a href="https://www.jiqizhixin.com/articles/2026-11-29-8" rel="noopener noreferrer" target="_blank"><span>AI奇点已经到来？马斯克：Yes</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span></div>
+</article><article class="item-card " id="item-it_4966666c0defc6d5">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">15</span><span class="meta">11月30日 04:42 · 机器之心</span></div>
+  <h3><a href="https://www.jiqizhixin.com/articles/2026-11-29-9" rel="noopener noreferrer" target="_blank"><span>纯国产算力训出的285B智能体，真能干活吗？实测来了</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span></div>
 </article><article class="item-card " id="item-it_6ce736158c958170">
   <div class="item-top"><span class="score s-lo" title="重要性评分">12</span><span class="meta">11月23日 14:10 · InfoQ 中文</span></div>
   <h3><a href="https://www.infoq.cn/article/b4QKbFZaXvbK9hzcBhZV" rel="noopener noreferrer" target="_blank"><span>姚顺雨团队回应一切：下一代混元将大幅扩参，RSI 仍处早期，最难解决的是“想太多”</span></a></h3>
@@ -14444,6 +14694,14 @@
   
   <p class="relevance">与你相关 · 可能影响本地/终端编程 Agent 工作流</p>
   <div class="reasons"><span class="chip">主流媒体</span><span class="chip">融资或交易</span><span class="chip">模型或评测</span><span class="chip">编程 / Agent</span></div>
+</article><article class="item-card " id="item-it_7830303a76996d20">
+  <div class="item-top"><span class="score s-mid" title="重要性评分">61</span><span class="meta">11月30日 01:48 · <span class="obs"><span class="ob" title="Bloomberg">Bloomberg</span><span class="ob" title="FT">FT</span><span class="ob" title="Guardian">Guardian</span><span class="ob" title="Nikkei Asia">Nikkei Asia</span></span></span></div>
+  <h3><a href="https://www.theguardian.com/us-news/2026/nov/29/democrats-jensen-huang-alice-huang" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">民主党人将询问黄仁勋向 Alice Huang 提供的信息</span><span class="l-orig" data-l="orig" lang="en">Democrats to question Jensen Huang on what information he gave Alice Huang</span></a></h3>
+  <div class="badges"><span class="badge badge-multi">多方证实</span><span class="badge badge-multi">X 热度 7</span><span class="badge badge-wire">4 家媒体</span></div>
+  <p class="summary l-zh" data-l="zh">美国议员将要求英伟达首席执行官黄仁勋说明，他在与 Alice Huang 的疑似婚外情期间向对方透露了什么；议员担忧中国获得美国最先进芯片。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Nvidia CEO to appear before House intelligence committee amid concerns China gained access to best US chips US lawmakers will demand that Nvidia CEO Jensen Huang tell them what he told Alice Huang during their alleged affair amid concerns China gained access to the best US chips.…</p>
+  
+  
+  <p class="wire-outlets"><span class="meta">4 家媒体报道</span><a class="ob" href="https://www.bloomberg.com/news/articles/2026-11-29/huang-s-nvidia-comeback-tour-takes-him-to-a-hostile-congress" rel="noopener noreferrer" target="_blank">Bloomberg</a><a class="ob" href="https://www.ft.com/content/9d6d2dd9-6511-484e-bb15-528d65330d20?syn-25a6b1a6=1" rel="noopener noreferrer" target="_blank">FT</a><a class="ob" href="https://www.theguardian.com/us-news/2026/nov/29/democrats-jensen-huang-alice-huang" rel="noopener noreferrer" target="_blank">Guardian</a><a class="ob" href="https://asia.nikkei.com/spotlight/your-week-in-asia/jensen-huang-s-china-testimony-duterte-trial-bangkok-motor-show" rel="noopener noreferrer" target="_blank">Nikkei Asia</a></p><div class="reasons"><span class="chip">主流媒体</span><span class="chip">媒体头条重要性 ★★</span></div>
 </article><article class="item-card " id="item-it_c76298e5a7f6b6e1">
   <div class="item-top"><span class="score s-mid" title="重要性评分">55</span><span class="meta">11月25日 14:29 · <span class="obs"><span class="ob" title="CNBC">CNBC</span></span></span></div>
   <h3><a href="https://www.cnbc.com/2026/11/25/ai-debt-big-tech-spending-nvidia.html" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">英伟达反弹掩盖科技巨头支出压力，AI债务担忧加剧</span><span class="l-orig" data-l="orig" lang="en">AI debt worries grow as Nvidia rebound masks Big Tech spending squeeze</span></a></h3>
@@ -14580,6 +14838,14 @@
   
   
   <div class="reasons"><span class="chip">主流媒体</span><span class="chip">媒体头条重要性 ★★★</span></div>
+</article><article class="item-card " id="item-it_7c51f9236e7ddd67">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">45</span><span class="meta">11月29日 13:13 · <span class="obs"><span class="ob" title="Yonhap">Yonhap</span><span class="ob" title="Japan Times">Japan Times</span></span></span></div>
+  <h3><a href="https://en.yna.co.kr/view/AEN20261129001300320" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">三星将在 CES 2027 首推人形机器人</span><span class="l-orig" data-l="orig" lang="en">Samsung to debut its 1st humanoid robot at CES 2027</span></a></h3>
+  <div class="badges"><span class="badge badge-multi">多方证实</span><span class="badge badge-wire">2 家媒体</span></div>
+  <p class="summary l-zh" data-l="zh">三星电子计划在 CES 2027 展示其首个人形机器人。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">SEOUL, Nov. 29 (Yonhap) -- Samsung Electronics Co. is set to unveil its first hu...</p>
+  <p class="impact"><b>影响</b>关注 CES 2027 是否如期展示、实机任务能力及后续是否披露商用计划，区分展示进展与实际落地。</p>
+  
+  <p class="wire-outlets"><span class="meta">2 家媒体报道</span><a class="ob" href="https://en.yna.co.kr/view/AEN20261129001300320" rel="noopener noreferrer" target="_blank">Yonhap</a><a class="ob" href="https://www.japantimes.co.jp/business/2026/11/29/samsung-humanoid-robot-debut/" rel="noopener noreferrer" target="_blank">Japan Times</a></p><div class="reasons"><span class="chip">主流媒体</span><span class="chip">发布或上线</span><span class="chip">媒体头条重要性 ★</span></div>
 </article><article class="item-card " id="item-it_97db7b651f0fccb8">
   <div class="item-top"><span class="score s-lo" title="重要性评分">44</span><span class="meta">11月23日 19:15 · LangChain Blog</span></div>
   <h3><a href="https://www.langchain.com/blog/series-c" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">LangChain 以 $3B 估值完成 $300M C 轮融资</span><span class="l-orig" data-l="orig" lang="en">LangChain Raises $300M Series C at $3B Valuation</span></a></h3>
@@ -14724,6 +14990,14 @@
   <p class="impact"><b>影响</b>可能影响东南亚算力采购与部署安排，需跟踪停售范围、持续时间及对华限制的具体影响。</p>
   
   <p class="wire-outlets"><span class="meta">3 家媒体报道</span><a class="ob" href="https://www.nytimes.com/2026/11/26/business/nvidia-southeast-asia-sales.html" rel="noopener noreferrer" target="_blank">NYT</a><a class="ob" href="https://www.wsj.com/tech/nvidia-tells-partners-to-pause-shipments-to-southeast-asia-5b791cb0?mod=rss_worldnews" rel="noopener noreferrer" target="_blank">WSJ</a><a class="ob" href="https://www.ft.com/content/7838a715-07d4-4605-aa60-21f5af2b2370?syn-25a6b1a6=1" rel="noopener noreferrer" target="_blank">FT</a></p><div class="reasons"><span class="chip">主流媒体</span><span class="chip">媒体头条重要性 ★★★</span></div>
+</article><article class="item-card " id="item-it_357dfc9cdadffc92">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">42</span><span class="meta">11月29日 23:36 · TechCrunch AI</span></div>
+  <h3><a href="https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">印度Lovable和Replit竞争对手Rocket将关闭</span><span class="l-orig" data-l="orig" lang="en">Rocket, an Indian rival to Lovable and Replit, is shutting down</span></a></h3>
+  <div class="badges"><span class="badge badge-multi">多方证实</span><span class="badge badge-multi">X 热度 5</span></div>
+  <p class="summary l-zh" data-l="zh">获Accel和Salesforce Ventures支持的Rocket称，投资者取消原定融资后，公司资金仅够维持数月。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Backed by Accel and Salesforce Ventures, Rocket says it was left with just months of runway after investors canceled a planned funding round.</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">融资或交易</span></div>
 </article><article class="item-card " id="item-it_e39e48032c6009d9">
   <div class="item-top"><span class="score s-lo" title="重要性评分">41</span><span class="meta">11月24日 06:46 · <span class="obs"><span class="ob" title="FT">FT</span></span></span></div>
   <h3><a href="https://www.ft.com/content/82d3be02-8ac7-4acb-aefa-6e3722ee05cc?syn-25a6b1a6=1" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">揭秘游说特朗普促黄仁勋回归的“作战室”</span><span class="l-orig" data-l="orig" lang="en">Inside the ‘war room’ that lobbied Trump to bring back Jensen Huang</span></a></h3>
@@ -15100,6 +15374,22 @@
   <p class="impact"><b>影响</b>若计划落地，可能改变软件业务的用人结构与技能需求，需跟踪实际裁员范围及业务调整。</p>
   
   <p class="wire-outlets"><span class="meta">2 家媒体报道</span><a class="ob" href="https://www.bloomberg.com/news/videos/2026-11-27/the-pulse-11-27-2026-video" rel="noopener noreferrer" target="_blank">Bloomberg</a><a class="ob" href="https://www.cnbc.com/2026/11/27/sap-job-cuts-ai-restructuring.html" rel="noopener noreferrer" target="_blank">CNBC</a></p><div class="reasons"><span class="chip">主流媒体</span><span class="chip">媒体头条重要性 ★★</span></div>
+</article><article class="item-card " id="item-it_cd880ebad9927b28">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">29</span><span class="meta">11月29日 10:28 · <span class="obs"><span class="ob" title="BBC">BBC</span></span></span></div>
+  <h3><a href="https://www.bbc.co.uk/news/articles/c9m2jz4vnmreo?at_medium=RSS&amp;at_campaign=rss" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">谷歌叫停比利时AI数据中心的“非法建设”</span><span class="l-orig" data-l="orig" lang="en">Google halts &#x27;illegal construction&#x27; of Belgian AI data centre</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span><span class="badge badge-multi">X 热度 2</span></div>
+  <p class="summary l-zh" data-l="zh">谷歌叫停比利时AI数据中心被指“非法”的建设，并陷入法律纠纷。与此同时，环境担忧正引发全球对数据中心的更多抵制。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">The legal row comes as global backlash against data centres grows over environmental concerns.</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">媒体头条重要性 ★★</span></div>
+</article><article class="item-card " id="item-it_90021bb95a7cd2cc">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">29</span><span class="meta">11月29日 13:00 · <span class="obs"><span class="ob" title="FT">FT</span></span></span></div>
+  <h3><a href="https://www.ft.com/content/f39caa56-dcac-4a01-83d2-64979e5709b1?syn-25a6b1a6=1" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">谷歌DeepMind负责人称近期AI能力跃升源于自我改进</span><span class="l-orig" data-l="orig" lang="en">Google DeepMind chief says recent leap in AI capabilities is from self-improvement</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span><span class="badge badge-multi">X 热度 2</span></div>
+  
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">媒体头条重要性 ★★</span></div>
 </article><article class="item-card " id="item-it_f77546f96be2fd75">
   <div class="item-top"><span class="score s-lo" title="重要性评分">27</span><span class="meta">11月23日 15:51 · 36氪 AI</span></div>
   <h3><a href="https://www.36kr.com/p/4082013245854855" rel="noopener noreferrer" target="_blank"><span>Anthropic会是全球AI牛市的“掘墓人”？</span></a></h3>
@@ -15249,6 +15539,14 @@
   <h3><a href="https://www.jiqizhixin.com/articles/2026-11-28-6" rel="noopener noreferrer" target="_blank"><span>Ansa Biotechnologies完成7150万美元C轮融资，扩大长链DNA制造</span></a></h3>
   <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
   
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">融资或交易</span></div>
+</article><article class="item-card " id="item-it_679ac162bfd7f332">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">27</span><span class="meta">11月29日 16:13 · 36氪 AI</span></div>
+  <h3><a href="https://www.36kr.com/p/4090559552748169" rel="noopener noreferrer" target="_blank"><span>硬氪独家丨端侧AI芯片公司半年融资超20亿元，出货量已突破千万</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  <p class="summary">为端侧智能体提供硅基底座。</p>
   
   
   <div class="reasons"><span class="chip">主流媒体</span><span class="chip">融资或交易</span></div>
@@ -15492,11 +15790,35 @@
   
   
   <div class="reasons"><span class="chip">主流媒体</span><span class="chip">媒体头条重要性 ★★</span></div>
+</article><article class="item-card " id="item-it_678d81b2f73edc1a">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">26</span><span class="meta">11月29日 20:58 · <span class="obs"><span class="ob" title="SCMP">SCMP</span></span></span></div>
+  <h3><a href="https://www.scmp.com/tech/tech-war/article/3376194/china-telecom-trains-ai-model-huawei-chips-us-tightens-export-curbs" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">美国收紧出口限制之际，中国电信用华为芯片训练AI模型</span><span class="l-orig" data-l="orig" lang="en">China Telecom trains AI model on Huawei chips as US tightens export curbs</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span><span class="badge badge-multi">X 热度 1</span></div>
+  
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">媒体头条重要性 ★★</span></div>
+</article><article class="item-card " id="item-it_492af2523e210308">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">26</span><span class="meta">11月29日 23:14 · <span class="obs"><span class="ob" title="Bloomberg">Bloomberg</span></span></span></div>
+  <h3><a href="https://www.bloomberg.com/news/articles/2026-11-29/us-to-tighten-controls-if-chips-reached-china-hassett-says" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">哈塞特：若芯片流入中国，美国将收紧管制</span><span class="l-orig" data-l="orig" lang="en">US to Tighten Controls If Chips Reached China, Hassett Says</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span><span class="badge badge-multi">X 热度 1</span></div>
+  
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">媒体头条重要性 ★★</span></div>
 </article><article class="item-card " id="item-it_c9eff999d993d033">
   <div class="item-top"><span class="score s-lo" title="重要性评分">24</span><span class="meta">11月27日 19:56 · InfoQ 中文</span></div>
   <h3><a href="https://www.infoq.cn/article/FDR8k5bNu9eWklHh9NmI" rel="noopener noreferrer" target="_blank"><span>股价破发、用户抱怨、创始人套现，Anthropic CEO 深夜回应：我从没想过让 AI 统治人类</span></a></h3>
   <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
   <p class="summary">Anthropic 上市不到一周，Dario 陷入舆论漩涡。</p>
+  
+  
+  <div class="reasons"><span class="chip">工程博客</span><span class="chip">融资或交易</span></div>
+</article><article class="item-card " id="item-it_45a3dac8d2cb8205">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">24</span><span class="meta">11月29日 21:52 · InfoQ 中文</span></div>
+  <h3><a href="https://www.infoq.cn/article/yBW8DMsxTdqOzpmqJCCZ" rel="noopener noreferrer" target="_blank"><span>估值430亿、明年1月量产：何小鹏详谈人形机器人何以反向颠覆车企</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  <p class="summary">今天看起来是车企跨界造机器人，明天很可能变成机器人公司从高维向下收割车企。</p>
   
   
   <div class="reasons"><span class="chip">工程博客</span><span class="chip">融资或交易</span></div>
@@ -15820,6 +16142,14 @@
   
   
   <div class="reasons"><span class="chip">主流媒体</span><span class="chip">媒体头条重要性 ★★</span></div>
+</article><article class="item-card " id="item-it_e1aae897fa20af5a">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">23</span><span class="meta">11月29日 08:56 · <span class="obs"><span class="ob" title="Japan Times">Japan Times</span></span></span></div>
+  <h3><a href="https://www.japantimes.co.jp/business/2026/11/29/tech/nvidia-blackwell-tech-china-alice-huang/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">英伟达Blackwell技术用于与Alice Huang有关的中国场所</span><span class="l-orig" data-l="orig" lang="en">Nvidia Blackwell tech used at China site tied to Alice Huang</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">媒体头条重要性 ★★</span></div>
 </article><article class="item-card " id="item-it_0dc28b1e826bf3c3">
   <div class="item-top"><span class="score s-lo" title="重要性评分">22</span><span class="meta">11月24日 23:15 · Hacker News</span></div>
   <h3><a href="https://www.reuters.com/business/anthropic-breaks-below-83-ipo-price-debut-rally-unravels-2026-11-24/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Anthropic创纪录上市后迅速下跌，跌破$83发行价</span><span class="l-orig" data-l="orig" lang="en">Anthropic falls below $83 IPO price in Swift reversal after record listing</span></a></h3>
@@ -15934,7 +16264,7 @@ Search API提供商可以联系我们，以加入基准测试：</span><span cla
   <div class="reasons"><span class="chip">官方来源</span><span class="chip">发布或上线</span><span class="chip">模型或评测</span><span class="chip">跟踪实验室的官方账号发布</span></div>
 </article><article class="item-card " id="item-it_b2ab52161bf02a9c">
   <div class="item-top"><span class="score s-hi" title="重要性评分">88</span><span class="meta">11月27日 22:52 · X @huggingface</span></div>
-  <h3><a href="https://x.com/huggingface/status/2126328356740210957" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Hugging Face：Clement Delangue将向政策制定者介绍开源AI</span><span class="l-orig" data-l="orig" lang="en">RT @ClementDelangue: I&#x27;ll be in Washington DC next week for #NVIDIAGTC to share with policymakers the importance of open-source AI (whereve…</span></a></h3>
+  <h3><a href="https://x.com/huggingface/status/2126328356740210957" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Hugging Face：Clement Delangue将向政策制定者介绍开源AI</span><span class="l-orig" data-l="orig" lang="en">RT @ClementDelangue: I&#x27;ll be in Washington DC next week for #NVIDIAGTC to share with policymakers the importance of open-source AI (wherever it comes from). Who should I talk to?</span></a></h3>
   <div class="badges"><span class="badge badge-official">官方发布</span><span class="badge badge-multi">X 热度 8</span></div>
   <p class="summary">Clement Delangue表示，下周将在华盛顿参加NVIDIAGTC，向政策制定者介绍开源AI的重要性。</p>
   
@@ -15960,9 +16290,9 @@ Search API提供商可以联系我们，以加入基准测试：</span><span cla
   <div class="reasons"><span class="chip">官方来源</span><span class="chip">发布或上线</span><span class="chip">开源或基础设施</span><span class="chip">跟踪实验室的官方账号发布</span></div>
 </article><article class="item-card " id="item-it_a8639087de5327cf">
   <div class="item-top"><span class="score s-hi" title="重要性评分">85</span><span class="meta">11月29日 01:19 · X @SemiAnalysis_</span></div>
-  <h3><a href="https://x.com/SemiAnalysis_/status/2126727779576152489" rel="noopener noreferrer" target="_blank"><span><span class="l-zh" data-l="zh">SemiAnalysis：Google联合创始人Larry Page的经历</span><span class="l-orig" data-l="orig" lang="en">Google co-founder Larry Page was born and raised in Michigan before receiving his BSE at UM. He co-founded Google and co-invented PageRank, and the company he built went on to desi</span></span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <h3><a href="https://x.com/SemiAnalysis_/status/2126727779576152489" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">SemiAnalysis：Google联合创始人Larry Page的经历</span><span class="l-orig" data-l="orig" lang="en">Google co-founder Larry Page was born and raised in Michigan before receiving his BSE at UM. He co-founded Google and co-invented PageRank, and the company he built went on to desi</span></a></h3>
   <div class="badges"><span class="badge badge-official">官方发布</span><span class="badge badge-multi">X 热度 5</span></div>
-  <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录"><span class="l-zh" data-l="zh">Larry Page在密歇根州出生长大，获得UM工程学士学位后共同创立Google并参与发明PageRank。Google后来设计了TPU、收购DeepMind并推出Transformer。</span><span class="l-orig" data-l="orig" lang="en">Google co-founder Larry Page was born and raised in Michigan before receiving his BSE at UM. He co-founded Google and co-invented PageRank, and the company he built went on to design the TPU, buy DeepMind, and introduce the Transformer. More recently, Google’s Gemini 4 Neon has https://t.co/bXUbzPPSpb</span></p>
+  <p class="summary l-zh" data-l="zh">Larry Page在密歇根州出生长大，获得UM工程学士学位后共同创立Google并参与发明PageRank。Google后来设计了TPU、收购DeepMind并推出Transformer。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Google co-founder Larry Page was born and raised in Michigan before receiving his BSE at UM. He co-founded Google and co-invented PageRank, and the company he built went on to design the TPU, buy DeepMind, and introduce the Transformer. More recently, Google’s Gemini 4 Neon has https://t.co/bXUbzPPSpb</p>
   
   
   <div class="reasons"><span class="chip">官方来源</span><span class="chip">发布或上线</span><span class="chip">模型或评测</span><span class="chip">跟踪实验室的官方账号发布</span></div>
@@ -16112,7 +16442,7 @@ NVIDIA 花了一整年宣传（洗脑）说，他们的 Vera CPU 是为“智能
   <div class="reasons"><span class="chip">官方来源</span><span class="chip">模型或评测</span><span class="chip">编程 / Agent</span><span class="chip">跟踪实验室的官方账号发布</span></div>
 </article><article class="item-card " id="item-it_27855323b0522eb4">
   <div class="item-top"><span class="score s-hi" title="重要性评分">72</span><span class="meta">11月25日 04:40 · X @GoogleDeepMind</span></div>
-  <h3><a href="https://x.com/GoogleDeepMind/status/2125328724380049900" rel="noopener noreferrer" target="_blank"><span><span class="l-zh" data-l="zh">RT @sundarpichai：Neon 在我们的付费 API 上创下了首日使用量新纪录，自 Argon 发布（仅）6周以来，@Antigravity 的每日 token 使用量 ⬆️ 82%……</span><span class="l-orig" data-l="orig" lang="en">RT @sundarpichai: Neon set a new Day-1 usage record on our paid APIs and @Antigravity tokens/day are ⬆️ 82% since Argon launched (only) 6 w…</span></span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <h3><a href="https://x.com/GoogleDeepMind/status/2125328724380049900" rel="noopener noreferrer" target="_blank"><span><span class="l-zh" data-l="zh">RT @sundarpichai: Neon 在我们的付费 API 上创下了首日使用量新纪录，自 Argon 推出以来（仅仅）6 周，@Antigravity 的每日 token 用量 ⬆️ 82%……</span><span class="l-orig" data-l="orig" lang="en">RT @sundarpichai: Neon set a new Day-1 usage record on our paid APIs and @Antigravity tokens/day are ⬆️ 82% since Argon launched (only) 6 w…</span></span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
   <div class="badges"><span class="badge badge-official">官方发布</span><span class="badge badge-multi">X 热度 4</span></div>
   
   
@@ -16515,15 +16845,31 @@ GPT-6.2 Astra 在四组技能中的三组领先：具身推理（86.0）、抓�
   <div class="reasons"><span class="chip">官方来源</span><span class="chip">模型或评测</span><span class="chip">跟踪实验室的官方账号发布</span></div>
 </article><article class="item-card " id="item-it_be24292079cf3846">
   <div class="item-top"><span class="score s-hi" title="重要性评分">70</span><span class="meta">11月28日 06:31 · X @SemiAnalysis_</span></div>
-  <h3><a href="https://x.com/SemiAnalysis_/status/2126443877871517788" rel="noopener noreferrer" target="_blank"><span><span class="l-zh" data-l="zh">SemiAnalysis：TPU和Trainium参与InferenceX基准测试</span><span class="l-orig" data-l="orig" lang="en">ALERT🚨: On Dwarkesh’s (cousin) pod, Jensen said that TPU and Trainium wouldn't come to the industry-standard InferenceX benchmark, implying that their perf per $ wasn't good. This</span></span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <h3><a href="https://x.com/SemiAnalysis_/status/2126443877871517788" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">SemiAnalysis：TPU和Trainium参与InferenceX基准测试</span><span class="l-orig" data-l="orig" lang="en">ALERT🚨: On Dwarkesh’s (cousin) pod, Jensen said that TPU and Trainium wouldn&#x27;t come to the industry-standard InferenceX benchmark, implying that their perf per $ wasn&#x27;t good. This</span></a></h3>
   <div class="badges"><span class="badge badge-official">官方发布</span><span class="badge badge-multi">X 热度 15</span></div>
-  <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录"><span class="l-zh" data-l="zh">Jensen此前称TPU和Trainium不会参与InferenceX测试，暗示其性价比不佳。本周两者参与测试，Google和Amazon展示的每美元性能提高了1.5–2.5倍。</span><span class="l-orig" data-l="orig" lang="en">ALERT🚨: On Dwarkesh’s (cousin) pod, Jensen said that TPU and Trainium wouldn't come to the industry-standard InferenceX benchmark, implying that their perf per $ wasn't good. This week, both came to InferenceX, and Google &amp; Amazon have demonstrated 1.5–2.5x better perf per $ at https://t.co/nN9LQYRDu1</span></p>
+  <p class="summary l-zh" data-l="zh">Jensen此前称TPU和Trainium不会参与InferenceX测试，暗示其性价比不佳。本周两者参与测试，Google和Amazon展示的每美元性能提高了1.5–2.5倍。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">ALERT🚨: On Dwarkesh’s (cousin) pod, Jensen said that TPU and Trainium wouldn&#x27;t come to the industry-standard InferenceX benchmark, implying that their perf per $ wasn&#x27;t good. This week, both came to InferenceX, and Google &amp; Amazon have demonstrated 1.5–2.5x better perf per $ at https://t.co/nN9LQYRDu1</p>
   
   <p class="relevance">与你相关 · 与 AI 行业跟踪方法相关</p>
   <div class="reasons"><span class="chip">官方来源</span><span class="chip">模型或评测</span><span class="chip">跟踪实验室的官方账号发布</span></div>
+</article><article class="item-card " id="item-it_9853410321593c0f">
+  <div class="item-top"><span class="score s-hi" title="重要性评分">70</span><span class="meta">11月29日 17:00 · X @MistralAI</span></div>
+  <h3><a href="https://x.com/MistralAI/status/2126964391413252367" rel="noopener noreferrer" target="_blank"><span>nobody: your agent in prod at 3am: crashes silently. Managed Agents are built for that part. In this video, @megaconfidence shows you: 1. What an agent is made of 2. How to build</span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <div class="badges"><span class="badge badge-official">官方发布</span><span class="badge badge-multi">X 热度 13</span></div>
+  <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录"><span class="l-zh" data-l="zh">没有人：
+你的智能体在凌晨 3 点的生产环境中：悄无声息地崩溃。
+
+Managed Agents 就是为解决这类问题而打造的。
+
+在这个视频中，@megaconfidence 会向你展示：
+1. 智能体由什么组成
+2. 如何用 Agents SDK 构建一个智能体
+3. 一个 Mistral Large 4 智能体对战严重安全漏洞 https://t.co/FwsmmbFqF0</span><span class="l-orig" data-l="orig" lang="en">nobody: your agent in prod at 3am: crashes silently. Managed Agents are built for that part. In this video, @megaconfidence shows you: 1. What an agent is made of 2. How to build one with the Agents SDK 3. A Mistral Large 4 agent vs a critical security flaw https://t.co/FwsmmbFqF0</span></p>
+  
+  
+  <div class="reasons"><span class="chip">官方来源</span><span class="chip">模型或评测</span><span class="chip">跟踪实验室的官方账号发布</span></div>
 </article><article class="item-card " id="item-it_12845775b7497238">
   <div class="item-top"><span class="score s-mid" title="重要性评分">68</span><span class="meta">11月24日 08:56 · X @huggingface</span></div>
-  <h3><a href="https://x.com/huggingface/status/2125030668333621429" rel="noopener noreferrer" target="_blank"><span><span class="l-zh" data-l="zh">RT @_lewtun: 我给物理学家们做了一场演讲，简要回顾了从 LLM 到智能体群的历史，涵盖：
+  <h3><a href="https://x.com/huggingface/status/2125030668333621429" rel="noopener noreferrer" target="_blank"><span><span class="l-zh" data-l="zh">转发 @_lewtun：我向物理学家们做了一场关于从 LLM 到智能体群简史的演讲，内容包括：
 
 &gt; 缩放定律
 &gt; 推理模型
@@ -16717,11 +17063,19 @@ https://t.co/Bu…</span><span class="l-orig" data-l="orig" lang="en">RT @jundot
   <div class="reasons"><span class="chip">官方来源</span><span class="chip">模型或评测</span><span class="chip">跟踪实验室的官方账号发布</span></div>
 </article><article class="item-card " id="item-it_de2019519e1e07d0">
   <div class="item-top"><span class="score s-mid" title="重要性评分">62</span><span class="meta">11月29日 01:19 · X @SemiAnalysis_</span></div>
-  <h3><a href="https://x.com/SemiAnalysis_/status/2126727778087137286" rel="noopener noreferrer" target="_blank"><span><span class="l-zh" data-l="zh">SemiAnalysis：Claude Shannon的研究奠定信息理论基础</span><span class="l-orig" data-l="orig" lang="en">Born and raised in Michigan, Claude Shannon (UM BS ’36) is known as the “father of information theory.” Shannon’s master’s thesis has been called the “birth certificate of the digi</span></span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <h3><a href="https://x.com/SemiAnalysis_/status/2126727778087137286" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">SemiAnalysis：Claude Shannon的研究奠定信息理论基础</span><span class="l-orig" data-l="orig" lang="en">Born and raised in Michigan, Claude Shannon (UM BS ’36) is known as the “father of information theory.” Shannon’s master’s thesis has been called the “birth certificate of the digi</span></a></h3>
   <div class="badges"><span class="badge badge-official">官方发布</span><span class="badge badge-multi">X 热度 4</span></div>
-  <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录"><span class="l-zh" data-l="zh">Claude Shannon在密歇根州出生长大，被称为“信息论之父”。他的研究为通信、密码学和布尔代数等领域奠定了基础。</span><span class="l-orig" data-l="orig" lang="en">Born and raised in Michigan, Claude Shannon (UM BS ’36) is known as the “father of information theory.” Shannon’s master’s thesis has been called the “birth certificate of the digital revolution,” and his work is foundational in communication, cryptography, boolean algebra, and https://t.co/zgBvUgbhck</span></p>
+  <p class="summary l-zh" data-l="zh">Claude Shannon在密歇根州出生长大，被称为“信息论之父”。他的研究为通信、密码学和布尔代数等领域奠定了基础。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Born and raised in Michigan, Claude Shannon (UM BS ’36) is known as the “father of information theory.” Shannon’s master’s thesis has been called the “birth certificate of the digital revolution,” and his work is foundational in communication, cryptography, boolean algebra, and https://t.co/zgBvUgbhck</p>
   
   <p class="relevance">与你相关 · 可能影响模型选型或调用成本</p>
+  <div class="reasons"><span class="chip">官方来源</span><span class="chip">模型或评测</span><span class="chip">跟踪实验室的官方账号发布</span></div>
+</article><article class="item-card " id="item-it_c3e09c516b7c45c9">
+  <div class="item-top"><span class="score s-mid" title="重要性评分">62</span><span class="meta">11月30日 05:22 · X @NVIDIAAI</span></div>
+  <h3><a href="https://x.com/NVIDIAAI/status/2127151337683235167" rel="noopener noreferrer" target="_blank"><span>RT @GuilinL: Checkout NVIDIA&#x27;s Nemotron-Labs-VisualCreation and Nemotron-Labs-Image-30B-A3B. Nemotron-Labs-VisualCreation is an agentic framework for creating images, webpages, pr</span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <div class="badges"><span class="badge badge-official">官方发布</span><span class="badge badge-multi">X 热度 4</span></div>
+  <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录">RT @GuilinL: Checkout NVIDIA&#x27;s Nemotron-Labs-VisualCreation and Nemotron-Labs-Image-30B-A3B. Nemotron-Labs-VisualCreation is an agentic framework for creating images, webpages, presentations, documents, charts, and scientific figures. Nemotron-Labs-Image-30B-A3B extends NVIDIA&#x27;s LLM, Nemotron-3-Nano-30B-A3B, to image g…</p>
+  
+  <p class="relevance">与你相关 · 与 AI 行业跟踪方法相关</p>
   <div class="reasons"><span class="chip">官方来源</span><span class="chip">模型或评测</span><span class="chip">跟踪实验室的官方账号发布</span></div>
 </article><article class="item-card " id="item-it_b54fc8f512c3404a">
   <div class="item-top"><span class="score s-mid" title="重要性评分">60</span><span class="meta">11月24日 01:44 · X @OpenAI</span></div>
@@ -17061,17 +17415,48 @@ Red Hat 的 @kernelcdub 解释了为什么 AI 智能体需要明确的限制。
   <div class="reasons"><span class="chip">官方来源</span><span class="chip">开源或基础设施</span><span class="chip">跟踪实验室的官方账号发布</span></div>
 </article><article class="item-card " id="item-it_ce8aa33ebf3c63fc">
   <div class="item-top"><span class="score s-mid" title="重要性评分">60</span><span class="meta">11月27日 22:53 · X @huggingface</span></div>
-  <h3><a href="https://x.com/huggingface/status/2126328542447415301" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Hugging Face：Clement Delangue称AI蒸馏有益</span><span class="l-orig" data-l="orig" lang="en">RT @ClementDelangue: Distillation is good and healthy in AI. It&#x27;s one of the few things limiting extreme concentration of power, capabiliti…</span></a></h3>
+  <h3><a href="https://x.com/huggingface/status/2126328542447415301" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Hugging Face：Clement Delangue称AI蒸馏有益</span><span class="l-orig" data-l="orig" lang="en">RT @ClementDelangue: Distillation is good and healthy in AI. It&#x27;s one of the few things limiting extreme concentration of power, capabilities and wealth (and very similar to how AI</span></a></h3>
   <div class="badges"><span class="badge badge-official">官方发布</span><span class="badge badge-multi">X 热度 4</span></div>
-  <p class="summary">Clement Delangue认为，AI蒸馏有助于限制权力和能力的极度集中。</p>
+  <p class="summary l-zh" data-l="zh">Clement Delangue认为，AI蒸馏有助于限制权力和能力的极度集中。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">RT @ClementDelangue: Distillation is good and healthy in AI. It&#x27;s one of the few things limiting extreme concentration of power, capabilities and wealth (and very similar to how AI companies got successful distilling the web). Great to see @Google promoting it! https://t.co/LDMuX2upMA</p>
   
   
   <div class="reasons"><span class="chip">官方来源</span><span class="chip">开源或基础设施</span><span class="chip">跟踪实验室的官方账号发布</span></div>
 </article><article class="item-card " id="item-it_3be52ec5c007d079">
   <div class="item-top"><span class="score s-mid" title="重要性评分">60</span><span class="meta">11月29日 01:19 · X @SemiAnalysis_</span></div>
-  <h3><a href="https://x.com/SemiAnalysis_/status/2126727782440784023" rel="noopener noreferrer" target="_blank"><span><span class="l-zh" data-l="zh">SemiAnalysis：Frances Allen凭编译器研究获图灵奖</span><span class="l-orig" data-l="orig" lang="en">Frances Allen received her MS in Mathematics at UM before embarking on seminal work in compilers and program optimization, for which she became the first woman to receive a Turing</span></span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <h3><a href="https://x.com/SemiAnalysis_/status/2126727782440784023" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">SemiAnalysis：Frances Allen凭编译器研究获图灵奖</span><span class="l-orig" data-l="orig" lang="en">Frances Allen received her MS in Mathematics at UM before embarking on seminal work in compilers and program optimization, for which she became the first woman to receive a Turing</span></a></h3>
   <div class="badges"><span class="badge badge-official">官方发布</span><span class="badge badge-multi">X 热度 7</span></div>
-  <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录"><span class="l-zh" data-l="zh">Frances Allen在UM获得数学硕士学位，因编译器和程序优化方面的开创性工作成为首位女性图灵奖得主。</span><span class="l-orig" data-l="orig" lang="en">Frances Allen received her MS in Mathematics at UM before embarking on seminal work in compilers and program optimization, for which she became the first woman to receive a Turing Award. Allen’s work is central to the techniques that allow your torch.compile to run quickly. (5/7) https://t.co/5C2uHn0Zrz</span></p>
+  <p class="summary l-zh" data-l="zh">Frances Allen在UM获得数学硕士学位，因编译器和程序优化方面的开创性工作成为首位女性图灵奖得主。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Frances Allen received her MS in Mathematics at UM before embarking on seminal work in compilers and program optimization, for which she became the first woman to receive a Turing Award. Allen’s work is central to the techniques that allow your torch.compile to run quickly. (5/7) https://t.co/5C2uHn0Zrz</p>
+  
+  
+  <div class="reasons"><span class="chip">官方来源</span><span class="chip">跟踪实验室的官方账号发布</span></div>
+</article><article class="item-card " id="item-it_ab16e3f058419923">
+  <div class="item-top"><span class="score s-mid" title="重要性评分">60</span><span class="meta">11月29日 10:00 · X @SemiAnalysis_</span></div>
+  <h3><a href="https://x.com/SemiAnalysis_/status/2126858784416940052" rel="noopener noreferrer" target="_blank"><span>The turkey’s all gone, but STEEL’s Christmas tree is up. This year’s ornaments are the Blackwell Ultra and Rubin! We’re taking them apart to explore the gen-on-gen evolution. Reach</span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <div class="badges"><span class="badge badge-official">官方发布</span><span class="badge badge-multi">X 热度 8</span></div>
+  <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录"><span class="l-zh" data-l="zh">火鸡已经吃光了，但 STEEL 的圣诞树已经搭好了。今年的装饰品是 Blackwell Ultra 和 Rubin！我们正在拆解它们，探索代际演进。欢迎联系我们了解更多。👀
+
+我们的拆解工作室正在招聘：https://t.co/bgCM1eQVUD
+商务咨询：sales@semianalysis.com</span><span class="l-orig" data-l="orig" lang="en">The turkey’s all gone, but STEEL’s Christmas tree is up. This year’s ornaments are the Blackwell Ultra and Rubin! We’re taking them apart to explore the gen-on-gen evolution. Reach out to learn more. 👀 Our teardown workshop is hiring: https://t.co/bgCM1eQVUD Business inquiries: sales@semianalysis.com</span></p>
+  
+  
+  <div class="reasons"><span class="chip">官方来源</span><span class="chip">跟踪实验室的官方账号发布</span></div>
+</article><article class="item-card " id="item-it_c450b78d8472d7f8">
+  <div class="item-top"><span class="score s-mid" title="重要性评分">60</span><span class="meta">11月30日 01:05 · X @NVIDIAAI</span></div>
+  <h3><a href="https://x.com/NVIDIAAI/status/2127086633287840172" rel="noopener noreferrer" target="_blank"><span>Visual creation has joined the Nemotron family! Nemotron-Labs-VisualCreation pairs a new image model with an agent that uses visual tokens and code to create images and editable v</span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <div class="badges"><span class="badge badge-official">官方发布</span><span class="badge badge-multi">X 热度 9</span></div>
+  <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录"><span class="l-zh" data-l="zh">视觉创作加入 Nemotron 家族了！
+
+Nemotron-Labs-VisualCreation 将一款新的图像模型与一个智能体相结合，后者使用视觉 token 和代码来创建图像及可编辑的视觉作品。
+
+快来看看 👇 https://t.co/vfoJLuigmU</span><span class="l-orig" data-l="orig" lang="en">Visual creation has joined the Nemotron family! Nemotron-Labs-VisualCreation pairs a new image model with an agent that uses visual tokens and code to create images and editable visual artifacts. Check it out 👇 https://t.co/vfoJLuigmU</span></p>
+  
+  <p class="relevance">与你相关 · 可能影响模型选型或调用成本</p>
+  <div class="reasons"><span class="chip">官方来源</span><span class="chip">跟踪实验室的官方账号发布</span></div>
+</article><article class="item-card " id="item-it_1da70489a982753e">
+  <div class="item-top"><span class="score s-mid" title="重要性评分">60</span><span class="meta">11月30日 04:01 · X @SemiAnalysis_</span></div>
+  <h3><a href="https://x.com/SemiAnalysis_/status/2127130953793352047" rel="noopener noreferrer" target="_blank"><span>We believe this cycle is shorter than past cycles. Markets now move faster in both directions. Balance sheets are stronger, with ~$220B of net cash across SOXX companies. Demand is</span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <div class="badges"><span class="badge badge-official">官方发布</span><span class="badge badge-multi">X 热度 8</span></div>
+  <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录"><span class="l-zh" data-l="zh">我们认为本轮周期比以往更短。如今市场无论上涨还是下跌，速度都更快。资产负债表更加稳健，SOXX 成分公司的净现金合计约为 ~$220B。需求现在是瓶颈，而 AI 实验室的 ARR 仍是值得关注的数字。(2/4)</span><span class="l-orig" data-l="orig" lang="en">We believe this cycle is shorter than past cycles. Markets now move faster in both directions. Balance sheets are stronger, with ~$220B of net cash across SOXX companies. Demand is now the bottleneck, and AI lab ARR is still the number to watch. (2/4)</span></p>
   
   
   <div class="reasons"><span class="chip">官方来源</span><span class="chip">跟踪实验室的官方账号发布</span></div>
@@ -17097,9 +17482,9 @@ Speech Agent Arena 排行榜：https://t.co/KCwzHldAG7
   <div class="reasons"><span class="chip">官方来源</span><span class="chip">模型或评测</span><span class="chip">跟踪实验室的官方账号发布</span></div>
 </article><article class="item-card " id="item-it_cc6a6e737712c0ae">
   <div class="item-top"><span class="score s-mid" title="重要性评分">59</span><span class="meta">11月29日 01:19 · X @SemiAnalysis_</span></div>
-  <h3><a href="https://x.com/SemiAnalysis_/status/2126727775897653646" rel="noopener noreferrer" target="_blank"><span><span class="l-zh" data-l="zh">SemiAnalysis：回顾俄亥俄州立大学上次主场击败密歇根时的科技业</span><span class="l-orig" data-l="orig" lang="en">🚨🚨🚨RIVALRY DAY HAS ARRIVED 🚨🚨🚨 The last time Ohio State beat Michigan in Columbus: OpenAI was a nonprofit where Dario worked on safety NVIDIA’s market cap was $90B The SOTA LLM w</span></span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <h3><a href="https://x.com/SemiAnalysis_/status/2126727775897653646" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">SemiAnalysis：回顾俄亥俄州立大学上次主场击败密歇根时的科技业</span><span class="l-orig" data-l="orig" lang="en">🚨🚨🚨RIVALRY DAY HAS ARRIVED 🚨🚨🚨 The last time Ohio State beat Michigan in Columbus: OpenAI was a nonprofit where Dario worked on safety NVIDIA’s market cap was $90B The SOTA LLM w</span></a></h3>
   <div class="badges"><span class="badge badge-official">官方发布</span><span class="badge badge-multi">X 热度 3</span></div>
-  <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录"><span class="l-zh" data-l="zh">帖子回顾称，上次俄亥俄州立大学在哥伦布击败密歇根时，OpenAI还是非营利机构，英伟达市值为$90B，台积电尚未量产EUV。</span><span class="l-orig" data-l="orig" lang="en">🚨🚨🚨RIVALRY DAY HAS ARRIVED 🚨🚨🚨 The last time Ohio State beat Michigan in Columbus: OpenAI was a nonprofit where Dario worked on safety NVIDIA’s market cap was $90B The SOTA LLM was BERT EUV wasn’t in volume production at TSMC Today, in honor of The Game, we highlight https://t.co/v6rjOlRdet</span></p>
+  <p class="summary l-zh" data-l="zh">帖子回顾称，上次俄亥俄州立大学在哥伦布击败密歇根时，OpenAI还是非营利机构，英伟达市值为$90B，台积电尚未量产EUV。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">🚨🚨🚨RIVALRY DAY HAS ARRIVED 🚨🚨🚨 The last time Ohio State beat Michigan in Columbus: OpenAI was a nonprofit where Dario worked on safety NVIDIA’s market cap was $90B The SOTA LLM was BERT EUV wasn’t in volume production at TSMC Today, in honor of The Game, we highlight https://t.co/v6rjOlRdet</p>
   
   
   <div class="reasons"><span class="chip">官方来源</span><span class="chip">模型或评测</span><span class="chip">跟踪实验室的官方账号发布</span></div>
@@ -17126,6 +17511,14 @@ https://t.co/caWoPeW0nd</span><span class="l-orig" data-l="orig" lang="en">We're
   <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录"><span class="l-zh" data-l="zh">AA-Robotics-Sim 如何运作
 
 练习、冻结、评估、打分。模型在每项任务上有五轮练习机会，随后其包含笔记、代码和技能的工作空间会被冻结，然后在十个未曾见过的新场景中接受评估。https://t.co/qWXBnEKviM</span><span class="l-orig" data-l="orig" lang="en">How AA-Robotics-Sim works Practice, freeze, evaluate, score. A model gets five practice episodes per task, its workspace of notes, code and skills is frozen, and it is evaluated on ten new scenes it has not seen. https://t.co/qWXBnEKviM</span></p>
+  
+  
+  <div class="reasons"><span class="chip">官方来源</span><span class="chip">跟踪实验室的官方账号发布</span></div>
+</article><article class="item-card " id="item-it_89863fa9ce4eef2c">
+  <div class="item-top"><span class="score s-mid" title="重要性评分">58</span><span class="meta">11月30日 04:01 · X @SemiAnalysis_</span></div>
+  <h3><a href="https://x.com/SemiAnalysis_/status/2127130952174321970" rel="noopener noreferrer" target="_blank"><span>Jensen is back, and our new Core Research note covers what changes. Five months after its June peak, the SOX was down 43%. That is the worst start to any semis downturn since 1994.</span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <div class="badges"><span class="badge badge-official">官方发布</span><span class="badge badge-multi">X 热度 6</span></div>
+  <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录">Jensen is back, and our new Core Research note covers what changes. Five months after its June peak, the SOX was down 43%. That is the worst start to any semis downturn since 1994. Stocks priced in half a cycle before the Street cut numbers. (1/4)🧵 https://t.co/CXBmZJMsHh</p>
   
   
   <div class="reasons"><span class="chip">官方来源</span><span class="chip">跟踪实验室的官方账号发布</span></div>
@@ -17187,9 +17580,9 @@ https://t.co/caWoPeW0nd</span><span class="l-orig" data-l="orig" lang="en">We're
   <div class="reasons"><span class="chip">官方来源</span><span class="chip">模型或评测</span><span class="chip">跟踪实验室的官方账号发布</span></div>
 </article><article class="item-card " id="item-it_e57eae0eb4d477d9">
   <div class="item-top"><span class="score s-mid" title="重要性评分">56</span><span class="meta">11月28日 09:30 · X @SemiAnalysis_</span></div>
-  <h3><a href="https://x.com/SemiAnalysis_/status/2126488849090060483" rel="noopener noreferrer" target="_blank"><span><span class="l-zh" data-l="zh">SemiAnalysis：Kimi K3.1在公开与私有基准测试中排名不一</span><span class="l-orig" data-l="orig" lang="en">BENCHMAXXING ALERT🚨: @Kimi_Moonshot K3.1 is #1 of 169 on Terminal-Bench 4.1 (68.2%). On GDPx, our private benchmark, it falls to #16 of 26 at 6.3%, behind Qwen 4 Max. Public benc</span></span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <h3><a href="https://x.com/SemiAnalysis_/status/2126488849090060483" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">SemiAnalysis：Kimi K3.1在公开与私有基准测试中排名不一</span><span class="l-orig" data-l="orig" lang="en">BENCHMAXXING ALERT🚨: @Kimi_Moonshot K3.1 is #1 of 169 on Terminal-Bench 4.1 (68.2%). On GDPx, our private benchmark, it falls to #16 of 26 at 6.3%, behind Qwen 4 Max. Public benc</span></a></h3>
   <div class="badges"><span class="badge badge-official">官方发布</span><span class="badge badge-multi">X 热度 2</span></div>
-  <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录"><span class="l-zh" data-l="zh">Kimi K3.1在Terminal-Bench 4.1的169个模型中排名第1，得分68.2%；在SemiAnalysis私有基准GDPx的26个模型中排名第16，得分6.3%，落后于Qwen 4 Max。</span><span class="l-orig" data-l="orig" lang="en">BENCHMAXXING ALERT🚨: @Kimi_Moonshot K3.1 is #1 of 169 on Terminal-Bench 4.1 (68.2%). On GDPx, our private benchmark, it falls to #16 of 26 at 6.3%, behind Qwen 4 Max. Public benches are easy to sloptimize for. Private expert tasks are not. https://t.co/TyWurk3GmM</span></p>
+  <p class="summary l-zh" data-l="zh">Kimi K3.1在Terminal-Bench 4.1的169个模型中排名第1，得分68.2%；在SemiAnalysis私有基准GDPx的26个模型中排名第16，得分6.3%，落后于Qwen 4 Max。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">BENCHMAXXING ALERT🚨: @Kimi_Moonshot K3.1 is #1 of 169 on Terminal-Bench 4.1 (68.2%). On GDPx, our private benchmark, it falls to #16 of 26 at 6.3%, behind Qwen 4 Max. Public benches are easy to sloptimize for. Private expert tasks are not. https://t.co/TyWurk3GmM</p>
   
   <p class="relevance">与你相关 · 可能影响模型选型或调用成本</p>
   <div class="reasons"><span class="chip">官方来源</span><span class="chip">模型或评测</span><span class="chip">跟踪实验室的官方账号发布</span></div>
@@ -17213,9 +17606,17 @@ https://t.co/caWoPeW0nd</span><span class="l-orig" data-l="orig" lang="en">We're
   <div class="reasons"><span class="chip">官方来源</span><span class="chip">跟踪实验室的官方账号发布</span></div>
 </article><article class="item-card " id="item-it_b4b681324f576f66">
   <div class="item-top"><span class="score s-mid" title="重要性评分">55</span><span class="meta">11月29日 00:03 · X @SemiAnalysis_</span></div>
-  <h3><a href="https://x.com/SemiAnalysis_/status/2126708546192507107" rel="noopener noreferrer" target="_blank"><span><span class="l-zh" data-l="zh">SemiAnalysis：中国半导体设备营收增速放缓</span><span class="l-orig" data-l="orig" lang="en">Chinese semicap revenue growth slowed in 3Q26. We don’t think demand did. Piotech’s new orders more than doubled YoY through 3Q. ACMR Shanghai’s backlog reached RMB17.1B as of Sep-</span></span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <h3><a href="https://x.com/SemiAnalysis_/status/2126708546192507107" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">SemiAnalysis：中国半导体设备营收增速放缓</span><span class="l-orig" data-l="orig" lang="en">Chinese semicap revenue growth slowed in 3Q26. We don’t think demand did. Piotech’s new orders more than doubled YoY through 3Q. ACMR Shanghai’s backlog reached RMB17.1B as of Sep-</span></a></h3>
   <div class="badges"><span class="badge badge-official">官方发布</span><span class="badge badge-multi">X 热度 5</span></div>
-  <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录"><span class="l-zh" data-l="zh">SemiAnalysis认为，尽管中国半导体设备营收在3Q26增速放缓，需求并未放缓。截至3Q，Piotech新订单同比增长超过1倍；截至Sep-26，ACMR Shanghai积压订单达RMB17.1B，同比增长88%。</span><span class="l-orig" data-l="orig" lang="en">Chinese semicap revenue growth slowed in 3Q26. We don’t think demand did. Piotech’s new orders more than doubled YoY through 3Q. ACMR Shanghai’s backlog reached RMB17.1B as of Sep-26, up 88% YoY and 2.3x its trailing-four-quarter revenue. (1/3)🧵 https://t.co/Hh7sRjhd9G</span></p>
+  <p class="summary l-zh" data-l="zh">SemiAnalysis认为，尽管中国半导体设备营收在3Q26增速放缓，需求并未放缓。截至3Q，Piotech新订单同比增长超过1倍；截至Sep-26，ACMR Shanghai积压订单达RMB17.1B，同比增长88%。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Chinese semicap revenue growth slowed in 3Q26. We don’t think demand did. Piotech’s new orders more than doubled YoY through 3Q. ACMR Shanghai’s backlog reached RMB17.1B as of Sep-26, up 88% YoY and 2.3x its trailing-four-quarter revenue. (1/3)🧵 https://t.co/Hh7sRjhd9G</p>
+  
+  
+  <div class="reasons"><span class="chip">官方来源</span><span class="chip">跟踪实验室的官方账号发布</span></div>
+</article><article class="item-card " id="item-it_fbf982ba3675e472">
+  <div class="item-top"><span class="score s-mid" title="重要性评分">55</span><span class="meta">11月30日 04:01 · X @SemiAnalysis_</span></div>
+  <h3><a href="https://x.com/SemiAnalysis_/status/2127130955718500505" rel="noopener noreferrer" target="_blank"><span>Our China call stands. The Nov 19 BIS rule bars TSMC and Samsung from making chips at 16nm and below for Chinese designers without a US license. We already see order cancellations</span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <div class="badges"><span class="badge badge-official">官方发布</span><span class="badge badge-multi">X 热度 5</span></div>
+  <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录"><span class="l-zh" data-l="zh">我们对中国的判断不变。11月19日的 BIS 规则禁止台积电和三星在没有美国许可的情况下，为中国设计商制造 16nm 及以下制程的芯片。我们已经看到供应链中出现订单取消和冻结的情况。Jensen 的回归无法解决这个问题。(3/4)</span><span class="l-orig" data-l="orig" lang="en">Our China call stands. The Nov 19 BIS rule bars TSMC and Samsung from making chips at 16nm and below for Chinese designers without a US license. We already see order cancellations and freezes in the supply chain. The return of Jensen does not fix this. (3/4)</span></p>
   
   
   <div class="reasons"><span class="chip">官方来源</span><span class="chip">跟踪实验室的官方账号发布</span></div>
@@ -17333,17 +17734,25 @@ AA-Video-T2V v2.1：https://t.co/4Z2WdlyXtq
   <div class="reasons"><span class="chip">官方来源</span><span class="chip">跟踪实验室的官方账号发布</span></div>
 </article><article class="item-card " id="item-it_16acebdd93d7fafb">
   <div class="item-top"><span class="score s-mid" title="重要性评分">52</span><span class="meta">11月29日 01:02 · X @nvidia</span></div>
-  <h3><a href="https://x.com/nvidia/status/2126723447929618586" rel="noopener noreferrer" target="_blank"><span><span class="l-zh" data-l="zh">英伟达：Red Hat高管谈透明度对AI安全的意义</span><span class="l-orig" data-l="orig" lang="en">Sharing code gives more people a chance to spot problems and fix them. @RedHat’s Chris Wright explains why transparency matters for AI security. Catch the NVIDIA AI Podcast: http</span></span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <h3><a href="https://x.com/nvidia/status/2126723447929618586" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">英伟达：Red Hat高管谈透明度对AI安全的意义</span><span class="l-orig" data-l="orig" lang="en">Sharing code gives more people a chance to spot problems and fix them. @RedHat’s Chris Wright explains why transparency matters for AI security. Catch the NVIDIA AI Podcast: http</span></a></h3>
   <div class="badges"><span class="badge badge-official">官方发布</span><span class="badge badge-multi">X 热度 4</span></div>
-  <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录"><span class="l-zh" data-l="zh">Red Hat的Chris Wright表示，分享代码可让更多人有机会发现并修复问题，并讨论了透明度对AI安全的重要性。</span><span class="l-orig" data-l="orig" lang="en">Sharing code gives more people a chance to spot problems and fix them. @RedHat’s Chris Wright explains why transparency matters for AI security. Catch the NVIDIA AI Podcast: https://t.co/cDZq5bDqvI https://t.co/fdeZnXfDjM</span></p>
+  <p class="summary l-zh" data-l="zh">Red Hat的Chris Wright表示，分享代码可让更多人有机会发现并修复问题，并讨论了透明度对AI安全的重要性。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Sharing code gives more people a chance to spot problems and fix them. @RedHat’s Chris Wright explains why transparency matters for AI security. Catch the NVIDIA AI Podcast: https://t.co/cDZq5bDqvI https://t.co/fdeZnXfDjM</p>
   
   
   <div class="reasons"><span class="chip">官方来源</span><span class="chip">跟踪实验室的官方账号发布</span></div>
 </article><article class="item-card " id="item-it_125f68e4f970d629">
   <div class="item-top"><span class="score s-mid" title="重要性评分">52</span><span class="meta">11月29日 01:19 · X @SemiAnalysis_</span></div>
-  <h3><a href="https://x.com/SemiAnalysis_/status/2126727785049686288" rel="noopener noreferrer" target="_blank"><span><span class="l-zh" data-l="zh">SemiAnalysis：调侃密歇根与俄亥俄州立大学赛事</span><span class="l-orig" data-l="orig" lang="en">Experts at ESPN/LessWrong predict that if Michigan can hold Jeremiah Smith at bay, AGI will turn The Shoe into a paperclip factory before Ohio State has the chance to defend it aga</span></span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <h3><a href="https://x.com/SemiAnalysis_/status/2126727785049686288" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">SemiAnalysis：调侃密歇根与俄亥俄州立大学赛事</span><span class="l-orig" data-l="orig" lang="en">Experts at ESPN/LessWrong predict that if Michigan can hold Jeremiah Smith at bay, AGI will turn The Shoe into a paperclip factory before Ohio State has the chance to defend it aga</span></a></h3>
   <div class="badges"><span class="badge badge-official">官方发布</span><span class="badge badge-multi">X 热度 4</span></div>
-  <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录"><span class="l-zh" data-l="zh">帖子调侃称，如果密歇根能限制Jeremiah Smith，通用人工智能将在俄亥俄州立大学再次卫冕前把The Shoe变成回形针工厂。</span><span class="l-orig" data-l="orig" lang="en">Experts at ESPN/LessWrong predict that if Michigan can hold Jeremiah Smith at bay, AGI will turn The Shoe into a paperclip factory before Ohio State has the chance to defend it again. (7/7) https://t.co/YfoKAnKjnr</span></p>
+  <p class="summary l-zh" data-l="zh">帖子调侃称，如果密歇根能限制Jeremiah Smith，通用人工智能将在俄亥俄州立大学再次卫冕前把The Shoe变成回形针工厂。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Experts at ESPN/LessWrong predict that if Michigan can hold Jeremiah Smith at bay, AGI will turn The Shoe into a paperclip factory before Ohio State has the chance to defend it again. (7/7) https://t.co/YfoKAnKjnr</p>
+  
+  
+  <div class="reasons"><span class="chip">官方来源</span><span class="chip">跟踪实验室的官方账号发布</span></div>
+</article><article class="item-card " id="item-it_e53306829c7340f7">
+  <div class="item-top"><span class="score s-mid" title="重要性评分">52</span><span class="meta">11月30日 04:01 · X @SemiAnalysis_</span></div>
+  <h3><a href="https://x.com/SemiAnalysis_/status/2127130956922331648" rel="noopener noreferrer" target="_blank"><span>Taiwan is the other side. The median Taiwan supplier we track fell ~27% in the 11 days Jensen was gone. The note shows which layers fell the most and where we changed our view. Rea</span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <div class="badges"><span class="badge badge-official">官方发布</span><span class="badge badge-multi">X 热度 4</span></div>
+  <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录"><span class="l-zh" data-l="zh">台湾是另一面。在 Jensen 离开的 11 天里，我们追踪的台湾供应商跌幅中位数约为 27%。这份报告展示了哪些环节跌幅最大，以及我们在哪些方面改变了看法。请在 Core Research 阅读👇️ (4/4) https://t.co/SYobVxUE4Z</span><span class="l-orig" data-l="orig" lang="en">Taiwan is the other side. The median Taiwan supplier we track fell ~27% in the 11 days Jensen was gone. The note shows which layers fell the most and where we changed our view. Read it in Core Research👇️ (4/4) https://t.co/SYobVxUE4Z</span></p>
   
   
   <div class="reasons"><span class="chip">官方来源</span><span class="chip">跟踪实验室的官方账号发布</span></div>
@@ -17400,6 +17809,15 @@ AA-Video-T2V v2.1：https://t.co/4Z2WdlyXtq
   <h3><a href="https://x.com/huggingface/status/2126339736880972190" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Hugging Face：GigaSpeech 3发布</span><span class="l-orig" data-l="orig" lang="en">RT @lhoestq: GigaSpeech 3 is out ! 5 arabic dialects, 39k hours by teams at SJTU / X-Lance @Yif_Yang @SeasaltAI webdataset format, one li…</span></a></h3>
   <div class="badges"><span class="badge badge-official">官方发布</span><span class="badge badge-multi">X 热度 1</span></div>
   <p class="summary">GigaSpeech 3涵盖5种阿拉伯语方言，包含39k小时数据，采用WebDataset格式。</p>
+  
+  
+  <div class="reasons"><span class="chip">官方来源</span><span class="chip">开源或基础设施</span><span class="chip">跟踪实验室的官方账号发布</span></div>
+</article><article class="item-card " id="item-it_4a2396ed0ee69916">
+  <div class="item-top"><span class="score s-mid" title="重要性评分">51</span><span class="meta">11月30日 01:09 · X @NVIDIAAI</span></div>
+  <h3><a href="https://x.com/NVIDIAAI/status/2127087632585036225" rel="noopener noreferrer" target="_blank"><span><span class="l-zh" data-l="zh">Nemotron-Labs-VisualCreation 现已在 @HuggingFace 上线 🤗：
+https://t.co/2Lh59dvoZZ</span><span class="l-orig" data-l="orig" lang="en">Nemotron-Labs-VisualCreation is now available on @HuggingFace 🤗: https://t.co/2Lh59dvoZZ</span></span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <div class="badges"><span class="badge badge-official">官方发布</span><span class="badge badge-multi">X 热度 1</span></div>
+  
   
   
   <div class="reasons"><span class="chip">官方来源</span><span class="chip">开源或基础设施</span><span class="chip">跟踪实验室的官方账号发布</span></div>
@@ -17503,7 +17921,15 @@ AA-Video-T2V v2.1：https://t.co/4Z2WdlyXtq
   <div class="reasons"><span class="chip">官方来源</span><span class="chip">跟踪实验室的官方账号发布</span></div>
 </article><article class="item-card " id="item-it_19c90295fa762e19">
   <div class="item-top"><span class="score s-lo" title="重要性评分">49</span><span class="meta">11月29日 00:03 · X @SemiAnalysis_</span></div>
-  <h3><a href="https://x.com/SemiAnalysis_/status/2126708549250150616" rel="noopener noreferrer" target="_blank"><span><span class="l-zh" data-l="zh">SemiAnalysis：中国晶圆厂设备市场增长</span><span class="l-orig" data-l="orig" lang="en">Find out more about how China WFE will grow and who may win. Subscribe to our WFE Model: https://t.co/cP41yNHGqK</span></span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <h3><a href="https://x.com/SemiAnalysis_/status/2126708549250150616" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">SemiAnalysis：中国晶圆厂设备市场增长</span><span class="l-orig" data-l="orig" lang="en">Find out more about how China WFE will grow and who may win. Subscribe to our WFE Model: https://t.co/cP41yNHGqK</span></a></h3>
+  <div class="badges"><span class="badge badge-official">官方发布</span><span class="badge badge-multi">X 热度 3</span></div>
+  
+  
+  
+  <div class="reasons"><span class="chip">官方来源</span><span class="chip">跟踪实验室的官方账号发布</span></div>
+</article><article class="item-card " id="item-it_e5be57396b1f52a1">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">49</span><span class="meta">11月29日 06:48 · X @NVIDIAAI</span></div>
+  <h3><a href="https://x.com/NVIDIAAI/status/2126810524054851703" rel="noopener noreferrer" target="_blank"><span><span class="l-zh" data-l="zh">@techNmak 让智能体了解数据背后的业务背景是关键。谢谢你的详细解析，Mak！🔥</span><span class="l-orig" data-l="orig" lang="en">@techNmak Giving agents the business context behind the data is key. Thanks for breaking it down, Mak! 🔥</span></span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
   <div class="badges"><span class="badge badge-official">官方发布</span><span class="badge badge-multi">X 热度 3</span></div>
   
   
@@ -17585,17 +18011,27 @@ AA-Video-T2V v2.1：https://t.co/4Z2WdlyXtq
   <div class="reasons"><span class="chip">官方来源</span><span class="chip">跟踪实验室的官方账号发布</span></div>
 </article><article class="item-card " id="item-it_a04d5ba68add7e0e">
   <div class="item-top"><span class="score s-lo" title="重要性评分">46</span><span class="meta">11月29日 00:03 · X @SemiAnalysis_</span></div>
-  <h3><a href="https://x.com/SemiAnalysis_/status/2126708547433996326" rel="noopener noreferrer" target="_blank"><span><span class="l-zh" data-l="zh">SemiAnalysis：先进设备和海外销售或成增长动力</span><span class="l-orig" data-l="orig" lang="en">We also see new growth drivers: faster development of leading-edge tools, extension into 3D integration and overseas sales set to inflect in 2027. (2/3)</span></span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <h3><a href="https://x.com/SemiAnalysis_/status/2126708547433996326" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">SemiAnalysis：先进设备和海外销售或成增长动力</span><span class="l-orig" data-l="orig" lang="en">We also see new growth drivers: faster development of leading-edge tools, extension into 3D integration and overseas sales set to inflect in 2027. (2/3)</span></a></h3>
   <div class="badges"><span class="badge badge-official">官方发布</span><span class="badge badge-multi">X 热度 2</span></div>
-  
+  <p class="summary">SemiAnalysis认为，先进设备开发加快、向3D集成延伸以及预计在2027年迎来转折的海外销售，都是新的增长动力。</p>
   
   
   <div class="reasons"><span class="chip">官方来源</span><span class="chip">跟踪实验室的官方账号发布</span></div>
 </article><article class="item-card " id="item-it_bb019fb983e7ff9d">
   <div class="item-top"><span class="score s-lo" title="重要性评分">46</span><span class="meta">11月29日 01:19 · X @SemiAnalysis_</span></div>
-  <h3><a href="https://x.com/SemiAnalysis_/status/2126727783946617024" rel="noopener noreferrer" target="_blank"><span><span class="l-zh" data-l="zh">SemiAnalysis：多核处理器先驱Kunle Olukotun的经历</span><span class="l-orig" data-l="orig" lang="en">Kunle Olukotun received his MS and PhD at UM before embarking on a career that has earned him the moniker “father of the multi-core processor.” Olukotun’s contributions span countl</span></span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <h3><a href="https://x.com/SemiAnalysis_/status/2126727783946617024" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">SemiAnalysis：多核处理器先驱Kunle Olukotun的经历</span><span class="l-orig" data-l="orig" lang="en">Kunle Olukotun received his MS and PhD at UM before embarking on a career that has earned him the moniker “father of the multi-core processor.” Olukotun’s contributions span countl</span></a></h3>
   <div class="badges"><span class="badge badge-official">官方发布</span><span class="badge badge-multi">X 热度 2</span></div>
-  <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录"><span class="l-zh" data-l="zh">Kunle Olukotun在UM获得硕士和博士学位，被称为“多核处理器之父”。他的贡献涉及并行编程等现代AI关注的领域。</span><span class="l-orig" data-l="orig" lang="en">Kunle Olukotun received his MS and PhD at UM before embarking on a career that has earned him the moniker “father of the multi-core processor.” Olukotun’s contributions span countless topics that are of great interest in modern AI, including parallel programming, energy-efficient https://t.co/iDSyowW0di</span></p>
+  <p class="summary l-zh" data-l="zh">Kunle Olukotun在UM获得硕士和博士学位，被称为“多核处理器之父”。他的贡献涉及并行编程等现代AI关注的领域。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Kunle Olukotun received his MS and PhD at UM before embarking on a career that has earned him the moniker “father of the multi-core processor.” Olukotun’s contributions span countless topics that are of great interest in modern AI, including parallel programming, energy-efficient https://t.co/iDSyowW0di</p>
+  
+  
+  <div class="reasons"><span class="chip">官方来源</span><span class="chip">跟踪实验室的官方账号发布</span></div>
+</article><article class="item-card " id="item-it_1c31d81f89c4a2f6">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">46</span><span class="meta">11月30日 05:13 · X @nvidia</span></div>
+  <h3><a href="https://x.com/nvidia/status/2127148881305567318" rel="noopener noreferrer" target="_blank"><span><span class="l-zh" data-l="zh">我们把最新的 AI 技术从圣何塞带到了柏林，现在又将前往华盛顿特区。
+
+#NVIDIAGTC DC 将于周二开幕。大家准备好了吗？🙌 https://t.co/3iWq2IdRMb</span><span class="l-orig" data-l="orig" lang="en">We’ve taken the latest in AI from San Jose to Berlin, and now we’re heading to Washington, D.C. #NVIDIAGTC DC stars on Tuesday. Who's ready? 🙌 https://t.co/3iWq2IdRMb</span></span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <div class="badges"><span class="badge badge-official">官方发布</span><span class="badge badge-multi">X 热度 2</span></div>
+  
   
   
   <div class="reasons"><span class="chip">官方来源</span><span class="chip">跟踪实验室的官方账号发布</span></div>
@@ -17801,7 +18237,7 @@ Carlos Carmonamedina 分享了我们华盛顿特区 GTC T 恤背后的灵感，�
   <div class="reasons"><span class="chip">官方来源</span><span class="chip">跟踪实验室的官方账号发布</span></div>
 </article><article class="item-card " id="item-it_bcea0c0245809bfd">
   <div class="item-top"><span class="score s-lo" title="重要性评分">43</span><span class="meta">11月28日 06:31 · X @SemiAnalysis_</span></div>
-  <h3><a href="https://x.com/SemiAnalysis_/status/2126443878932701266" rel="noopener noreferrer" target="_blank"><span><span class="l-zh" data-l="zh">SemiAnalysis：微架构测试结果</span><span class="l-orig" data-l="orig" lang="en">Full Breakdown including microarchitecture results here👇️(2/2) https://t.co/YiTZmZ2Br2</span></span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <h3><a href="https://x.com/SemiAnalysis_/status/2126443878932701266" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">SemiAnalysis：微架构测试结果</span><span class="l-orig" data-l="orig" lang="en">Full Breakdown including microarchitecture results here👇️(2/2) https://t.co/YiTZmZ2Br2</span></a></h3>
   <div class="badges"><span class="badge badge-official">官方发布</span><span class="badge badge-multi">X 热度 1</span></div>
   
   
@@ -17809,17 +18245,17 @@ Carlos Carmonamedina 分享了我们华盛顿特区 GTC T 恤背后的灵感，�
   <div class="reasons"><span class="chip">官方来源</span><span class="chip">跟踪实验室的官方账号发布</span></div>
 </article><article class="item-card " id="item-it_f79ea5dd9446407b">
   <div class="item-top"><span class="score s-lo" title="重要性评分">43</span><span class="meta">11月29日 01:19 · X @SemiAnalysis_</span></div>
-  <h3><a href="https://x.com/SemiAnalysis_/status/2126727781098590327" rel="noopener noreferrer" target="_blank"><span><span class="l-zh" data-l="zh">SemiAnalysis：Bill Joy参与UNIX开发并共同创立Sun</span><span class="l-orig" data-l="orig" lang="en">Bill Joy was born and raised in Michigan, graduating high school at 16 before receiving a BS at UM. Afterward, Joy played a significant role in the development of UNIX, authored th</span></span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <h3><a href="https://x.com/SemiAnalysis_/status/2126727781098590327" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">SemiAnalysis：Bill Joy参与UNIX开发并共同创立Sun</span><span class="l-orig" data-l="orig" lang="en">Bill Joy was born and raised in Michigan, graduating high school at 16 before receiving a BS at UM. Afterward, Joy played a significant role in the development of UNIX, authored th</span></a></h3>
   <div class="badges"><span class="badge badge-official">官方发布</span><span class="badge badge-multi">X 热度 1</span></div>
-  <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录"><span class="l-zh" data-l="zh">Bill Joy在密歇根州出生长大，16岁高中毕业后在UM获得学士学位。他参与开发UNIX、编写vi文本编辑器，并在共同创立Sun Microsystems后参与创建Java。</span><span class="l-orig" data-l="orig" lang="en">Bill Joy was born and raised in Michigan, graduating high school at 16 before receiving a BS at UM. Afterward, Joy played a significant role in the development of UNIX, authored the vi text editor, and co-founded Sun Microsystems, where he helped create Java. (4/7) https://t.co/L0Shd42Ni1</span></p>
+  <p class="summary l-zh" data-l="zh">Bill Joy在密歇根州出生长大，16岁高中毕业后在UM获得学士学位。他参与开发UNIX、编写vi文本编辑器，并在共同创立Sun Microsystems后参与创建Java。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Bill Joy was born and raised in Michigan, graduating high school at 16 before receiving a BS at UM. Afterward, Joy played a significant role in the development of UNIX, authored the vi text editor, and co-founded Sun Microsystems, where he helped create Java. (4/7) https://t.co/L0Shd42Ni1</p>
   
   
   <div class="reasons"><span class="chip">官方来源</span><span class="chip">跟踪实验室的官方账号发布</span></div>
 </article><article class="item-card " id="item-it_26953c9b90a4a3a1">
   <div class="item-top"><span class="score s-lo" title="重要性评分">43</span><span class="meta">11月29日 05:01 · X @SemiAnalysis_</span></div>
-  <h3><a href="https://x.com/SemiAnalysis_/status/2126783461297987891" rel="noopener noreferrer" target="_blank"><span><span class="l-zh" data-l="zh">SemiAnalysis：解析UCIe 4.0技术规格</span><span class="l-orig" data-l="orig" lang="en">UCIe 4.0 teardown: capped at 64GT/s New 12-col UCIe-S bumps hit 448GB/s/mm (+21%) for an extra substrate layer and 0.05UI Co-op gets 0.3pJ/b by killing interop UCIe.mem for cHBM</span></span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <h3><a href="https://x.com/SemiAnalysis_/status/2126783461297987891" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">SemiAnalysis：解析UCIe 4.0技术规格</span><span class="l-orig" data-l="orig" lang="en">UCIe 4.0 teardown: capped at 64GT/s New 12-col UCIe-S bumps hit 448GB/s/mm (+21%) for an extra substrate layer and 0.05UI Co-op gets 0.3pJ/b by killing interop UCIe.mem for cHBM</span></a></h3>
   <div class="badges"><span class="badge badge-official">官方发布</span><span class="badge badge-multi">X 热度 1</span></div>
-  <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录"><span class="l-zh" data-l="zh">UCIe 4.0速率上限为64GT/s；新增的12列UCIe-S凸点达到448GB/s/mm，提升21%。UCIe.mem用于cHBM时，标称2.5TB/s/mm中读取速度为1.2TB/s/mm。</span><span class="l-orig" data-l="orig" lang="en">UCIe 4.0 teardown: capped at 64GT/s New 12-col UCIe-S bumps hit 448GB/s/mm (+21%) for an extra substrate layer and 0.05UI Co-op gets 0.3pJ/b by killing interop UCIe.mem for cHBM: the 2.5TB/s/mm headline is 1.2TB/s/mm of reads at 0.64pJ/b, poison-only RAS HBM goes custom PHY https://t.co/Ix2rmf3cJJ</span></p>
+  <p class="summary l-zh" data-l="zh">UCIe 4.0速率上限为64GT/s；新增的12列UCIe-S凸点达到448GB/s/mm，提升21%。UCIe.mem用于cHBM时，标称2.5TB/s/mm中读取速度为1.2TB/s/mm。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">UCIe 4.0 teardown: capped at 64GT/s New 12-col UCIe-S bumps hit 448GB/s/mm (+21%) for an extra substrate layer and 0.05UI Co-op gets 0.3pJ/b by killing interop UCIe.mem for cHBM: the 2.5TB/s/mm headline is 1.2TB/s/mm of reads at 0.64pJ/b, poison-only RAS HBM goes custom PHY https://t.co/Ix2rmf3cJJ</p>
   
   
   <div class="reasons"><span class="chip">官方来源</span><span class="chip">跟踪实验室的官方账号发布</span></div>
@@ -17937,7 +18373,7 @@ Carlos Carmonamedina 分享了我们华盛顿特区 GTC T 恤背后的灵感，�
   <div class="reasons"><span class="chip">官方来源</span><span class="chip">跟踪实验室的官方账号发布</span></div>
 </article><article class="item-card " id="item-it_6a797827d76bfc03">
   <div class="item-top"><span class="score s-lo" title="重要性评分">40</span><span class="meta">11月28日 12:00 · X @SemiAnalysis_</span></div>
-  <h3><a href="https://x.com/SemiAnalysis_/status/2126526610413146519" rel="noopener noreferrer" target="_blank"><span>https://t.co/y9pDziIbDf https://t.co/x8L585SzHj</span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <h3><a href="https://x.com/SemiAnalysis_/status/2126526610413146519" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">SemiAnalysis：帖子内容不可用</span><span class="l-orig" data-l="orig" lang="en">https://t.co/y9pDziIbDf https://t.co/x8L585SzHj</span></a></h3>
   <div class="badges"><span class="badge badge-official">官方发布</span></div>
   
   
@@ -18056,6 +18492,14 @@ Carlos Carmonamedina 分享了我们华盛顿特区 GTC T 恤背后的灵感，�
   <p class="summary l-zh" data-l="zh">新版本要求 Node.js 22 或更高版本，包体积从416KB降至234KB，并新增 GraphQL 订阅等功能。部分用户反映新拦截的 OPTIONS 预检请求导致测试失败。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Mock Service Worker 3.0 is now ESM-only, requires Node.js 22 or later, and cuts package size from 416KB to 234KB. It adds GraphQL subscription support, protocol-specific entrypoints, and an experimental defineNetwork API. Node.js interception now works at the TCP and TLS level. Some users report test failures from newl…</p>
   
   
+  <div class="reasons"><span class="chip">工程博客</span><span class="chip">发布或上线</span></div>
+</article><article class="item-card " id="item-it_d937d914194ad45a">
+  <div class="item-top"><span class="score s-mid" title="重要性评分">52</span><span class="meta">11月30日 03:38 · OpenCode Releases</span></div>
+  <h3><a href="https://github.com/anomalyco/opencode/releases/tag/v2.4.3" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">OpenCode v2.4.3 发布</span><span class="l-orig" data-l="orig" lang="en">anomalyco/opencode v2.4.3</span></a></h3>
+  <div class="badges"><span class="badge badge-multi">多方证实</span><span class="badge badge-multi">X 热度 11</span></div>
+  <p class="summary l-zh" data-l="zh">桌面版新增自动化任务管理、11 个主题和默认字体 OpenMono，并对现有的 35 个非默认主题进行对比度校准。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Highlights Automations in Desktop : Open Automations from the sidebar or Home to view scheduled and event-driven automations across your servers, see which session each one wakes, and pause, resume, or delete them. ( #66393 , #66899 ) 11 New Themes and Contrast Calibration : Desktop adds Modus, Alabaster, VS Code, Cybe…</p>
+  
+  <p class="relevance">与你相关 · 可能影响本地/终端编程 Agent 工作流</p>
   <div class="reasons"><span class="chip">工程博客</span><span class="chip">发布或上线</span></div>
 </article><article class="item-card " id="item-it_a8c3ff367dd7da64">
   <div class="item-top"><span class="score s-mid" title="重要性评分">50</span><span class="meta">11月23日 22:33 · InfoQ</span></div>
@@ -18473,6 +18917,14 @@ Carlos Carmonamedina 分享了我们华盛顿特区 GTC T 恤背后的灵感，�
   
   
   <div class="reasons"><span class="chip">主流媒体</span></div>
+</article><article class="item-card " id="item-it_8e4bba6cb4448b8e">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">35</span><span class="meta">11月30日 05:29 · TechCrunch AI</span></div>
+  <h3><a href="https://techcrunch.com/2026/11/29/whatever-you-do-with-ai-dont-use-it-to-secretly-record-your-dates/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">使用AI时不要秘密录下约会内容</span><span class="l-orig" data-l="orig" lang="en">Whatever you do with AI, don’t use it to secretly record your dates</span></a></h3>
+  <div class="badges"><span class="badge badge-multi">多方证实</span><span class="badge badge-multi">X 热度 7</span></div>
+  <p class="summary l-zh" data-l="zh">一名对冲基金经理为了优化追求恋爱的过程，秘密录下了自己的约会。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">A hedge fund manager was so obsessed with optimizing his pursuit of romance that he secretly recorded his dates.</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span></div>
 </article><article class="item-card " id="item-it_affb554213303069">
   <div class="item-top"><span class="score s-lo" title="重要性评分">33</span><span class="meta">11月24日 05:47 · TechCrunch AI</span></div>
   <h3><a href="https://techcrunch.com/2026/11/23/elon-musk-and-others-rejoice-as-jensen-huang-is-reinstated-at-nvidia-amid-scandal/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">黄仁勋在丑闻中重掌英伟达，马斯克等人表示欢迎</span><span class="l-orig" data-l="orig" lang="en">Elon Musk and others rejoice as Jensen Huang is reinstated at Nvidia amid scandal</span></a></h3>
@@ -18689,6 +19141,14 @@ Carlos Carmonamedina 分享了我们华盛顿特区 GTC T 恤背后的灵感，�
   
   
   <div class="reasons"><span class="chip">工程博客</span></div>
+</article><article class="item-card " id="item-it_181b465d4efcd597">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">32</span><span class="meta">11月29日 08:00 · InfoQ 中文</span></div>
+  <h3><a href="https://www.infoq.cn/article/SIbrDUHW0RWVoNaKDGbA" rel="noopener noreferrer" target="_blank"><span>微软给 AI 编码智能体配上“权威命令行”，但本地运行也可能改动云端</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  <p class="summary">Azure Logic Apps Standard 推出本地 CLI 预览版。</p>
+  
+  
+  <div class="reasons"><span class="chip">工程博客</span><span class="chip">发布或上线</span></div>
 </article><article class="item-card " id="item-it_f861b5191ae9ad0e">
   <div class="item-top"><span class="score s-lo" title="重要性评分">30</span><span class="meta">11月24日 08:00 · McKinsey Insights</span></div>
   <h3><a href="https://www.mckinsey.com/capabilities/people-and-organization/our-insights/the-ai-readiness-gap" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">AI准备度差距</span><span class="l-orig" data-l="orig" lang="en">The AI readiness gap</span></a></h3>
@@ -18785,6 +19245,14 @@ Carlos Carmonamedina 分享了我们华盛顿特区 GTC T 恤背后的灵感，�
   
   
   <div class="reasons"><span class="chip">社区来源</span><span class="chip">HN 热度 221</span></div>
+</article><article class="item-card " id="item-it_400c8653c5003f6b">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">26</span><span class="meta">11月30日 02:28 · Hacker News</span></div>
+  <h3><a href="https://ailately.com/articles/chip-smuggling-route-to-china" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">四起联邦案件追踪价值$974M的英伟达芯片及服务器流向中国</span><span class="l-orig" data-l="orig" lang="en">Four federal cases trace $974M in Nvidia chips and servers to China</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span><span class="badge badge-multi">X 热度 1</span></div>
+  
+  
+  
+  <div class="reasons"><span class="chip">社区来源</span><span class="chip">HN 热度 172</span></div>
 </article><article class="item-card " id="item-it_0ebcfc1c5aea9911">
   <div class="item-top"><span class="score s-lo" title="重要性评分">24</span><span class="meta">11月24日 08:00 · McKinsey Insights</span></div>
   <h3><a href="https://www.mckinsey.com/industries/industrials/our-insights/regaining-the-competitiveness-of-europes-industrials-the-european-way" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">以欧洲方式重振欧洲工业竞争力</span><span class="l-orig" data-l="orig" lang="en">Regaining the competitiveness of Europe’s industrials the European way</span></a></h3>
@@ -18929,6 +19397,14 @@ Carlos Carmonamedina 分享了我们华盛顿特区 GTC T 恤背后的灵感，�
   
   
   <div class="reasons"><span class="chip">工程博客</span></div>
+</article><article class="item-card " id="item-it_0c4c3b9f340f7a89">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">21</span><span class="meta">11月30日 02:00 · The Information</span></div>
+  <h3><a href="https://www.theinformation.com/articles/mercor-plans-asia-expansion-demand-ai-training-data-grows" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">AI训练数据需求增长，Mercor计划拓展亚洲业务</span><span class="l-orig" data-l="orig" lang="en">Mercor Plans Asia Expansion as Demand for AI Training Data Grows</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span><span class="badge badge-multi">X 热度 2</span></div>
+  
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span></div>
 </article><article class="item-card " id="item-it_7862748937ffc599">
   <div class="item-top"><span class="score s-lo" title="重要性评分">20</span><span class="meta">11月25日 05:07 · Hacker News</span></div>
   <h3><a href="https://www.anthropic.com/research/working-with-ai" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">与 AI 协作</span><span class="l-orig" data-l="orig" lang="en">Working with AI</span></a></h3>
@@ -18937,6 +19413,22 @@ Carlos Carmonamedina 分享了我们华盛顿特区 GTC T 恤背后的灵感，�
   
   
   <div class="reasons"><span class="chip">社区来源</span><span class="chip">HN 热度 62</span></div>
+</article><article class="item-card " id="item-it_124067d1f8103d8c">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">20</span><span class="meta">11月29日 05:47 · Hacker News</span></div>
+  <h3><a href="https://trost.co/venndetta/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">HN：Venndetta提供基于真实数据的每日维恩图谜题</span><span class="l-orig" data-l="orig" lang="en">Show HN: Venndetta, daily Venn diagram puzzles about real-world data</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span><span class="badge badge-multi">X 热度 2</span></div>
+  
+  
+  
+  <div class="reasons"><span class="chip">社区来源</span><span class="chip">HN 热度 60</span></div>
+</article><article class="item-card " id="item-it_090d8ba26feb9723">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">19</span><span class="meta">11月30日 03:54 · Hacker News</span></div>
+  <h3><a href="https://twitter.com/AndrewCurran_/status/2127127873802911864" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Anthropic在理论密码分析领域取得重大突破</span><span class="l-orig" data-l="orig" lang="en">Anthropic has made a major breakthrough in theoretical cryptanalysis</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  
+  
+  
+  <div class="reasons"><span class="chip">社区来源</span><span class="chip">HN 热度 119</span></div>
 </article><article class="item-card " id="item-it_4dff81e2f1ee3c9a">
   <div class="item-top"><span class="score s-lo" title="重要性评分">18</span><span class="meta">11月23日 08:00 · McKinsey Insights</span></div>
   <h3><a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/ai-economics-in-action-what-four-companies-have-done-and-learned" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">AI经济效益实践：四家公司的经验与收获</span><span class="l-orig" data-l="orig" lang="en">AI economics in action: What four companies have done and learned</span></a></h3>
@@ -19081,6 +19573,14 @@ Carlos Carmonamedina 分享了我们华盛顿特区 GTC T 恤背后的灵感，�
   
   
   <div class="reasons"><span class="chip">社区来源</span><span class="chip">HN 热度 81</span></div>
+</article><article class="item-card " id="item-it_cc47515b0f012271">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">16</span><span class="meta">11月29日 23:19 · Hacker News</span></div>
+  <h3><a href="https://www.ft.com/content/f39caa56-dcac-4a01-83d2-64979e5709b1" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Google DeepMind负责人：AI能力近期飞跃源于自我改进</span><span class="l-orig" data-l="orig" lang="en">Google DeepMind chief: recent leap in AI capabilities is from self-improvement</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span><span class="badge badge-multi">X 热度 2</span></div>
+  
+  
+  
+  <div class="reasons"><span class="chip">社区来源</span><span class="chip">HN 热度 24</span></div>
 </article><article class="item-card " id="item-it_ee257e582d84d199">
   <div class="item-top"><span class="score s-lo" title="重要性评分">15</span><span class="meta">11月23日 07:01 · The Information</span></div>
   <h3><a href="https://www.theinformation.com/articles/ai-bubble-deflating-dell-workday-deck" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">AI泡沫消退？戴尔和Workday即将公布业绩</span><span class="l-orig" data-l="orig" lang="en">AI Bubble Deflating? Dell, Workday on Deck</span></a></h3>
@@ -19945,6 +20445,54 @@ Carlos Carmonamedina 分享了我们华盛顿特区 GTC T 恤背后的灵感，�
   
   
   <div class="reasons"><span class="chip">主流媒体</span></div>
+</article><article class="item-card " id="item-it_5670f2e593c6efcb">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">15</span><span class="meta">11月29日 08:55 · 36氪 AI</span></div>
+  <h3><a href="https://www.36kr.com/p/4089444677024135" rel="noopener noreferrer" target="_blank"><span>人再笨还当不了英伟达CEO吗？</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  <p class="summary">英雄的时代</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span></div>
+</article><article class="item-card " id="item-it_5c1228170cbf2cdd">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">15</span><span class="meta">11月29日 09:14 · 36氪 AI</span></div>
+  <h3><a href="https://www.36kr.com/p/4089413855164800" rel="noopener noreferrer" target="_blank"><span>最新：黎曼猜想证明通过独立验证！</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  <p class="summary">距离黎曼猜想完全被证明，真的越来越近了……</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span></div>
+</article><article class="item-card " id="item-it_175e669400fe47a5">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">15</span><span class="meta">11月29日 10:14 · 36氪 AI</span></div>
+  <h3><a href="https://www.36kr.com/p/4090178760800647" rel="noopener noreferrer" target="_blank"><span>后 AI 时代，那些从未用过 AI 的人</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  <p class="summary">后 AI 时代真正的自由，应该包含着「不必向其他人证明自己『有用』的自由</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span></div>
+</article><article class="item-card " id="item-it_17cdc65dce115c70">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">15</span><span class="meta">11月29日 11:06 · 36氪 AI</span></div>
+  <h3><a href="https://www.36kr.com/p/4090203030649479" rel="noopener noreferrer" target="_blank"><span>Anthropic将成全球最赚钱公司，25岁AI股神167页绝密信刷屏</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  <p class="summary">凭什么他敢断言，Anthropic明年就能登顶全球最赚钱的公司？</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span></div>
+</article><article class="item-card " id="item-it_f6f4e128bd1a2bd0">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">15</span><span class="meta">11月29日 13:30 · 36氪 AI</span></div>
+  <h3><a href="https://www.36kr.com/p/4089344380655237" rel="noopener noreferrer" target="_blank"><span>全网苦AI垃圾久矣？多个国外社交平台出手，终于能屏蔽了</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  <p class="summary">国内平台啥时候能跟上？</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span></div>
+</article><article class="item-card " id="item-it_ab69adac49b2ede5">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">15</span><span class="meta">11月29日 15:30 · 36氪 AI</span></div>
+  <h3><a href="https://www.36kr.com/p/4090268849682819" rel="noopener noreferrer" target="_blank"><span>刚刚，A社否认「投毒AI研究」：恩…Claude会犯错</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  <p class="summary">马斯克：亟需反内鬼机制</p>
+  
+  <p class="relevance">与你相关 · 可能影响模型选型或调用成本</p>
+  <div class="reasons"><span class="chip">主流媒体</span></div>
 </article><article class="item-card " id="item-it_304eb6f376a1bd46">
   <div class="item-top"><span class="score s-lo" title="重要性评分">14</span><span class="meta">11月27日 03:53 · Hacker News</span></div>
   <h3><a href="https://karpathy.ai/usaciv/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">美国的《文明》风格地图</span><span class="l-orig" data-l="orig" lang="en">The USA as a Civilizations-esque map</span></a></h3>
@@ -19953,6 +20501,14 @@ Carlos Carmonamedina 分享了我们华盛顿特区 GTC T 恤背后的灵感，�
   
   
   <div class="reasons"><span class="chip">社区来源</span><span class="chip">HN 热度 67</span></div>
+</article><article class="item-card " id="item-it_6e1a726c4b3b580b">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">14</span><span class="meta">11月29日 12:43 · Hacker News</span></div>
+  <h3><a href="https://news.ycombinator.com/item?id=50685061" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">HN：AI撰写的评论将被自动删除</span><span class="l-orig" data-l="orig" lang="en">Tell HN: Don&#x27;t use AI to write your comments or they&#x27;ll get automatically killed</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span><span class="badge badge-multi">X 热度 1</span></div>
+  
+  
+  
+  <div class="reasons"><span class="chip">社区来源</span><span class="chip">HN 热度 38</span></div>
 </article><article class="item-card " id="item-it_88f77e76b0ee1a3b">
   <div class="item-top"><span class="score s-lo" title="重要性评分">13</span><span class="meta">11月23日 21:02 · Hacker News</span></div>
   <h3><a href="https://github.com/ruairidhflint/news-blocklist" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Hacker News：News Blocklist 收录 14k 个新闻及时事网站</span><span class="l-orig" data-l="orig" lang="en">Show HN: News Blocklist – a DNS blocklist of 14k news and current-affairs sites</span></a></h3>
@@ -20009,6 +20565,14 @@ Carlos Carmonamedina 分享了我们华盛顿特区 GTC T 恤背后的灵感，�
   
   
   <div class="reasons"><span class="chip">社区来源</span><span class="chip">HN 热度 57</span></div>
+</article><article class="item-card " id="item-it_d74e2f5d4c28926b">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">13</span><span class="meta">11月30日 02:35 · Hacker News</span></div>
+  <h3><a href="https://wideband.dev/app?promo=HACKERNEWS" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">HN：固定费用推理按速度而非Token限制用量</span><span class="l-orig" data-l="orig" lang="en">Show HN: Flat fee inference limited by speed, not tokens</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span><span class="badge badge-multi">X 热度 1</span></div>
+  
+  
+  <p class="relevance">与你相关 · 可能影响模型选型或调用成本</p>
+  <div class="reasons"><span class="chip">社区来源</span><span class="chip">HN 热度 24</span></div>
 </article><article class="item-card " id="item-it_cc21c916e373abf2">
   <div class="item-top"><span class="score s-lo" title="重要性评分">12</span><span class="meta">11月23日 10:48 · InfoQ 中文</span></div>
   <h3><a href="https://www.infoq.cn/article/a22y9GDY1yHuAJkOIF8z" rel="noopener noreferrer" target="_blank"><span>具身智能进入大浪淘沙阶段，企业需要怎样的人才？</span></a></h3>
@@ -20257,6 +20821,14 @@ Carlos Carmonamedina 分享了我们华盛顿特区 GTC T 恤背后的灵感，�
   
   
   <div class="reasons"><span class="chip">社区来源</span><span class="chip">HN 热度 48</span></div>
+</article><article class="item-card " id="item-it_919c9e6affbdbb7c">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">12</span><span class="meta">11月29日 10:00 · InfoQ 中文</span></div>
+  <h3><a href="https://www.infoq.cn/article/xKUCY2MvJKSaJ4SkXkG7" rel="noopener noreferrer" target="_blank"><span>Datadog 将生产环境实验能力引入 AI 智能体可观测性</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  <p class="summary">Datadog 正在为其智能体可观测性平台新增在线实验功能，让工程团队能够基于真实生产流量对比不同版本的 AI 智能体，不必完全依赖预设评估数据集。</p>
+  
+  
+  <div class="reasons"><span class="chip">工程博客</span></div>
 </article><article class="item-card " id="item-it_84e1309d18f8c037">
   <div class="item-top"><span class="score s-lo" title="重要性评分">11</span><span class="meta">11月25日 03:12 · Hacker News</span></div>
   <h3><a href="https://protocolis.co/paper/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">将网页应用编译为供 AI 智能体使用的已验证操作</span><span class="l-orig" data-l="orig" lang="en">Compiling web applications into verified operations for AI agents</span></a></h3>
@@ -20273,6 +20845,14 @@ Carlos Carmonamedina 分享了我们华盛顿特区 GTC T 恤背后的灵感，�
   
   
   <div class="reasons"><span class="chip">社区来源</span><span class="chip">HN 热度 32</span></div>
+</article><article class="item-card " id="item-it_d87ac1936a180f72">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">11</span><span class="meta">11月29日 10:49 · Hacker News</span></div>
+  <h3><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/ai-enthusiast-deletes-linux-to-run-qwen3-on-a-24kb-pure-x86-64-assembly-os-28-000-times-smaller-than-model-system-boots-in-74-milliseconds-runs-llms-up-to-54-percent-faster" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">AI爱好者删除Linux，换用74 ms启动的24KB系统</span><span class="l-orig" data-l="orig" lang="en">AI enthusiast deletes Linux for a 24KB OS that boots in 74 ms</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  
+  
+  
+  <div class="reasons"><span class="chip">社区来源</span><span class="chip">HN 热度 30</span></div>
 </article><article class="item-card " id="item-it_14c956ef9bd8df0b">
   <div class="item-top"><span class="score s-lo" title="重要性评分">10</span><span class="meta">11月24日 01:59 · Hacker News</span></div>
   <h3><a href="https://www.nbcchicago.com/news/local/ground-stop-issued-at-ohare-airport-due-to-staffing-at-start-of-busy-holiday-week/4020413/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">美国联邦航空局因人员不足在芝加哥实施地面停飞</span><span class="l-orig" data-l="orig" lang="en">Chicago FAA Ground stop due to staffing</span></a></h3>
@@ -20449,6 +21029,22 @@ Carlos Carmonamedina 分享了我们华盛顿特区 GTC T 恤背后的灵感，�
   
   
   <div class="reasons"><span class="chip">社区来源</span><span class="chip">HN 热度 11</span></div>
+</article><article class="item-card " id="item-it_14daadfd49d00e69">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">9</span><span class="meta">11月30日 02:25 · Hacker News</span></div>
+  <h3><a href="https://www.aljazeera.com/news/2026/11/28/advertisement-urging-end-of-us-military-aid-to-israel-dropped-by-nbc-reports" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">NBC撤下呼吁美国停止对以色列军事援助的广告</span><span class="l-orig" data-l="orig" lang="en">Advertisement urging end of US Military aid to Israel dropped by NBC</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  
+  
+  
+  <div class="reasons"><span class="chip">社区来源</span><span class="chip">HN 热度 16</span></div>
+</article><article class="item-card " id="item-it_f2e06f79d1050eea">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">9</span><span class="meta">11月30日 02:49 · Hacker News</span></div>
+  <h3><a href="https://ntlddata.com/applications/applicant/vercel-inc" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Vercel向ICANN申请2026年.vercel顶级域名</span><span class="l-orig" data-l="orig" lang="en">Vercel applies for .vercel TLD in ICANN 2026 – the namespace for AI slop begins</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  
+  
+  
+  <div class="reasons"><span class="chip">社区来源</span><span class="chip">HN 热度 13</span></div>
 </article><article class="item-card " id="item-it_8a952e6dea4cd375">
   <div class="item-top"><span class="score s-lo" title="重要性评分">8</span><span class="meta">11月24日 01:21 · Google Research Blog</span></div>
   <h3><a href="https://research.google/blog/supercharging-transformer-residual-connections/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">增强 Transformer 残差连接</span><span class="l-orig" data-l="orig" lang="en">Supercharging transformer residual connections</span></a></h3>
