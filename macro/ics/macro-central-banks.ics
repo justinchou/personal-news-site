@@ -10,22 +10,6 @@ X-WR-TIMEZONE:Asia/Shanghai
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:6aef45ac17c62653ec13@personal-news-site
-DTSTAMP:20261129T235917Z
-DTSTART;VALUE=DATE:20261030
-DTEND;VALUE=DATE:20261031
-SUMMARY:🇯🇵 日本央行 · 货币政策会议（MPM），发布展望
- 报告
-DESCRIPTION:日本 · 央行会议 · 重要性 高\n决议公布日（官
- 方日程，当地日期；时间以央行公告为准）\n来源：央行
- 官网日程\n日历：https://personal-news-site.vercel.app/macro/calenda
- r
-CATEGORIES:央行会议
-TRANSP:TRANSPARENT
-STATUS:CONFIRMED
-URL:https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm
-END:VEVENT
-BEGIN:VEVENT
 UID:7a484e4e22cfb8dd9f9a@personal-news-site
 DTSTAMP:20261129T235917Z
 DTSTART;VALUE=DATE:20261105
