@@ -962,8 +962,20 @@ document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("clic
     return bits.join(" · ");
   };
 
+  const yearRanges = (ys) => {
+    const a = ys.slice().sort((x, y) => x - y);
+    const parts = [];
+    for (let i = 0; i < a.length; ) {
+      let j = i;
+      while (j + 1 < a.length && a[j + 1] === a[j] + 1) j++;
+      parts.push(a[i] === a[j] ? String(a[i]) : `${a[i]}–${a[j]}`);
+      i = j + 1;
+    }
+    return parts.join("、");
+  };
+
   const lineChart = (series, opts) => {
-    const W = 640, H = 200, padL = 44, padR = 10, padT = 18, padB = 22;
+    const W = 640, H = 210, padL = 56, padR = 14, padT = 22, padB = 28;
     const xs = series[0].pts.map((p) => p[0]);
     if (xs.length < 2 && !(xs.length === 1)) return '<p class="meta">样本不足，无法画出路径。</p>';
     const ys = series.flatMap((s) => s.pts.map((p) => p[1])).filter((v) => v != null);
@@ -973,14 +985,17 @@ document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("clic
     if (opts.pad) { const g = (hi - lo) * 0.08 || 1; lo -= g; hi += g; }
     if (opts.invert) { const t = lo; lo = hi; hi = t; }
     const x0 = xs[0], x1 = xs[xs.length - 1] || x0 + 1;
+    const payload = {
+      W, H, padL, padR, padT, padB, x0, x1, lo, hi,
+      xs, ylabel: opts.ylabel || opts.label || "",
+      xfmt: opts.xKind || "year",
+      ykind: opts.ykind || "pct",
+      invert: !!opts.invert,
+      series: series.map((s) => ({ name: s.name || "", cls: s.cls || "", pts: s.pts })),
+      counts: (opts.counts || []).map((c) => ({ x: c.x, n: c.n }))
+    };
     const X = (x) => padL + ((x - x0) / Math.max(1, x1 - x0)) * (W - padL - padR);
     const Y = (v) => padT + ((v - lo) / (hi - lo || 1)) * (H - padT - padB);
-    const path = (pts) => {
-      const ok = pts.filter((p) => p[1] != null);
-      if (ok.length < 2) return "";
-      return `<path d="${ok.map((p, i) => `${i ? "L" : "M"}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join("")}" class="${pts.cls || ""}"/>`;
-    };
-    // attach cls via object — pts is array, we pass series[i].cls
     const paths = series.map((s) => {
       const ok = s.pts.filter((p) => p[1] != null);
       if (ok.length < 2) {
@@ -990,18 +1005,109 @@ document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("clic
     }).join("");
     const zero = (opts.zero != null && lo !== hi && ((lo <= opts.zero && opts.zero <= hi) || (hi <= opts.zero && opts.zero <= lo)))
       ? `<path d="M${padL},${Y(opts.zero).toFixed(1)} H${W - padR}" class="dv-zero-line"/>` : "";
-    const ns = opts.counts || [];
-    const nMarks = ns.map((c) => c && c.n ? `<text x="${X(c.x).toFixed(1)}" y="${H - 6}" text-anchor="middle" class="dv-ax">${c.n}</text>` : "").join("");
+    const mid = (x0 + x1) / 2;
+    const xTicks = xs.length <= 8 ? xs : [x0, xs.find((x) => x === 0) ?? Math.round(mid), x1].filter((x, i, a) => a.indexOf(x) === i);
+    const xfmtTick = (x) => {
+      if (opts.xKind === "rel") return x === 0 ? "0" : (x > 0 ? `+${x}` : String(x));
+      return String(x);
+    };
     const yLabel = (v) => (opts.yfmt ? opts.yfmt(v) : String(v));
-    return `<svg class="dv-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opts.label || "")}">`
+    const yTitle = esc(opts.ylabel || opts.label || "");
+    const xTitle = esc(opts.xlabel || "");
+    const midY = ((Y(hi) + Y(lo)) / 2).toFixed(0);
+    const legend = series.filter((s) => s.name).map((s) => {
+      const cls = s.cls || "";
+      const bg = cls === "dv-l-at" ? "background:#1a7f4e" : (cls === "dv-l-rank" ? "background:#3d6fc9" : "");
+      return `<span class="dv-key ${cls}" ${bg ? `style="${bg}"` : ""}></span>${esc(s.name)}`;
+    }).join("　");
+    const json = JSON.stringify(payload).replace(/</g, "\\u003c");
+    return `<div class="dv-chart-box">`
+      + `<svg class="dv-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc((opts.label || "") + "，鼠标移到图上可查看数字")}">`
       + zero + paths
-      + `<text x="${padL}" y="12" class="dv-ax">${esc(opts.label || "")}</text>`
-      + `<text x="${padL - 4}" y="${(Y(hi) + 4).toFixed(0)}" text-anchor="end" class="dv-ax">${esc(yLabel(hi))}</text>`
-      + `<text x="${padL - 4}" y="${(Y(lo) + 4).toFixed(0)}" text-anchor="end" class="dv-ax">${esc(yLabel(lo))}</text>`
-      + `<text x="${padL}" y="${H - 6}" class="dv-ax">${x0}</text>`
-      + `<text x="${W - padR}" y="${H - 6}" text-anchor="end" class="dv-ax">${x1}</text>`
-      + nMarks
-      + `</svg>`;
+      + `<text transform="rotate(-90 ${12} ${midY})" x="12" y="${midY}" text-anchor="middle" class="dv-ax-title">${yTitle}</text>`
+      + `<text x="${padL - 6}" y="${(Y(hi) + 4).toFixed(0)}" text-anchor="end" class="dv-ax">${esc(yLabel(hi))}</text>`
+      + `<text x="${padL - 6}" y="${(Y(lo) + 4).toFixed(0)}" text-anchor="end" class="dv-ax">${esc(yLabel(lo))}</text>`
+      + xTicks.map((x) => `<text x="${X(x).toFixed(1)}" y="${H - 12}" text-anchor="middle" class="dv-ax">${esc(xfmtTick(x))}</text>`).join("")
+      + (xTitle ? `<text x="${((padL + W - padR) / 2).toFixed(1)}" y="${H - 1}" text-anchor="middle" class="dv-ax-title">${xTitle}</text>` : "")
+      + `<g class="dv-hover" hidden><line class="dv-hover-x" y1="${padT}" y2="${H - padB}"/></g>`
+      + `<rect class="dv-chart-hit" x="${padL}" y="${padT}" width="${W - padL - padR}" height="${H - padT - padB}" fill="transparent"/>`
+      + `</svg>`
+      + `<div class="dv-chart-tip" hidden></div>`
+      + `<script type="application/json" class="dv-chart-data">${json}</script>`
+      + (legend ? `<p class="meta dv-chart-leg">${legend}</p>` : "")
+      + `</div>`;
+  };
+
+  const bindCharts = (scope) => {
+    scope.querySelectorAll(".dv-chart-box").forEach((box) => {
+      if (box.dataset.bound) return;
+      const raw = box.querySelector(".dv-chart-data");
+      const svg = box.querySelector("svg");
+      const tip = box.querySelector(".dv-chart-tip");
+      const hover = box.querySelector(".dv-hover");
+      const line = hover && hover.querySelector(".dv-hover-x");
+      if (!raw || !svg || !tip || !hover || !line) return;
+      let data;
+      try { data = JSON.parse(raw.textContent); } catch (e) { return; }
+      box.dataset.bound = "1";
+      const X = (x) => data.padL + ((x - data.x0) / Math.max(1, data.x1 - data.x0)) * (data.W - data.padL - data.padR);
+      const Y = (v) => data.padT + ((v - data.lo) / (data.hi - data.lo || 1)) * (data.H - data.padT - data.padB);
+      const fmtY = (v) => {
+        if (v == null) return "—";
+        if (data.ykind === "rank") return Number(v).toFixed(1);
+        return `${(v * 100).toFixed(2)}%`;
+      };
+      const fmtX = (x) => {
+        if (data.xfmt === "rel") {
+          if (x === 0) return "相对年份 0（首次上榜当年）";
+          return x > 0 ? `相对年份 +${x}（上榜后第 ${x} 年）` : `相对年份 ${x}（上榜前 ${-x} 年）`;
+        }
+        return `${x} 年`;
+      };
+      const atX = (x) => {
+        const rows = data.series.map((s) => {
+          const pt = s.pts.find((p) => p[0] === x);
+          return { name: s.name, cls: s.cls, v: pt ? pt[1] : null };
+        });
+        const c = (data.counts || []).find((r) => r.x === x);
+        return { rows, n: c ? c.n : null };
+      };
+      const show = (ev) => {
+        const rect = svg.getBoundingClientRect();
+        if (!rect.width) return;
+        const px = (ev.clientX - rect.left) * (data.W / rect.width);
+        let best = data.xs[0], bestD = Infinity;
+        data.xs.forEach((x) => { const d = Math.abs(X(x) - px); if (d < bestD) { best = x; bestD = d; } });
+        const info = atX(best);
+        hover.hidden = false;
+        line.setAttribute("x1", X(best).toFixed(1));
+        line.setAttribute("x2", X(best).toFixed(1));
+        hover.querySelectorAll("circle").forEach((n) => n.remove());
+        info.rows.forEach((r) => {
+          if (r.v == null) return;
+          const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          c.setAttribute("cx", X(best).toFixed(1));
+          c.setAttribute("cy", Y(r.v).toFixed(1));
+          c.setAttribute("r", "3.5");
+          c.setAttribute("class", r.cls);
+          c.setAttribute("fill", "currentColor");
+          hover.appendChild(c);
+        });
+        tip.hidden = false;
+        tip.innerHTML = `<b>${esc(fmtX(best))}</b>`
+          + info.rows.map((r) => `<div class="dv-tip-row"><span>${esc(r.name || "数值")}</span><span>${fmtY(r.v)}</span></div>`).join("")
+          + (info.n != null ? `<div class="dv-tip-row"><span>样本</span><span>${info.n} 家</span></div>` : "");
+        const tx = ev.clientX - rect.left + 12;
+        const ty = ev.clientY - rect.top + 12;
+        const maxX = rect.width - tip.offsetWidth - 8;
+        const maxY = rect.height - tip.offsetHeight - 8;
+        tip.style.left = `${Math.max(8, Math.min(tx, maxX))}px`;
+        tip.style.top = `${Math.max(8, Math.min(ty, maxY))}px`;
+      };
+      const hide = () => { hover.hidden = true; tip.hidden = true; };
+      svg.addEventListener("mousemove", show);
+      svg.addEventListener("mouseleave", hide);
+    });
   };
 
   const pathData = (stocks, md) => {
@@ -1029,12 +1135,13 @@ document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("clic
     const P = pathData(stocks, md);
     const yPts = P.yld.map((r) => [r.o, P.mean(r)]);
     const rPts = P.rk.map((r) => [r.o, P.mean(r)]);
-    const counts = P.yld.map((r) => ({ x: r.o, n: r.n }));
+    const countsY = P.yld.map((r) => ({ x: r.o, n: r.n }));
+    const countsR = P.rk.map((r) => ({ x: r.o, n: r.n }));
     el.innerHTML = `<h3 class="meta" style="font-size:1rem;font-weight:600;color:inherit;margin:.2rem 0 .35rem">以上榜当年为原点的平均路径</h3>`
-      + `<p class="meta">每家公司以<b>首次进入前 10</b> 的年份为第 0 年，再对当前筛选结果里的公司取平均。只计入有股息率、且未被 &gt;40% 异常规则排除的公司-年份；横轴下方数字是该相对年份的样本数。这张图回答的是：进前 10 之后，长期股息和排名通常会怎样走。</p>`
-      + lineChart([{ pts: yPts, cls: "dv-l-mean" }], { label: "平均股息率", yfmt: (v) => pct(v, 1), pad: true, counts, zero: 0 })
-      + lineChart([{ pts: rPts, cls: "dv-l-rank" }], { label: "平均排名（越上越好）", yfmt: (v) => (v == null ? "—" : num(v, 0)), pad: true, invert: true, counts })
-      + `<p class="meta"><span class="dv-key dv-l-stock"></span>平均股息率　<span class="dv-key" style="background:#3d6fc9"></span>平均排名　当前 ${stocks.length} 家公司</p>`;
+      + `<p class="meta">每家公司以<b>首次进入前 10</b> 的年份为第 0 年，再对当前筛选结果里的公司取平均。只计入有股息率、且未被 &gt;40% 异常规则排除的公司-年份。横轴是相对年份（正序，0 = 首次上榜当年）。把鼠标移到线上可查看该年的平均值和样本数。这张图回答的是：进前 10 之后，长期股息和排名通常会怎样走。</p>`
+      + lineChart([{ pts: yPts, cls: "dv-l-mean", name: "平均股息率" }], { label: "平均股息率", ylabel: "平均股息率（%）", xlabel: "相对年份（0 = 首次上榜当年）", yfmt: (v) => pct(v, 1), ykind: "pct", xKind: "rel", pad: true, counts: countsY, zero: 0 })
+      + lineChart([{ pts: rPts, cls: "dv-l-rank", name: "平均排名（1 最好，越上越好）" }], { label: "平均排名", ylabel: "平均排名（第几名）", xlabel: "相对年份（0 = 首次上榜当年）", yfmt: (v) => (v == null ? "—" : num(v, 0)), ykind: "rank", xKind: "rel", pad: true, invert: true, counts: countsR })
+      + `<p class="meta">当前筛选 ${stocks.length} 家公司。</p>`;
   };
 
   const renderLegend = (el, mode) => {
@@ -1044,11 +1151,11 @@ document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("clic
       + `<span><i class="dv-leg-sw dv-leg-miss"></i>无法计算</span>`
       + `<span><i class="dv-leg-sw dv-leg-zero"></i>股息率 0 或持平基准</span>`
       + `<span>格子里的数字 = 当年名次（仅上榜年）</span>`
-      + `<span><i class="dv-dot special"></i>特别/多派　<i class="dv-dot cut"></i>削减/派息率　<i class="dv-dot crash"></i>股价大跌</span>`;
+      + `<span><i class="dv-dot special"></i>特别/多派（警示）　<i class="dv-dot cut"></i>削减/派息率（负面）　<i class="dv-dot crash"></i>股价大跌（负面）</span>`;
   };
 
   const renderHeat = (el, stocks, md, mode, selected) => {
-    const years = md.years || [];
+    const years = (md.years || []).slice().reverse();
     const bench = md.bench || {};
     const head = `<th class="dv-hm-name">公司</th>` + years.map((y) => `<th>${y}${y === md.partial_year ? "*" : ""}</th>`).join("");
     const body = stocks.map((s) => {
@@ -1078,18 +1185,22 @@ document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("clic
     });
     const bn = years.map((y) => [y, bench[String(y)] == null ? null : bench[String(y)]]);
     return lineChart(
-      [{ pts: yld, cls: "dv-l-mean" }, { pts: at, cls: "dv-l-at" }, { pts: bn, cls: "dv-l-bench" }],
-      { label: "股息率 vs 基准", yfmt: (v) => pct(v, 1), pad: true }
-    ) + `<p class="meta"><span class="dv-key dv-l-stock"></span>税前股息率　<span class="dv-key" style="background:#1a7f4e"></span>税后股息率　<span class="dv-key dv-l-bench"></span>${BEN[s.mkt] || "基准"}</p>`;
+      [
+        { pts: yld, cls: "dv-l-mean", name: "税前股息率" },
+        { pts: at, cls: "dv-l-at", name: "税后股息率" },
+        { pts: bn, cls: "dv-l-bench", name: (BEN[s.mkt] || "基准") + "（税后）" }
+      ],
+      { label: "股息率与基准", ylabel: "股息率（%）", xlabel: "年份（正序）", yfmt: (v) => pct(v, 1), ykind: "pct", xKind: "year", pad: true }
+    );
   };
 
   const renderDetail = (el, s, md, year) => {
     if (!s) { el.hidden = true; return; }
     const years = md.years || [];
-    const rows = years.map((y) => {
+    const missing = years.filter((y) => !s.years[String(y)]);
+    const rows = years.filter((y) => s.years[String(y)]).map((y) => {
       const rec = s.years[String(y)];
       const on = String(y) === String(year) ? ' class="is-on"' : "";
-      if (!rec) return `<tr${on}><td>${y}${y === md.partial_year ? "*" : ""}</td><td colspan="8" class="meta">无价格，无法计算</td></tr>`;
       const beat = rec.beats == null ? "—" : (rec.beats ? '<span class="dv-yes">跑赢</span>' : '<span class="dv-no">未跑赢</span>');
       const rank = rec.rank == null ? ((rec.flags || []).includes("anomaly") ? "未入排名" : "—") : (rec.in_top10 ? `第 ${rec.rank} 名` : rec.rank);
       const flags = (rec.flags || []).map((f) => FLAG[f] || f).join("、") || "—";
@@ -1098,6 +1209,9 @@ document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("clic
         + `<td class="num">${pct(rec.price_ret, 1, true)}</td><td class="num">${rec.paid_streak} / ${rec.grow_streak}</td>`
         + `<td>${esc(flags)}</td><td>${beat}</td></tr>`;
     }).join("");
+    const missNote = missing.length
+      ? `<p class="meta">无上年末价格、无法计算的年份共 ${missing.length} 年（${esc(yearRanges(missing))}），未在表中逐行列出。股息率为 0 的年份仍会显示，与缺失不同。</p>`
+      : "";
     const a3 = s.after && s.after["3"];
     const after = a3 ? `上榜后 3 年平均股息率 ${pct(a3.yield)}、平均排名 ${a3.rank ?? "—"}（${a3.n} 年）` : "上榜后 3 年尚无完整数据";
     el.hidden = false;
@@ -1106,7 +1220,8 @@ document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("clic
       + `<button type="button" class="btn" data-tr-bt="${esc(s.mkt)}:${esc(s.code)}:${s.first_top || ""}">在回测中打开这只股票</button></div>`
       + detailChart(s, md)
       + `<div class="table-wrap"><table class="table dv-table"><thead><tr><th>年份</th><th class="num">股息率</th><th class="num">税后</th><th class="num">排名 / 样本</th><th class="num">当年股价</th><th class="num">连续派息/增长</th><th>风险提示</th><th>税后 vs 基准</th></tr></thead><tbody>${rows}</tbody></table></div>`
-      + `<p class="meta">* 未满一年。排名是当年全部可计算成分股中、排除股息率 &gt; 40% 之后的名次。</p>`;
+      + missNote
+      + `<p class="meta">* 未满一年。排名是当年全部可计算成分股中、排除股息率 &gt; 40% 之后的名次。表内年份为正序。</p>`;
   };
 
   const boot = (data) => {
@@ -1136,10 +1251,11 @@ document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("clic
       renderLegend(q("legend"), state().color);
       renderPath(q("path"), list, md);
       renderHeat(q("hm"), list, md, state().color, selected);
-      q("count").textContent = `显示 ${list.length} / ${(md.stocks || []).length} 家（${MK[mkt]}）。横向滚动查看全部年份。* 为未满一年。`;
+      q("count").textContent = `显示 ${list.length} / ${(md.stocks || []).length} 家（${MK[mkt]}）。热力图年份从左到右为新到旧，近期紧挨公司名；可横向滚动查看更早的年份。* 为未满一年。`;
       const cur = selected && list.find((s) => s.code === selected.code);
       if (cur) renderDetail(q("detail"), cur, md, selYear);
       else { q("detail").hidden = false; q("detail").innerHTML = '<p class="meta">点一行或一个年份格子，查看该公司全部年份，并可跳到下方回测。</p>'; }
+      bindCharts(root);
     };
     tabs.addEventListener("click", (e) => {
       const b = e.target.closest("[data-tr-mkt]");
