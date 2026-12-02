@@ -1038,6 +1038,83 @@ document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("clic
       + `</div>`;
   };
 
+
+  const dualPathChart = (yPts, rPts, countsY, countsR) => {
+    const W = 640, H = 250, padL = 58, padR = 58, padT = 30, padB = 32;
+    const xs = Array.from(new Set(yPts.concat(rPts).map((p) => p[0]))).sort((a, b) => a - b);
+    if (xs.length < 2 && !(xs.length === 1)) return '<p class="meta">样本不足，无法画出路径。</p>';
+    const yVals = yPts.map((p) => p[1]).filter((v) => v != null);
+    const rVals = rPts.map((p) => p[1]).filter((v) => v != null);
+    if (!yVals.length && !rVals.length) return '<p class="meta">没有可画的数据。</p>';
+    let loY = yVals.length ? Math.min(...yVals) : 0;
+    let hiY = yVals.length ? Math.max(...yVals) : 0.01;
+    if (loY === hiY) { loY = Math.max(0, loY - 0.01); hiY = hiY + 0.01; }
+    const gY = (hiY - loY) * 0.08 || 0.01;
+    loY = Math.max(0, loY - gY);
+    hiY = hiY + gY;
+    // Rank axis starts at 1 (best) at the top; never pad below 1 (avoids a -1 tick).
+    const loR = 1;
+    let hiR = rVals.length ? Math.max(...rVals, 1) : 10;
+    if (hiR <= loR) hiR = loR + 1;
+    hiR = hiR + ((hiR - loR) * 0.08 || 1);
+    const x0 = xs[0], x1 = xs[xs.length - 1] || x0 + 1;
+    const series = [
+      { name: "平均股息率（左轴，%）", tipName: "平均股息率", cls: "dv-l-mean", pts: yPts, highUp: true, lo: loY, hi: hiY, ykind: "pct", counts: countsY },
+      { name: "平均排名（右轴，越靠上越好，1 是第 1 名）", tipName: "平均排名", cls: "dv-l-rank", pts: rPts, highUp: false, lo: loR, hi: hiR, ykind: "rank", counts: countsR }
+    ];
+    const payload = {
+      W, H, padL, padR, padT, padB, x0, x1, lo: loY, hi: hiY, xs,
+      ylabel: "平均股息率（%）", xfmt: "rel", ykind: "pct", dual: true,
+      series, counts: countsY
+    };
+    const X = (x) => padL + ((x - x0) / Math.max(1, x1 - x0)) * (W - padL - padR);
+    const Yy = (v) => padT + ((hiY - v) / (hiY - loY || 1)) * (H - padT - padB);
+    const Yr = (v) => padT + ((v - loR) / (hiR - loR || 1)) * (H - padT - padB);
+    const draw = (pts, Y, cls) => {
+      const ok = pts.filter((p) => p[1] != null);
+      if (ok.length < 2) {
+        return ok.length === 1 ? `<circle cx="${X(ok[0][0]).toFixed(1)}" cy="${Y(ok[0][1]).toFixed(1)}" r="3" class="${cls}"/>` : "";
+      }
+      return `<path d="${ok.map((p, i) => `${i ? "L" : "M"}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join("")}" class="${cls}"/>`;
+    };
+    const mid = (x0 + x1) / 2;
+    const xTicks = xs.length <= 8 ? xs : [x0, xs.find((x) => x === 0) ?? Math.round(mid), x1].filter((x, i, a) => a.indexOf(x) === i);
+    const xfmtTick = (x) => (x === 0 ? "0" : (x > 0 ? `+${x}` : String(x)));
+    const rkTick = (v) => (Math.abs(v - Math.round(v)) < 0.05 ? String(Math.round(v)) : v.toFixed(1));
+    const midY = ((padT + H - padB) / 2).toFixed(0);
+    const midYv = (loY + hiY) / 2;
+    const midRv = (loR + hiR) / 2;
+    const mark0 = (x0 <= 0 && 0 <= x1)
+      ? `<path d="M${X(0).toFixed(1)},${padT} V${H - padB}" class="dv-mark0-line"/>`
+        + `<text x="${X(0).toFixed(1)}" y="${padT - 8}" text-anchor="middle" class="dv-mark0-lab">首次进前 10</text>`
+      : "";
+    const legend = `<span class="dv-key dv-l-mean"></span>平均股息率（左轴，%）　`
+      + `<span class="dv-key dv-l-rank"></span>平均排名（右轴，越靠上越好，1 是第 1 名）`;
+    const json = JSON.stringify(payload).replace(/</g, "\\u003c");
+    return `<div class="dv-chart-box dv-path-dual">`
+      + `<svg class="dv-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="首次进入前 10 当年，平均股息率最高、排名也最好，之后多数会回落。左轴平均股息率（%），上高下低；右轴平均排名，1 在上。鼠标移到图上可查看数字">`
+      + draw(yPts, Yy, "dv-l-mean")
+      + draw(rPts, Yr, "dv-l-rank")
+      + mark0
+      + `<text transform="rotate(-90 12 ${midY})" x="12" y="${midY}" text-anchor="middle" class="dv-ax-title">平均股息率（%）</text>`
+      + `<text x="${padL - 6}" y="${(Yy(hiY) + 4).toFixed(0)}" text-anchor="end" class="dv-ax">${esc(pct(hiY, 1))}</text>`
+      + `<text x="${padL - 6}" y="${(Yy(midYv) + 4).toFixed(0)}" text-anchor="end" class="dv-ax">${esc(pct(midYv, 1))}</text>`
+      + `<text x="${padL - 6}" y="${(Yy(loY) + 4).toFixed(0)}" text-anchor="end" class="dv-ax">${esc(pct(loY, 1))}</text>`
+      + `<text transform="rotate(90 ${W - 12} ${midY})" x="${W - 12}" y="${midY}" text-anchor="middle" class="dv-ax-title">平均排名（1 在上，越好越靠上）</text>`
+      + `<text x="${(W - padR + 6).toFixed(0)}" y="${(Yr(loR) + 4).toFixed(0)}" text-anchor="start" class="dv-ax">${esc(rkTick(loR))}</text>`
+      + `<text x="${(W - padR + 6).toFixed(0)}" y="${(Yr(midRv) + 4).toFixed(0)}" text-anchor="start" class="dv-ax">${esc(rkTick(midRv))}</text>`
+      + `<text x="${(W - padR + 6).toFixed(0)}" y="${(Yr(hiR) + 4).toFixed(0)}" text-anchor="start" class="dv-ax">${esc(rkTick(hiR))}</text>`
+      + xTicks.map((x) => `<text x="${X(x).toFixed(1)}" y="${H - 14}" text-anchor="middle" class="dv-ax">${esc(xfmtTick(x))}</text>`).join("")
+      + `<text x="${((padL + W - padR) / 2).toFixed(1)}" y="${H - 1}" text-anchor="middle" class="dv-ax-title">相对年份（0 = 首次上榜当年）</text>`
+      + `<g class="dv-hover" hidden><line class="dv-hover-x" y1="${padT}" y2="${H - padB}"/></g>`
+      + `<rect class="dv-chart-hit" x="${padL}" y="${padT}" width="${W - padL - padR}" height="${H - padT - padB}" fill="transparent"/>`
+      + `</svg>`
+      + `<div class="dv-chart-tip" hidden></div>`
+      + `<script type="application/json" class="dv-chart-data">${json}</script>`
+      + `<p class="meta dv-chart-leg">${legend}</p>`
+      + `</div>`;
+  };
+
   const bindCharts = (scope) => {
     scope.querySelectorAll(".dv-chart-box").forEach((box) => {
       if (box.dataset.bound) return;
@@ -1051,10 +1128,16 @@ document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("clic
       try { data = JSON.parse(raw.textContent); } catch (e) { return; }
       box.dataset.bound = "1";
       const X = (x) => data.padL + ((x - data.x0) / Math.max(1, data.x1 - data.x0)) * (data.W - data.padL - data.padR);
-      const Y = (v) => data.padT + ((v - data.lo) / (data.hi - data.lo || 1)) * (data.H - data.padT - data.padB);
-      const fmtY = (v) => {
+      const Yof = (s, v) => {
+        const lo = (s && s.lo != null) ? s.lo : data.lo;
+        const hi = (s && s.hi != null) ? s.hi : data.hi;
+        if (s && s.highUp) return data.padT + ((hi - v) / (hi - lo || 1)) * (data.H - data.padT - data.padB);
+        return data.padT + ((v - lo) / (hi - lo || 1)) * (data.H - data.padT - data.padB);
+      };
+      const fmtY = (v, s) => {
         if (v == null) return "—";
-        if (data.ykind === "rank") return Number(v).toFixed(1);
+        const kind = (s && s.ykind) || data.ykind;
+        if (kind === "rank") return Number(v).toFixed(1);
         return `${(v * 100).toFixed(2)}%`;
       };
       const fmtX = (x) => {
@@ -1067,10 +1150,16 @@ document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("clic
       const atX = (x) => {
         const rows = data.series.map((s) => {
           const pt = s.pts.find((p) => p[0] === x);
-          return { name: s.name, cls: s.cls, v: pt ? pt[1] : null };
+          const src = s.counts || data.counts || [];
+          const c = src.find((r) => r.x === x);
+          return {
+            name: s.name, tipName: s.tipName, cls: s.cls, v: pt ? pt[1] : null,
+            n: c ? c.n : null, ykind: s.ykind, lo: s.lo, hi: s.hi, highUp: s.highUp
+          };
         });
-        const c = (data.counts || []).find((r) => r.x === x);
-        return { rows, n: c ? c.n : null };
+        const ns = rows.map((r) => r.n).filter((n) => n != null);
+        const same = ns.length > 0 && ns.every((n) => n === ns[0]);
+        return { rows, n: same ? ns[0] : null, splitN: ns.length > 0 && !same };
       };
       const show = (ev) => {
         const rect = svg.getBoundingClientRect();
@@ -1087,7 +1176,7 @@ document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("clic
           if (r.v == null) return;
           const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
           c.setAttribute("cx", X(best).toFixed(1));
-          c.setAttribute("cy", Y(r.v).toFixed(1));
+          c.setAttribute("cy", Yof(r, r.v).toFixed(1));
           c.setAttribute("r", "3.5");
           c.setAttribute("class", r.cls);
           c.setAttribute("fill", "currentColor");
@@ -1095,8 +1184,11 @@ document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("clic
         });
         tip.hidden = false;
         tip.innerHTML = `<b>${esc(fmtX(best))}</b>`
-          + info.rows.map((r) => `<div class="dv-tip-row"><span>${esc(r.name || "数值")}</span><span>${fmtY(r.v)}</span></div>`).join("")
-          + (info.n != null ? `<div class="dv-tip-row"><span>样本</span><span>${info.n} 家</span></div>` : "");
+          + info.rows.map((r) => {
+              const val = info.splitN && r.n != null ? `${fmtY(r.v, r)}（${r.n} 家）` : fmtY(r.v, r);
+              return `<div class="dv-tip-row"><span>${esc(r.tipName || r.name || "数值")}</span><span>${val}</span></div>`;
+            }).join("")
+          + (info.n != null ? `<div class="dv-tip-row"><span>纳入平均</span><span>${info.n} 家</span></div>` : "");
         const tx = ev.clientX - rect.left + 12;
         const ty = ev.clientY - rect.top + 12;
         const maxX = rect.width - tip.offsetWidth - 8;
@@ -1137,11 +1229,9 @@ document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("clic
     const rPts = P.rk.map((r) => [r.o, P.mean(r)]);
     const countsY = P.yld.map((r) => ({ x: r.o, n: r.n }));
     const countsR = P.rk.map((r) => ({ x: r.o, n: r.n }));
-    el.innerHTML = `<h3 class="meta" style="font-size:1rem;font-weight:600;color:inherit;margin:.2rem 0 .35rem">以上榜当年为原点的平均路径</h3>`
-      + `<p class="meta">每家公司以<b>首次进入前 10</b> 的年份为第 0 年，再对当前筛选结果里的公司取平均。只计入有股息率、且未被 &gt;40% 异常规则排除的公司-年份。横轴是相对年份（正序，0 = 首次上榜当年）。把鼠标移到线上可查看该年的平均值和样本数。这张图回答的是：进前 10 之后，长期股息和排名通常会怎样走。</p>`
-      + lineChart([{ pts: yPts, cls: "dv-l-mean", name: "平均股息率" }], { label: "平均股息率", ylabel: "平均股息率（%）", xlabel: "相对年份（0 = 首次上榜当年）", yfmt: (v) => pct(v, 1), ykind: "pct", xKind: "rel", pad: true, counts: countsY, zero: 0 })
-      + lineChart([{ pts: rPts, cls: "dv-l-rank", name: "平均排名（1 最好，越上越好）" }], { label: "平均排名", ylabel: "平均排名（第几名）", xlabel: "相对年份（0 = 首次上榜当年）", yfmt: (v) => (v == null ? "—" : num(v, 0)), ykind: "rank", xKind: "rel", pad: true, invert: true, counts: countsR })
-      + `<p class="meta">当前筛选 ${stocks.length} 家公司。</p>`;
+    el.innerHTML = `<h3 class="dv-path-title">首次进入前 10 当年，平均股息率最高、排名也最好，之后多数会回落</h3>`
+      + dualPathChart(yPts, rPts, countsY, countsR)
+      + `<p class="meta dv-path-note">先把每家公司第一次进入前 10 的那年对齐为第 0 年。第 0 年的点，是当前筛选里这些公司各自「首次上榜当年」的股息率（或排名）再平均；像 +10 这样的相对年份，只计入已经有那一年数据的公司。横轴为相对年份（0 = 首次上榜当年）。鼠标移到图上可查看该年的平均值和纳入平均的公司数。当前筛选 ${stocks.length} 家公司。</p>`;
   };
 
   const renderLegend = (el, mode) => {

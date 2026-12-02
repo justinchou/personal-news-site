@@ -1345,9 +1345,14 @@ button.mc-d.is-sel { background: var(--accent); color: #fff; opacity: 1; } butto
 .dv-detail h3{margin:.1rem 0 .4rem;font-size:1.05rem}
 .dv-detail-hd{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:baseline;margin-bottom:.4rem}
 .dv-path{margin:0 0 1rem}
-.dv-path .dv-chart{max-height:220px}
-.dv-chart .dv-l-mean{stroke:#c0392b}
-.dv-chart .dv-l-rank{stroke:#3d6fc9}
+.dv-path-title{font-size:1rem;font-weight:600;color:inherit;margin:.2rem 0 .35rem}
+.dv-path-note{margin:.35rem 0 .15rem;max-width:52rem;line-height:1.55}
+.dv-path .dv-chart{max-height:280px}
+.dv-path .dv-chart-box.dv-path-dual .dv-chart{max-height:280px}
+.dv-chart .dv-l-mean,.dv-key.dv-l-mean{stroke:#c0392b;background:#c0392b}
+.dv-chart .dv-l-rank,.dv-key.dv-l-rank{stroke:#3d6fc9;background:#3d6fc9}
+.dv-mark0-line{stroke:var(--muted,#888);stroke-width:1;stroke-dasharray:3 3}
+.dv-mark0-lab{font-size:11px;fill:var(--muted,#666)}
 .dv-chart .dv-l-bench,.dv-key.dv-l-bench{stroke:#7f8c8d;stroke-dasharray:5 4;background:#7f8c8d}
 .dv-chart .dv-l-at{stroke:#1a7f4e}
 .dv-chart circle.dv-l-mean{fill:#c0392b;stroke:#c0392b}
