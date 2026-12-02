@@ -132,6 +132,7 @@ ul, ol { margin: .4rem 0; padding-left: 1.2rem; }
 .badge-multi { background: color-mix(in srgb, var(--accent-2) 16%, transparent); color: var(--accent-2); border-color: transparent; }
 .badge-rumor { background: color-mix(in srgb, var(--danger) 15%, transparent); color: var(--danger); border-color: transparent; }
 .badge-ok { background: color-mix(in srgb, var(--ok) 16%, transparent); color: var(--ok); border-color: transparent; }
+.badge-media, .badge-research, .badge-single { background: color-mix(in srgb, var(--muted,#888) 14%, transparent); color: var(--ink-2, #444); border-color: transparent; }
 .cloud { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
 
 .visit { display: inline-flex; align-items: center; gap: .3rem; flex-shrink: 0; padding: .22rem .6rem; border-radius: 8px; font-size: .78rem; font-weight: 600;
@@ -252,7 +253,7 @@ details.related > ul { margin: .35rem 0 0; padding-left: 1.1rem; }
 .row-title a:hover { color: var(--accent); }
 .item-row .meta { font-size: .78rem; margin: .1rem 0 0; }
 .vdot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: .45rem; vertical-align: .12em; background: var(--muted); }
-.vdot.badge-official { background: var(--warn); } .vdot.badge-multi { background: var(--accent-2); } .vdot.badge-rumor { background: var(--danger); } .vdot.badge-ok { background: var(--ok); }
+.vdot.badge-official { background: var(--warn); } .vdot.badge-multi { background: var(--accent-2); } .vdot.badge-rumor { background: var(--danger); } .vdot.badge-ok { background: var(--ok); } .vdot.badge-media, .vdot.badge-research, .vdot.badge-single { background: var(--muted,#888); }
 .row-more { margin-top: .2rem; }
 .row-more > summary { cursor: pointer; list-style: none; display: flex; align-items: baseline; gap: .6rem; }
 .row-more > summary::-webkit-details-marker { display: none; }
@@ -1666,3 +1667,8 @@ html.js #x-feed .x-fold.is-long:not(.is-open) .x-text {
   .vuln-filters { display: grid; }
   .vuln-filters input[type="search"] { width: 100%; }
 }
+
+.p-facts{margin:.35rem 0 0;font-size:.8rem;line-height:1.45;color:var(--ink-2,#444)}
+.p-facts p{margin:.15rem 0}
+.p-facts b{font-weight:600;color:inherit;margin-right:.3rem}
+.p-verified{color:var(--muted,#888);font-size:.75rem}

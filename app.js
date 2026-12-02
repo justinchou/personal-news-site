@@ -528,10 +528,37 @@
     terms.forEach((t) => { if (t) h = h.replace(new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "ig"), (m) => `<mark>${m}</mark>`); });
     return h;
   };
-  const search = (q) => {
+
+  const queryIntent = (q) => {
+    const t = (q || "").toLowerCase().trim();
+    if (/^cve-\d{4}-\d+/.test(t)) return "vuln";
+    if (/\b(cpi|ppi|pce|gdp|pmi|nfp|hicp|unrate|payrolls?)\b/.test(t) || /消费者物价|采购经理|非农|同比/.test(t)) return "indicator";
+    if (/\b(nginx|openssl|clamav|openjdk|kubernetes|apache)\b/.test(t) || /漏洞|修复/.test(t)) return "vuln";
+    if (/\b(chatgpt|claude|gemini|grok|deepseek|cursor|copilot|midjourney|perplexity|llama|qwen)\b/.test(t)
+        || /豆包|通义|智谱|讯飞|可灵|即梦/.test(t)) return "product";
+    return "general";
+  };
+  const intentBoost = (intent, e) => {
+    const u = e.u || "";
+    if (intent === "indicator") {
+      if (e.k === "指标") return 90;
+      if (u.indexOf("/calendar") >= 0) return 80;
+    }
+    if (intent === "product") {
+      if (u.indexOf("/catalog/products") >= 0) return 90;
+      if (e.k === "知识" && u.indexOf("/catalog/") >= 0) return 40;
+    }
+    if (intent === "vuln") {
+      if (e.k === "漏洞" || u.indexOf("/vulns") >= 0 || u.indexOf("/alerts") >= 0) return 90;
+      if (e.k === "日报条目") return 0;
+    }
+    return 0;
+  };
+    const search = (q) => {
     const terms = q.toLowerCase().split(/\s+/).filter(Boolean).map((t) => esc(t));
     const raw = q.toLowerCase().split(/\s+/).filter(Boolean);
     if (!raw.length || !index) return [[], []];
+    const intent = queryIntent(q);
     const res = [];
     for (const e of index.items) {
       if (scope !== "all" && e.d !== scope) continue;
@@ -546,6 +573,7 @@
       if (!ok) continue;
       if (e.d === curDomain) sc += 4;
       sc -= Math.min(e.t.length, 60) / 30;
+      sc += intentBoost(intent, e);
       res.push([sc, e]);
     }
     res.sort((a, b) => b[0] - a[0]);
