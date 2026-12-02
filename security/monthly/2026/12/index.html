@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>月报 2026-12 · 网络安全 · 信息情报站</title>
+  <meta name="description" content="网络安全 · 漏洞通告、攻击事件与安全研究，便于及时了解并修补自有网站">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" type="image/svg+xml" href="/favicon-security-dark.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-security-dark.png">
+  <script>try{var d=document.documentElement,t=localStorage.getItem("pn-theme")||"dark",l=localStorage.getItem("pn-lang"),c=localStorage.getItem("pn-cloud"),u=localStorage.getItem("pn-updown"),w=localStorage.getItem("pn-wide");if(t==="auto"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";d.setAttribute("data-theme-pref","auto")}d.setAttribute("data-theme",t==="light"?"light":"dark");var th=t==="light"?"light":"dark",ic=document.querySelector('link[rel="icon"]'),ap=document.querySelector('link[rel="apple-touch-icon"]');if(ic)ic.href="/favicon-security-"+th+".svg";if(ap)ap.href="/apple-touch-security-"+th+".png";d.setAttribute("data-updown",u==="us"?"us":"cn");d.setAttribute("data-lang-mode",l==="orig"?"orig":"zh");d.setAttribute("data-cloud-mode",c==="sorted"?"sorted":"organic");if(w!=="0"&&window.matchMedia&&matchMedia("(min-width:1440px)").matches)d.setAttribute("data-wide","1")}catch(e){}</script>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body data-section="archive" data-domain="security" data-domain-name="网络安全">
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="/security" aria-label="信息情报站"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="var(--accent)" d="M 8.000,0.000 H 24.000 A 8.000,8.000 0 0 1 32.000,8.000 V 24.000 A 8.000,8.000 0 0 1 24.000,32.000 H 8.000 A 8.000,8.000 0 0 1 0.000,24.000 V 8.000 A 8.000,8.000 0 0 1 8.000,0.000 Z"/><path fill="var(--accent-ink)" d="M 8.000,5.000 H 24.000 A 3.000,3.000 0 0 1 27.000,8.000 V 10.000 H 12.000 A 2.000,2.000 0 0 0 10.000,12.000 V 20.000 A 2.000,2.000 0 0 0 12.000,22.000 H 27.000 V 24.000 A 3.000,3.000 0 0 1 24.000,27.000 H 8.000 A 3.000,3.000 0 0 1 5.000,24.000 V 8.000 A 3.000,3.000 0 0 1 8.000,5.000 Z"/><circle fill="var(--accent-ink)" cx="20.25" cy="16" r="4.15"/></svg></span></a>
+      <nav class="domain-switch" aria-label="切换情报领域"><a href="/" data-domain="ai">AI 情报</a><a href="/macro" data-domain="macro">全球宏观</a><a href="/security" class="is-active" aria-current="true" data-domain="security">网络安全</a></nav>
+      <nav class="nav" aria-label="主导航"><a href="/security"><span class="l-zh" data-l="zh">首页</span><span class="l-orig" data-l="orig" lang="en">Home</span></a><a href="/security/archive" class="is-active" aria-current="page">归档</a><div class="nav-group" data-nav-group><button type="button" class="nav-group-btn" aria-expanded="false" aria-haspopup="true" aria-controls="navm-monitor">监测<span class="nav-caret" aria-hidden="true">▾</span></button><div class="nav-menu" id="navm-monitor"><a href="/security/vulns" class="nav-menu-item">漏洞库</a><a href="/security/changes" class="nav-menu-item">变化追踪</a><a href="/security/calendar" class="nav-menu-item">安全日历</a><a href="/security/alerts" class="nav-menu-item">风险预警</a></div></div><div class="nav-group" data-nav-group><button type="button" class="nav-group-btn" aria-expanded="false" aria-haspopup="true" aria-controls="navm-feeds">来源<span class="nav-caret" aria-hidden="true">▾</span></button><div class="nav-menu" id="navm-feeds"><a href="/security/sources" class="nav-menu-item">信息源</a><a href="/security/sites" class="nav-menu-item">网站墙</a><a href="/security/x" class="nav-menu-item">X 博主墙</a></div></div><a href="/security/talks">访谈与课程</a><a href="/security/catalog">资料库</a></nav>
+      <div class="hdr-tools"><button type="button" class="search-btn" data-search-open aria-label="搜索全站（⌘K / Ctrl+K）"><span aria-hidden="true">⌕</span><span class="sb-label">搜索</span><kbd>⌘K</kbd></button>
+      <button type="button" class="icon-btn lang-btn" data-lang-toggle aria-label="当前：中文，点击切换为原文" title="当前：中文（点击切换为原文）"><span class="li-zh"><svg viewBox="0 0 30 30" aria-hidden="true"><defs><clipPath id="fc"><circle cx="15" cy="15" r="15"/></clipPath></defs><g clip-path="url(#fc)"><rect width="45" height="30" x="-4" fill="#de2910"/><polygon fill="#ffde00" points="8,4.2 9.4,8.6 14,8.6 10.3,11.3 11.7,15.7 8,13 4.3,15.7 5.7,11.3 2,8.6 6.6,8.6"/><g fill="#ffde00"><circle cx="16" cy="4.5" r="1.1"/><circle cx="18.6" cy="7.6" r="1.1"/><circle cx="18.6" cy="11.6" r="1.1"/><circle cx="16" cy="14.6" r="1.1"/></g></g></svg></span><span class="li-orig"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span></button><button type="button" class="icon-btn gear-btn" data-settings-open aria-label="设置：主题、显示宽度、涨跌颜色、默认语言" title="设置"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
+    </div>
+    
+  </header>
+  <main class="main"><div class="wrap">
+<nav class="crumbs" aria-label="面包屑"><a href="/security">网络安全</a><span aria-hidden="true">›</span><a href="/security/archive">归档</a><span aria-hidden="true">›</span><span aria-current="page">月报 2026-12</span></nav>
+<p class="kicker">按月汇总</p>
+<h1>网络安全月报 · 2026-12</h1>
+<p class="lede">覆盖工作日 12月1日。生成于 2026年12月2日 11:30，状态：部分（窗口尚未结束或数据不完整）。</p>
+<div class="stats">
+<div class="stat"><b>1</b><span>已有工作日</span></div>
+<div class="stat"><b>145</b><span>去重后条目</span></div>
+<div class="stat"><b>19</b><span>必须知道</span></div>
+<div class="stat"><b>52</b><span>导入的 X 帖</span></div>
+</div>
+<p class='note'>月报按工作日日期所在的日历月汇总，不是按窗口结束时刻另切一月。</p>
+<p class='note'>若当月尚未结束，或本月还没有完整的每日档案，状态记为 partial。</p>
+
+<nav class="date-nav"><a href="/security/monthly/2026/11">← 2026-11</a><span>2026-12</span></nav>
+<h2>必须知道</h2><ul>
+<li><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nov2026-java-rce-eCa6ss9z?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerability%20in%20Oracle%20OpenJDK%20(Java4Shell)%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">影响思科产品的Oracle OpenJDK漏洞</span><span class="l-orig" data-l="orig" lang="en">Vulnerability in Oracle OpenJDK (Java4Shell) Affecting Cisco Products: November 2026</span></a><div class='meta'>12月1日 · 重要性 80</div></li>
+<li><a href="https://x.com/CrowdStrike/status/2127812592882123011" rel="noopener noreferrer" target="_blank"><span>AI agents don&#x27;t just answer questions. They take action. And that autonomy introduces new attack paths and security risks. Through AI Unlocked: Agents of Chaos, CrowdStrike challe</span></a><div class='meta'>12月1日 · 重要性 80</div></li>
+<li><a href="https://aws.amazon.com/security/security-bulletins/rss/2026-206-aws/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Language Servers for AWS存在多项安全问题</span><span class="l-orig" data-l="orig" lang="en">Issue with Language Servers for AWS - MCP consent, command execution and workspace boundary issues (CVE-2026-137931, CVE-2026-137932, CVE-2026-137933, CVE-2026-137934, CVE-2026-137935)</span></a><div class='meta'>12月1日 · 重要性 80</div></li>
+<li><a href="https://aws.amazon.com/security/security-bulletins/rss/2026-205-aws/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">AWS postgresql-logfdw存在相对路径遍历漏洞</span><span class="l-orig" data-l="orig" lang="en">CVE-2026-139820 - Relative path traversal in AWS postgresql-logfdw</span></a><div class='meta'>12月1日 · 重要性 78</div></li>
+<li><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerabilities%20in%20nginx%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">影响思科产品的nginx多个漏洞</span><span class="l-orig" data-l="orig" lang="en">Vulnerabilities in nginx Affecting Cisco Products: November 2026</span></a><div class='meta'>12月1日 · 重要性 78</div></li>
+<li><a href="https://x.com/CrowdStrike/status/2127865288423006323" rel="noopener noreferrer" target="_blank"><span>Authorized AI agents can still be manipulated. At AWS re:Invent, CrowdStrike is introducing Falcon capabilities that inspect agent interactions, detect agent tampering, bring Falco</span></a><div class='meta'>12月1日 · 重要性 78</div></li>
+<li><a href="https://x.com/ESETresearch/status/2127704564677714294" rel="noopener noreferrer" target="_blank"><span>TZRat abuses ADB by pairing the compromised device with itself instead of an external computer. This enables it to run shell commands and create a live video feed of the device usi</span></a><div class='meta'>12月1日 · 重要性 77</div></li>
+<li><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-phpaftershell-nov-2026-kT9pL4Xe?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerability%20in%20PHP%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">影响思科产品的PHP漏洞</span><span class="l-orig" data-l="orig" lang="en">Vulnerability in PHP Affecting Cisco Products: November 2026</span></a><div class='meta'>12月1日 · 重要性 75</div></li>
+<li><a href="https://cyber.gc.ca/en/alerts-advisories/control-systems-codesys-security-advisory-av26-1216" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">控制系统：Codesys安全公告</span><span class="l-orig" data-l="orig" lang="en">[Control systems] Codesys security advisory (AV26-1216)</span></a><div class='meta'>12月1日 · 重要性 72</div></li>
+<li><a href="https://cyber.gc.ca/en/alerts-advisories/apache-struts-security-advisory-av26-1218" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Apache Struts安全公告</span><span class="l-orig" data-l="orig" lang="en">Apache Struts security advisory (AV26-1218)</span></a><div class='meta'>12月1日 · 重要性 72</div></li>
+<li><a href="https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-02" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">OFFIS DCMTK安全公告</span><span class="l-orig" data-l="orig" lang="en">OFFIS DCMTK (DICOM Toolkit)</span></a><div class='meta'>12月1日 · 重要性 71</div></li>
+<li><a href="https://x.com/NCSC/status/2127795736775385091" rel="noopener noreferrer" target="_blank"><span>The latest evaluation of GPT ASTRA models shows a further significant step-up in the offensive cyber capabilities of frontier AI. Our new blog explains what this means for senior</span></a><div class='meta'>12月1日 · 重要性 70</div></li>
+<li><a href="https://www.jpcert.or.jp/english/at/2026/at260036.html" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Movable Type存在操作系统命令注入漏洞</span><span class="l-orig" data-l="orig" lang="en">Security Alert: Alert Regarding OS Command Injection Vulnerability (CVE-2026-125615) in Movable Type</span></a><div class='meta'>12月1日 · 重要性 69</div></li>
+<li><a href="https://www.jpcert.or.jp/at/2026/at260036.html" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Movable Type存在操作系统命令注入漏洞</span><span class="l-orig" data-l="orig" lang="en">注意喚起: Movable TypeにおけるOSコマンドインジェクションの脆弱性（CVE-2026-125615）に関する注意喚起 (公開)</span></a><div class='meta'>12月1日 · 重要性 63</div></li>
+<li><a href="https://cyber.gc.ca/en/alerts-advisories/zyxel-security-advisory-av26-1217" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Zyxel安全公告</span><span class="l-orig" data-l="orig" lang="en">Zyxel security advisory (AV26-1217)</span></a><div class='meta'>12月1日 · 重要性 63</div></li>
+<li><a href="https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">NCSC就近期后量子密码学研究发表声明</span><span class="l-orig" data-l="orig" lang="en">NCSC statement on recent post-quantum cryptography research</span></a><div class='meta'>12月1日 · 重要性 59</div></li>
+<li><a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-335-01" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">WAGO OS Linux安全公告</span><span class="l-orig" data-l="orig" lang="en">WAGO OS Linux</span></a><div class='meta'>12月1日 · 重要性 54</div></li>
+<li><a href="https://jvn.jp/jp/JVN73624238/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Movable Type存在操作系统命令注入漏洞</span><span class="l-orig" data-l="orig" lang="en">JVN: Movable TypeにおけるOSコマンドインジェクションの脆弱性</span></a><div class='meta'>12月1日 · 重要性 53</div></li>
+<li><a href="https://jvn.jp/vu/JVNVU91472227/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Apache Struts 2存在多个漏洞</span><span class="l-orig" data-l="orig" lang="en">JVN: Apache Struts 2における複数の脆弱性（2026年11月）</span></a><div class='meta'>12月1日 · 重要性 50</div></li>
+</ul>
+<h2>本月高频实体</h2><div class='reasons'>
+<span class='chip'>Anthropic 12</span>
+<span class='chip'>AWS 8</span>
+<span class='chip'>CVE 7</span>
+<span class='chip'>Malware 6</span>
+<span class='chip'>Microsoft 4</span>
+<span class='chip'>Google 4</span>
+<span class='chip'>Encryption 4</span>
+<span class='chip'>Post-Quantum Cryptography 2</span>
+<span class='chip'>NVIDIA 2</span>
+<span class='chip'>Data Breach 2</span>
+<span class='chip'>Amazon 1</span>
+<span class='chip'>Path Traversal 1</span>
+<span class='chip'>Command Injection 1</span>
+<span class='chip'>Remote Code Execution 1</span>
+<span class='chip'>Secure Boot 1</span>
+<span class='chip'>Claude 1</span>
+<span class='chip'>NIST 1</span>
+<span class='chip'>Hugging Face 1</span>
+<span class='chip'>MFA 1</span>
+<span class='chip'>SOC 1</span>
+</div>
+<h2>板块分布</h2><div class='panel'>
+<div class="change-row"><div><strong>必须知道</strong> · 15</div><div class="bar"><i style="width:30.0%"></i></div><div></div></div>
+<div class="change-row"><div><strong>漏洞与补丁</strong> · 20</div><div class="bar"><i style="width:40.0%"></i></div><div></div></div>
+<div class="change-row"><div><strong>攻击与事件</strong> · 40</div><div class="bar"><i style="width:80.0%"></i></div><div></div></div>
+<div class="change-row"><div><strong>泄露与勒索</strong> · 10</div><div class="bar"><i style="width:20.0%"></i></div><div></div></div>
+<div class="change-row"><div><strong>云与身份</strong> · 1</div><div class="bar"><i style="width:2.0%"></i></div><div></div></div>
+<div class="change-row"><div><strong>研究与工具</strong> · 7</div><div class="bar"><i style="width:14.0%"></i></div><div></div></div>
+<div class="change-row"><div><strong>X 动态</strong> · 50</div><div class="bar"><i style="width:100.0%"></i></div><div></div></div>
+<div class="change-row"><div><strong>待跟踪</strong> · 2</div><div class="bar"><i style="width:4.0%"></i></div><div></div></div>
+</div>
+<h2>来源覆盖</h2><div class='table-wrap'><table class='table'><thead><tr><th>来源</th><th>成功天数</th><th>失败天数</th></tr></thead><tbody>
+<tr><td>Ars Technica · Security</td><td>1</td><td>0</td></tr>
+<tr><td>AWS Security Bulletins</td><td>1</td><td>0</td></tr>
+<tr><td>BleepingComputer</td><td>1</td><td>0</td></tr>
+<tr><td>Canadian Centre for Cyber Security · Alerts</td><td>1</td><td>0</td></tr>
+<tr><td>CERT-EU · Security Advisories</td><td>1</td><td>0</td></tr>
+<tr><td>CERT-FR (ANSSI)</td><td>1</td><td>0</td></tr>
+<tr><td>CERT/CC Vulnerability Notes</td><td>1</td><td>0</td></tr>
+<tr><td>Check Point Research</td><td>1</td><td>0</td></tr>
+<tr><td>CISA · All Advisories</td><td>1</td><td>0</td></tr>
+<tr><td>CISA · Cybersecurity Advisories</td><td>1</td><td>0</td></tr>
+<tr><td>CISA Known Exploited Vulnerabilities</td><td>1</td><td>0</td></tr>
+<tr><td>CISA News</td><td>1</td><td>0</td></tr>
+<tr><td>Cisco Security Advisories</td><td>1</td><td>0</td></tr>
+<tr><td>Cisco Talos Blog</td><td>1</td><td>0</td></tr>
+<tr><td>Citizen Lab</td><td>1</td><td>0</td></tr>
+<tr><td>Cloudflare Blog · Security</td><td>1</td><td>0</td></tr>
+<tr><td>CrowdStrike Blog</td><td>1</td><td>0</td></tr>
+<tr><td>CyberScoop</td><td>1</td><td>0</td></tr>
+<tr><td>Dark Reading</td><td>1</td><td>0</td></tr>
+<tr><td>DataBreaches.net</td><td>1</td><td>0</td></tr>
+<tr><td>ESET WeLiveSecurity</td><td>1</td><td>0</td></tr>
+<tr><td>GitHub Security Blog</td><td>1</td><td>0</td></tr>
+<tr><td>Google Security Blog</td><td>1</td><td>0</td></tr>
+<tr><td>Google Cloud Threat Intelligence</td><td>1</td><td>0</td></tr>
+<tr><td>Halborn Blog</td><td>1</td><td>0</td></tr>
+<tr><td>Have I Been Pwned · Latest breaches</td><td>1</td><td>0</td></tr>
+<tr><td>Immunefi Blog</td><td>1</td><td>0</td></tr>
+<tr><td>JPCERT/CC · 統合版</td><td>1</td><td>0</td></tr>
+<tr><td>JPCERT/CC · English alerts</td><td>1</td><td>0</td></tr>
+<tr><td>JVN</td><td>1</td><td>0</td></tr>
+<tr><td>Krebs on Security</td><td>1</td><td>0</td></tr>
+<tr><td>Least Authority Blog</td><td>1</td><td>0</td></tr>
+<tr><td>Microsoft Security Blog</td><td>1</td><td>0</td></tr>
+<tr><td>NCSC UK · News</td><td>1</td><td>0</td></tr>
+<tr><td>NCSC UK · Reports</td><td>1</td><td>0</td></tr>
+<tr><td>Google Project Zero</td><td>1</td><td>0</td></tr>
+<tr><td>Rapid7 Blog</td><td>1</td><td>0</td></tr>
+<tr><td>The Register · Security</td><td>1</td><td>0</td></tr>
+<tr><td>Rekt</td><td>1</td><td>0</td></tr>
+<tr><td>SANS Internet Storm Center</td><td>1</td><td>0</td></tr>
+<tr><td>Schneier on Security</td><td>1</td><td>0</td></tr>
+<tr><td>Kaspersky Securelist</td><td>1</td><td>0</td></tr>
+<tr><td>SecurityWeek</td><td>1</td><td>0</td></tr>
+<tr><td>SentinelOne Blog</td><td>1</td><td>0</td></tr>
+<tr><td>嘶吼</td><td>1</td><td>0</td></tr>
+<tr><td>SlowMist</td><td>1</td><td>0</td></tr>
+<tr><td>The Record</td><td>1</td><td>0</td></tr>
+<tr><td>The Hacker News</td><td>1</td><td>0</td></tr>
+<tr><td>Trail of Bits Blog</td><td>1</td><td>0</td></tr>
+<tr><td>Trend Micro Research</td><td>1</td><td>0</td></tr>
+<tr><td>Troy Hunt</td><td>1</td><td>0</td></tr>
+<tr><td>Palo Alto Unit 42</td><td>1</td><td>0</td></tr>
+<tr><td>WIRED · Security</td><td>1</td><td>0</td></tr>
+<tr><td>先知安全技术社区</td><td>1</td><td>0</td></tr>
+<tr><td>Zellic Blog</td><td>1</td><td>0</td></tr>
+</tbody></table></div>
+<h2>重要性最高的条目</h2><ul>
+<li><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nov2026-java-rce-eCa6ss9z?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerability%20in%20Oracle%20OpenJDK%20(Java4Shell)%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">影响思科产品的Oracle OpenJDK漏洞</span><span class="l-orig" data-l="orig" lang="en">Vulnerability in Oracle OpenJDK (Java4Shell) Affecting Cisco Products: November 2026</span></a><div class='meta'>12月1日 · 重要性 80</div></li>
+<li><a href="https://x.com/CrowdStrike/status/2127812592882123011" rel="noopener noreferrer" target="_blank"><span>AI agents don&#x27;t just answer questions. They take action. And that autonomy introduces new attack paths and security risks. Through AI Unlocked: Agents of Chaos, CrowdStrike challe</span></a><div class='meta'>12月1日 · 重要性 80</div></li>
+<li><a href="https://aws.amazon.com/security/security-bulletins/rss/2026-206-aws/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Language Servers for AWS存在多项安全问题</span><span class="l-orig" data-l="orig" lang="en">Issue with Language Servers for AWS - MCP consent, command execution and workspace boundary issues (CVE-2026-137931, CVE-2026-137932, CVE-2026-137933, CVE-2026-137934, CVE-2026-137935)</span></a><div class='meta'>12月1日 · 重要性 80</div></li>
+<li><a href="https://aws.amazon.com/security/security-bulletins/rss/2026-205-aws/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">AWS postgresql-logfdw存在相对路径遍历漏洞</span><span class="l-orig" data-l="orig" lang="en">CVE-2026-139820 - Relative path traversal in AWS postgresql-logfdw</span></a><div class='meta'>12月1日 · 重要性 78</div></li>
+<li><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerabilities%20in%20nginx%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">影响思科产品的nginx多个漏洞</span><span class="l-orig" data-l="orig" lang="en">Vulnerabilities in nginx Affecting Cisco Products: November 2026</span></a><div class='meta'>12月1日 · 重要性 78</div></li>
+<li><a href="https://x.com/CrowdStrike/status/2127865288423006323" rel="noopener noreferrer" target="_blank"><span>Authorized AI agents can still be manipulated. At AWS re:Invent, CrowdStrike is introducing Falcon capabilities that inspect agent interactions, detect agent tampering, bring Falco</span></a><div class='meta'>12月1日 · 重要性 78</div></li>
+<li><a href="https://x.com/ESETresearch/status/2127704564677714294" rel="noopener noreferrer" target="_blank"><span>TZRat abuses ADB by pairing the compromised device with itself instead of an external computer. This enables it to run shell commands and create a live video feed of the device usi</span></a><div class='meta'>12月1日 · 重要性 77</div></li>
+<li><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-phpaftershell-nov-2026-kT9pL4Xe?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerability%20in%20PHP%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">影响思科产品的PHP漏洞</span><span class="l-orig" data-l="orig" lang="en">Vulnerability in PHP Affecting Cisco Products: November 2026</span></a><div class='meta'>12月1日 · 重要性 75</div></li>
+<li><a href="https://cyber.gc.ca/en/alerts-advisories/control-systems-codesys-security-advisory-av26-1216" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">控制系统：Codesys安全公告</span><span class="l-orig" data-l="orig" lang="en">[Control systems] Codesys security advisory (AV26-1216)</span></a><div class='meta'>12月1日 · 重要性 72</div></li>
+<li><a href="https://cyber.gc.ca/en/alerts-advisories/apache-struts-security-advisory-av26-1218" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Apache Struts安全公告</span><span class="l-orig" data-l="orig" lang="en">Apache Struts security advisory (AV26-1218)</span></a><div class='meta'>12月1日 · 重要性 72</div></li>
+<li><a href="https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-02" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">OFFIS DCMTK安全公告</span><span class="l-orig" data-l="orig" lang="en">OFFIS DCMTK (DICOM Toolkit)</span></a><div class='meta'>12月1日 · 重要性 71</div></li>
+<li><a href="https://x.com/NCSC/status/2127795736775385091" rel="noopener noreferrer" target="_blank"><span>The latest evaluation of GPT ASTRA models shows a further significant step-up in the offensive cyber capabilities of frontier AI. Our new blog explains what this means for senior</span></a><div class='meta'>12月1日 · 重要性 70</div></li>
+<li><a href="https://www.jpcert.or.jp/english/at/2026/at260036.html" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Movable Type存在操作系统命令注入漏洞</span><span class="l-orig" data-l="orig" lang="en">Security Alert: Alert Regarding OS Command Injection Vulnerability (CVE-2026-125615) in Movable Type</span></a><div class='meta'>12月1日 · 重要性 69</div></li>
+<li><a href="https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-01" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Nextgen Healthcare Mirth Connect安全公告</span><span class="l-orig" data-l="orig" lang="en">Nextgen Healthcare Mirth Connect</span></a><div class='meta'>12月1日 · 重要性 69</div></li>
+<li><a href="https://www.jpcert.or.jp/at/2026/at260036.html" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Movable Type存在操作系统命令注入漏洞</span><span class="l-orig" data-l="orig" lang="en">注意喚起: Movable TypeにおけるOSコマンドインジェクションの脆弱性（CVE-2026-125615）に関する注意喚起 (公開)</span></a><div class='meta'>12月1日 · 重要性 63</div></li>
+<li><a href="https://cyber.gc.ca/en/alerts-advisories/zyxel-security-advisory-av26-1217" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Zyxel安全公告</span><span class="l-orig" data-l="orig" lang="en">Zyxel security advisory (AV26-1217)</span></a><div class='meta'>12月1日 · 重要性 63</div></li>
+<li><a href="https://x.com/CrowdStrike/status/2127517162805809397" rel="noopener noreferrer" target="_blank"><span>AI safety and security starts with CrowdStrike. When AI is changing what’s possible, it’s never been more important to secure it. Because unlocking AI’s full potential starts with</span></a><div class='meta'>12月1日 · 重要性 60</div></li>
+<li><a href="https://x.com/CrowdStrike/status/2127536749169737912" rel="noopener noreferrer" target="_blank"><span>RT @tbpn: *CROWDSTRIKE CEO: AI CAPABILITIES ARE SO ADVANCED, ANYONE CAN LOOK LIKE A NATION-STATE &quot;In the Pyramid of Pain, which is the hierarchy of cyber adversaries, you&#x27;ve got t</span></a><div class='meta'>12月1日 · 重要性 60</div></li>
+<li><a href="https://x.com/CertiK/status/2127684343971614796" rel="noopener noreferrer" target="_blank"><span>How can blockchain infrastructure remain secure as AI and quantum computing reshape the threat landscape? Today, CertiK’s Head of Business Development for MENA, Lakshya Kanyakubja</span></a><div class='meta'>12月1日 · 重要性 60</div></li>
+<li><a href="https://x.com/Cloudflare/status/2127715518173814873" rel="noopener noreferrer" target="_blank"><span>Anthropic published new math on the lattice problems behind post-quantum cryptography. The attacks need quantum computers that don&#x27;t exist, and runtimes longer than the life of the</span></a><div class='meta'>12月1日 · 重要性 60</div></li>
+</ul>
+  </div></main>
+  <footer class="footer"><div class="footer-inner">
+    <p>新闻按北京时间工作日窗口归属。2026-11-18 起新日报为当日 05:30 至次日 05:30（05:30 整点属新的一天）；2026-11-17 及更早的已发布日报仍是当时写入的 04:00 窗口，链接不改。行情观察日和快照抓取时间分开标注，不表示全部数据截至 05:30。原始抓取数据与个人项目细节不在本站点发布。</p>
+  </div></footer>
+  <button type="button" class="back-top" data-back-top aria-label="回到顶部">↑</button>
+  <dialog class="settings-dlg" data-settings-dialog aria-label="设置">
+    <form method="dialog" class="st-form">
+      <div class="st-head"><h2>设置</h2><button type="submit" class="icon-btn" aria-label="关闭">✕</button></div>
+      <fieldset><legend>主题</legend><div class="seg" role="radiogroup">
+        <label><input type="radio" name="pn-theme" value="dark"><span>深色</span></label><label><input type="radio" name="pn-theme" value="light"><span>浅色</span></label><label><input type="radio" name="pn-theme" value="auto"><span>跟随系统</span></label></div></fieldset>
+      <fieldset><legend>显示宽度</legend><div class="seg" role="radiogroup">
+        <label><input type="radio" name="pn-wide" value="0"><span>标准</span></label><label><input type="radio" name="pn-wide" value="1"><span>宽屏</span></label><label><input type="radio" name="pn-wide" value="auto"><span>自动</span></label></div>
+        <p class="meta">自动在视口不小于 1440px 时使用宽屏。小于该宽度时仍是标准版式，选择会保留。</p></fieldset>
+      <fieldset><legend>涨跌颜色</legend><div class="seg" role="radiogroup">
+        <label><input type="radio" name="pn-updown" value="cn"><span><b class="st-up">红涨</b><b class="st-down">绿跌</b></span></label><label><input type="radio" name="pn-updown" value="us"><span><b class="st-down">绿涨</b><b class="st-up">红跌</b></span></label></div></fieldset>
+      <fieldset><legend>默认语言（抓取的新闻与资料）</legend><div class="seg" role="radiogroup">
+        <label><input type="radio" name="pn-lang" value="zh"><span>中文</span></label><label><input type="radio" name="pn-lang" value="orig"><span>原文</span></label></div>
+        <p class="meta">页头的国旗 / 地球图标可随时临时切换。设置只保存在本机浏览器（localStorage）。</p></fieldset>
+    </form>
+  </dialog>
+  <dialog class="search-dlg" data-search-dialog data-index="/search-index.json" aria-label="全站搜索">
+    <div class="sd-head"><input type="search" placeholder="搜索页面、指标、标的、国家、议题、关键词、事件…" aria-label="搜索关键词" autocomplete="off" enterkeyhint="go"><button type="button" class="icon-btn" data-search-close aria-label="关闭">✕</button></div>
+    <div class="sd-scope" role="group" aria-label="搜索范围"><button type="button" data-scope="all" aria-pressed="true">全部</button><button type="button" data-scope="ai" aria-pressed="false">AI 情报</button><button type="button" data-scope="macro" aria-pressed="false">全球宏观</button><button type="button" data-scope="security" aria-pressed="false">网络安全</button></div>
+    <div class="sd-results" data-search-results></div>
+  </dialog>
+  <script src="/app.js" defer></script>
+</body>
+</html>

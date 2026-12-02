@@ -26,8 +26,16 @@
 <nav class="crumbs" aria-label="面包屑"><a href="/security">网络安全</a><span aria-hidden="true">›</span><a href="/security/archive">归档</a><span aria-hidden="true">›</span><span aria-current="page">周报 2026-W48</span></nav>
 <p class="kicker">一周回顾</p>
 <h1>网络安全周报 · 2026-W48</h1>
-<p class="meta">覆盖工作日：11月23日、11月24日、11月25日、11月26日、11月27日、11月28日 · 状态：部分（窗口尚未结束或数据不完整）</p>
+<p class="meta">覆盖工作日：11月23日、11月24日、11月25日、11月26日、11月27日、11月28日、11月29日 · 状态：部分（窗口尚未结束或数据不完整）</p>
+<section class="section llm-block" id="synthesis"><div class="section-head"><h2>本周综述（AI）</h2><span class="meta">2026-W48：未认证攻击风险突出，云与AI工具漏洞集中通报</span></div><p>本期收录条目集中于11月23日至25日。未认证攻击风险是主线：Cisco Expressway、AntiCsrf与Drupal涉及代码执行或站点接管，MiCollab与Xen Orchestra涉及认证缺陷。AWS公告覆盖内存安全、默认密钥、服务端请求伪造及MCP工具脱敏绕过；Spring AI等产品亦有安全公告。OpenJDK、PHP、ClamAV等组件漏洞涉及Cisco产品，Danfoss与Codesys同样需核查。条目未提供在野利用或修复部署状态。</p><div class="llm-themes"><div class="llm-theme"><h3>未认证攻击与认证绕过</h3><ul class="plain-list"><li>Cisco Expressway数据库服务漏洞可能让可经网络访问设备的未认证攻击者执行代码。</li><li>AntiCsrf反序列化漏洞可致未认证远程代码执行；Drupal安装器在特定条件下存在站点接管风险。</li><li>Mitel MiCollab AWV组件涉及危险类型文件上传、XML及命令注入、弱认证和认证绕过。</li><li>Xen Orchestra输入类型校验漏洞可能让未认证攻击者绕过认证。</li></ul><p class="meta">相关：<a href="/daily/2026/11/23#item-it_0056dac8fe918304">Cisco Expressway Series </a> · <a href="/daily/2026/11/24#item-it_b45195967f6a7f9b">CVE-2026-131914 Idunno I</a> · <a href="/daily/2026/11/24#item-it_924b2f616a7da51c">CVE-2026-132165 Drupal D</a> · <a href="/daily/2026/11/25#item-it_5f47562b5394a4d0">CVE-2026-133275 Mitel Mi</a> · <a href="/daily/2026/11/25#item-it_c10ff778c2514ad3">CVE-2026-133303 Mitel Mi</a> · <a href="/daily/2026/11/25#item-it_ce822d94b775f3b3">CVE-2026-133311 Mitel Mi</a> · <a href="/daily/2026/11/25#item-it_55c5205866c697d8">CVE-2026-133323 Mitel Mi</a> · <a href="/daily/2026/11/25#item-it_4723b9c2795ef5bb">CVE-2026-133324 Mitel Mi</a> · <a href="/daily/2026/11/25#item-it_52b4b8bd9c7c03a5">CVE-2026-133469 Vates Va</a></p></div><div class="llm-theme"><h3>云组件与服务端请求风险</h3><ul class="plain-list"><li>SSM Agent在AWS Windows Server AMI的实例注册中使用默认加密密钥。</li><li>AWS-LC在带填充的分组密码解密中存在越界写；pgactive复制源名称解析存在栈缓冲区溢出。</li><li>Amazon OpenSearch Service快照存储库注册存在SSRF；Graph Explorer存在查询注入。</li><li>MailAssure的LDAP同步连接检查存在SSRF，已认证API用户可能连接任意内部目标。</li></ul><p class="meta">相关：<a href="/daily/2026/11/24#item-it_c2a9b08bd80094d9">CVE-2026-134069 - Use of</a> · <a href="/daily/2026/11/23#item-it_e8e87a9f43a7c849">CVE-2026-134056 - Out-of</a> · <a href="/daily/2026/11/24#item-it_8b2386a6c3d6349d">CVE-2026-134068 - Stack-</a> · <a href="/daily/2026/11/24#item-it_75b8948bf7953964">CVE-2026-135414 - Server</a> · <a href="/daily/2026/11/24#item-it_7b7c6a656f70996f">CVE-2026-134066 - Query </a> · <a href="/daily/2026/11/23#item-it_a98019ea7f57437d">CVE-2026-134624 N-able N</a></p></div><div class="llm-theme"><h3>AI与应用工具安全</h3><ul class="plain-list"><li>MONAI Label路径遍历可让未认证远程攻击者在指定数据存储目录外写入任意文件。</li><li>Amazon ECS MCP Server面向AI代理与助手，其故障排查工具存在敏感数据脱敏绕过。</li><li>Spring AI、IBM Engineering AI Hub、Junie及n8n均有安全公告，需逐项核对受影响版本。</li></ul><p class="meta">相关：<a href="/daily/2026/11/23#item-it_a034760c3480b4ca">CVE-2026-133968 Project </a> · <a href="/daily/2026/11/24#item-it_8374e644b4878ed4">CVE-2026-135614 - Sensit</a> · <a href="/daily/2026/11/23#item-it_8c71c43d236bf6e5">Spring security advisory</a> · <a href="/daily/2026/11/23#item-it_020a9b4cd07cc3d2">IBM security advisory (A</a> · <a href="/daily/2026/11/23#item-it_2ae6a9922352f664">JetBrains security advis</a> · <a href="/daily/2026/11/24#item-it_bcf27fbea181d24e">n8n security advisory (A</a></p></div><div class="llm-theme"><h3>基础组件影响下游产品</h3><ul class="plain-list"><li>OpenJDK与PHP漏洞均可能导致远程代码执行，上游已宣布提供修复；Cisco通报相关产品影响。</li><li>ClamAV漏洞可绕过文件及扫描时间限制，造成拒绝服务并中断扫描，Cisco产品亦受影响。</li><li>Node.js与Brotli漏洞也涉及Cisco产品；Node.js已宣布修复22.x、24.x及26.x分支漏洞。</li></ul><p class="meta">相关：<a href="/daily/2026/11/23#item-it_17dae6ba112c0aa4">Vulnerability in Oracle </a> · <a href="/daily/2026/11/24#item-it_6f7b58848e752ae6">Vulnerability in PHP Aff</a> · <a href="/daily/2026/11/24#item-it_332131ce508d3ffa">ClamAV Vulnerabilities A</a> · <a href="/daily/2026/11/24#item-it_035a01db72b8ac1e">Vulnerabilities in Node.</a></p></div><div class="llm-theme"><h3>工控与网络设备风险</h3><ul class="plain-list"><li>Danfoss AK-SM 800A涉及路径遍历、输入验证及认证缺陷，风险包括系统文件读取、远程命令执行和敏感信息泄露。</li><li>Codesys Visualization 4.11.0.0之前版本受漏洞影响，需核对控制系统中的部署版本。</li><li>Juniper Session Smart的Conductor与Router存在OS命令注入，远程攻击者可能执行任意命令。</li></ul><p class="meta">相关：<a href="/daily/2026/11/25#item-it_1db5a90885668bf1">CVE-2023-25914 Danfoss D</a> · <a href="/daily/2026/11/25#item-it_2bec852e2152fe7e">CVE-2023-25915 Danfoss D</a> · <a href="/daily/2026/11/25#item-it_e9ffbdf8f859191a">CVE-2025-41450 Danfoss D</a> · <a href="/daily/2026/11/24#item-it_8aadc79911806a3b">[Control systems] Codesy</a> · <a href="/daily/2026/11/25#item-it_a2fb56d987a2bd56">CVE-2026-103406 Hewlett </a></p></div></div><h3>下一期观察</h3><ul class="plain-list"><li>未认证代码执行与认证绕过漏洞是否出现利用通报。</li><li>AWS组件与MailAssure的受影响版本及修复进展。</li><li>ECS MCP脱敏绕过与MONAI路径遍历的修复验证。</li><li>OpenJDK与PHP修复在Cisco产品中的落地情况。</li><li>Danfoss与Codesys受影响资产的核查及更新进展。</li></ul><p class="meta">AI 生成 · gpt-6-astra · 2026-12-02 11:01 · 只基于本站本期数据，不构成投资建议</p></section>
 
+<section class="section" id="x-stance">
+  <h2>本周 X 立场观察（媒体 / 个人账号）</h2>
+  <p class="note">看好 / 谨慎由关键词启发式判断，不是事实裁决。事后核实默认为待观察，确认或证伪后可在周报数据中更新。</p>
+  <div class="table-wrap"><table class="table"><thead><tr>
+    <th>账号</th><th>类别</th><th>帖数</th><th>倾向</th><th>事后核实</th>
+  </tr></thead><tbody><tr><td>@halvarflake</td><td>person</td><td>3</td><td>中性</td><td>待观察</td></tr></tbody></table></div>
+</section>
 
 <section class="section"><div class="section-head"><h2>必须知道</h2></div>
 <div class="items"><article class="item-card " id="item-it_a034760c3480b4ca">
@@ -136,9 +144,9 @@
   <div class="reasons"><span class="chip">官方来源</span><span class="chip">advisories</span></div><details class="related"><summary>近 30 天相关 <span class="meta">5</span></summary><ul><li><a href="https://aws.amazon.com/security/security-bulletins/rss/2026-184-aws/">2026-11-17 CVE-2026-126816 - Path traversal and arbitrary file write in the cost report generator of aws-pricing-mcp-server</a> <span class="meta">（AWS、write）</span></li><li><a href="https://aws.amazon.com/security/security-bulletins/rss/2026-185-aws/">2026-11-17 CVE-2026-126681 - Improper restriction of intended endpoints in AWS Labs Timestream for InfluxDB MCP Server</a> <span class="meta">（AWS）</span></li><li><a href="https://aws.amazon.com/security/security-bulletins/rss/2026-186-aws/">2026-11-17 CVE-2026-130621- Time-of-check time-of-use race condition in the port selection in AWS efs-utils</a> <span class="meta">（AWS）</span></li><li><a href="https://aws.amazon.com/security/security-bulletins/rss/2026-187-aws/">2026-11-18 CVE-2026-130622 and CVE-2026-130623 - Incorrect authorization in credential loading and handling for namespace-scoped issuers in AWS Private CA Connector for Kubernetes (aws-privateca-issuer)</a> <span class="meta">（AWS）</span></li><li><a href="https://aws.amazon.com/security/security-bulletins/rss/2026-194-aws/">2026-11-20 CVE-2026-133199 - Incorrect privilege assignment on reused e-mail addresses or group names in AWS ssosync</a> <span class="meta">（AWS）</span></li></ul></details>
 </article><article class="item-card " id="item-it_17dae6ba112c0aa4">
   <div class="item-top"><span class="score s-mid" title="重要性评分">60</span><span class="meta">11月24日 04:32 · Cisco Security Advisories</span></div>
-  <h3><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nov2026-java-rce-eCa6ss9z?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerability%20in%20Oracle%20OpenJDK%20(Java4Shell)%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1" rel="noopener noreferrer" target="_blank"><span>Vulnerability in Oracle OpenJDK (Java4Shell) Affecting Cisco Products: November 2026</span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <h3><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nov2026-java-rce-eCa6ss9z?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerability%20in%20Oracle%20OpenJDK%20(Java4Shell)%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1" rel="noopener noreferrer" target="_blank"><span><span class="l-zh" data-l="zh">影响思科产品的Oracle OpenJDK漏洞</span><span class="l-orig" data-l="orig" lang="en">Vulnerability in Oracle OpenJDK (Java4Shell) Affecting Cisco Products: November 2026</span></span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
   <div class="badges"><span class="badge badge-official">官方发布</span></div>
-  <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录">On November 17, 2026, Oracle announced the availability of fixes for a vulnerability in OpenJDK that could lead to remote code execution identified by CVE-2026-114938. The vulnerability affects OpenJDK Java 17.0.6 and later on x86-64 platforms when processing Base64 encoded content. For more information, see the Oracle…</p>
+  <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录"><span class="l-zh" data-l="zh">Oracle已发布OpenJDK漏洞CVE-2026-114938的修复程序。该漏洞可能导致远程代码执行，影响x86-64平台上处理Base64编码内容的OpenJDK Java 17.0.6及更高版本。</span><span class="l-orig" data-l="orig" lang="en">On November 17, 2026, Oracle announced the availability of fixes for a vulnerability in OpenJDK that could lead to remote code execution identified by CVE-2026-114938. The vulnerability affects OpenJDK Java 17.0.6 and later on x86-64 platforms when processing Base64 encoded content. For more information, see the Oracle…</span></p>
   
   
   <div class="reasons"><span class="chip">官方来源</span><span class="chip">advisories</span></div><details class="related"><summary>近 30 天相关 <span class="meta">1</span></summary><ul><li><a href="https://www.sentinelone.com/blog/java4shell-vulnerability-in-openjdk-enables-rce-on-avx-512-cpus/">2026-11-18 Defending Against Java4Shell: Vulnerability in OpenJDK Enables RCE on AVX-512 CPUs</a> <span class="meta">（vulnerability、java4shell、openjdk）</span></li></ul></details>
@@ -189,7 +197,7 @@
   <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录">Multiple vulnerabilities in ClamAV could allow a remote attacker to bypass configured file and scan time limits and cause a denial of service (DoS) condition, interrupting scanning operations. For more information about these vulnerabilities, see the Details section of this advisory. For additional information on these…</p>
   
   
-  <div class="reasons"><span class="chip">官方来源</span><span class="chip">advisories</span></div><details class="related"><summary>近 30 天相关 <span class="meta">1</span></summary><ul><li><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nov2026-java-rce-eCa6ss9z?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerability%20in%20Oracle%20OpenJDK%20(Java4Shell)%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1">2026-11-23 Vulnerability in Oracle OpenJDK (Java4Shell) Affecting Cisco Products: November 2026</a> <span class="meta">（affecting、november、products）</span></li></ul></details>
+  <div class="reasons"><span class="chip">官方来源</span><span class="chip">advisories</span></div><details class="related"><summary>近 30 天相关 <span class="meta">1</span></summary><ul><li><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nov2026-java-rce-eCa6ss9z?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerability%20in%20Oracle%20OpenJDK%20(Java4Shell)%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1">2026-11-23 <span class="l-zh" data-l="zh">影响思科产品的Oracle OpenJDK漏洞</span><span class="l-orig" data-l="orig" lang="en">Vulnerability in Oracle OpenJDK (Java4Shell) Affecting Cisco Products: November 2026</span></a> <span class="meta">（affecting、november、products）</span></li></ul></details>
 </article><article class="item-card " id="item-it_bcf27fbea181d24e">
   <div class="item-top"><span class="score s-mid" title="重要性评分">60</span><span class="meta">11月24日 22:32 · Canadian Centre for Cyber Security · Alerts</span></div>
   <h3><a href="https://cyber.gc.ca/en/alerts-advisories/n8n-security-advisory-av26-1200" rel="noopener noreferrer" target="_blank"><span>n8n security advisory (AV26-1200)</span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
@@ -256,12 +264,12 @@
   <div class="reasons"><span class="chip">官方来源</span><span class="chip">advisories</span></div><details class="related"><summary>近 30 天相关 <span class="meta">3</span></summary><ul><li><a href="https://aws.amazon.com/security/security-bulletins/rss/2026-191-aws/">2026-11-20 CVE-2026-132607 - GCM authentication tag length downgrade in Amazon S3 Encryption Client for PHP</a> <span class="meta">（Amazon）</span></li><li><a href="https://aws.amazon.com/security/security-bulletins/rss/2026-195-aws/">2026-11-20 CVE-2026-130901 - Improper limitation of a pathname to a restricted directory in Amazon awslabs.document-loader-mcp-server</a> <span class="meta">（Amazon）</span></li><li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-134624">2026-11-23 CVE-2026-134624 N-able N-able MailAssure (SpamExperts) Server-Side Request Forgery (SSRF) Vulnerability</a> <span class="meta">（server-side、forgery、request）</span></li></ul></details>
 </article><article class="item-card " id="item-it_6f7b58848e752ae6">
   <div class="item-top"><span class="score s-mid" title="重要性评分">60</span><span class="meta">11月25日 03:47 · Cisco Security Advisories</span></div>
-  <h3><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-phpaftershell-nov-2026-kT9pL4Xe?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerability%20in%20PHP%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1" rel="noopener noreferrer" target="_blank"><span>Vulnerability in PHP Affecting Cisco Products: November 2026</span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <h3><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-phpaftershell-nov-2026-kT9pL4Xe?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerability%20in%20PHP%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1" rel="noopener noreferrer" target="_blank"><span><span class="l-zh" data-l="zh">影响思科产品的PHP漏洞</span><span class="l-orig" data-l="orig" lang="en">Vulnerability in PHP Affecting Cisco Products: November 2026</span></span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
   <div class="badges"><span class="badge badge-official">官方发布</span></div>
-  <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录">On November 19, 2026, the PHP Foundation announced the availability of security fixes that address a critical vulnerability that could lead to remote code execution. This vulnerability is identified by CVE-2026-126714. For information about this vulnerability, see the advisory GHSA-fm2m-fjf5-v3cp . This vulnerability i…</p>
+  <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录"><span class="l-zh" data-l="zh">PHP Foundation已发布修复程序，修复可能导致远程代码执行的严重漏洞CVE-2026-126714。该漏洞被称为phpAfterShell。</span><span class="l-orig" data-l="orig" lang="en">On November 19, 2026, the PHP Foundation announced the availability of security fixes that address a critical vulnerability that could lead to remote code execution. This vulnerability is identified by CVE-2026-126714. For information about this vulnerability, see the advisory GHSA-fm2m-fjf5-v3cp . This vulnerability i…</span></p>
   
   
-  <div class="reasons"><span class="chip">官方来源</span><span class="chip">advisories</span></div><details class="related"><summary>近 30 天相关 <span class="meta">1</span></summary><ul><li><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nov2026-java-rce-eCa6ss9z?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerability%20in%20Oracle%20OpenJDK%20(Java4Shell)%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1">2026-11-23 Vulnerability in Oracle OpenJDK (Java4Shell) Affecting Cisco Products: November 2026</a> <span class="meta">（vulnerability、affecting、november）</span></li></ul></details>
+  <div class="reasons"><span class="chip">官方来源</span><span class="chip">advisories</span></div><details class="related"><summary>近 30 天相关 <span class="meta">1</span></summary><ul><li><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nov2026-java-rce-eCa6ss9z?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerability%20in%20Oracle%20OpenJDK%20(Java4Shell)%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1">2026-11-23 <span class="l-zh" data-l="zh">影响思科产品的Oracle OpenJDK漏洞</span><span class="l-orig" data-l="orig" lang="en">Vulnerability in Oracle OpenJDK (Java4Shell) Affecting Cisco Products: November 2026</span></a> <span class="meta">（vulnerability、affecting、november）</span></li></ul></details>
 </article><article class="item-card " id="item-it_54da8fad28f1de83">
   <div class="item-top"><span class="score s-mid" title="重要性评分">60</span><span class="meta">11月25日 03:59 · Canadian Centre for Cyber Security · Alerts</span></div>
   <h3><a href="https://cyber.gc.ca/en/alerts-advisories/erlang-security-advisory-av26-1204" rel="noopener noreferrer" target="_blank"><span>Erlang security advisory (AV26-1204)</span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
@@ -277,7 +285,7 @@
   <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录">On October 21, 2026, Node.js announced the availability of fixes for multiple vulnerabilities across the following supported release lines: 22.x, 24.x, and 26.x. These vulnerabilities impact critical operations such as the Brotli decoder, DNS resolution, and TLS certificate validation. The vulnerabilities pose risks fo…</p>
   
   
-  <div class="reasons"><span class="chip">官方来源</span><span class="chip">advisories</span></div><details class="related"><summary>近 30 天相关 <span class="meta">1</span></summary><ul><li><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nov2026-java-rce-eCa6ss9z?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerability%20in%20Oracle%20OpenJDK%20(Java4Shell)%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1">2026-11-23 Vulnerability in Oracle OpenJDK (Java4Shell) Affecting Cisco Products: November 2026</a> <span class="meta">（affecting、products、cisco）</span></li></ul></details>
+  <div class="reasons"><span class="chip">官方来源</span><span class="chip">advisories</span></div><details class="related"><summary>近 30 天相关 <span class="meta">1</span></summary><ul><li><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nov2026-java-rce-eCa6ss9z?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerability%20in%20Oracle%20OpenJDK%20(Java4Shell)%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1">2026-11-23 <span class="l-zh" data-l="zh">影响思科产品的Oracle OpenJDK漏洞</span><span class="l-orig" data-l="orig" lang="en">Vulnerability in Oracle OpenJDK (Java4Shell) Affecting Cisco Products: November 2026</span></a> <span class="meta">（affecting、products、cisco）</span></li></ul></details>
 </article><article class="item-card " id="item-it_fb975ada5480dc8b">
   <div class="item-top"><span class="score s-mid" title="重要性评分">60</span><span class="meta">11月25日 08:00 · JVN</span></div>
   <h3><a href="https://jvn.jp/vu/JVNVU93291989/" rel="noopener noreferrer" target="_blank"><span>CISA ICS Advisory / ICS Medical Advisory（2026年11月24日）</span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
@@ -488,12 +496,12 @@
   <div class="reasons"><span class="chip">官方来源</span><span class="chip">advisories</span></div><details class="related"><summary>近 30 天相关 <span class="meta">1</span></summary><ul><li><a href="https://cyber.gc.ca/en/alerts-advisories/drupal-security-advisory-av26-1186">2026-11-24 Drupal security advisory (AV26-1186) – Update 1</a> <span class="meta">（advisory、security、drupal）</span></li></ul></details>
 </article><article class="item-card " id="item-it_32a951ce07135be6">
   <div class="item-top"><span class="score s-mid" title="重要性评分">60</span><span class="meta">11月28日 04:04 · Cisco Security Advisories</span></div>
-  <h3><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerabilities%20in%20nginx%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1" rel="noopener noreferrer" target="_blank"><span>Vulnerabilities in nginx Affecting Cisco Products: November 2026</span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <h3><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerabilities%20in%20nginx%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1" rel="noopener noreferrer" target="_blank"><span><span class="l-zh" data-l="zh">影响思科产品的nginx多个漏洞</span><span class="l-orig" data-l="orig" lang="en">Vulnerabilities in nginx Affecting Cisco Products: November 2026</span></span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
   <div class="badges"><span class="badge badge-official">官方发布</span></div>
-  <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录">On November 18, 2026, nginx announced the availability of a fix for multiple critical vulnerabilities in nginx that could lead to remote code execution. These vulnerabilities affect nginx releases 1.9.5 through 1.31.8 and is fixed in releases 1.31.9 (mainline) and 1.30.7 (stable). These vulnerabilities were identified…</p>
+  <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录"><span class="l-zh" data-l="zh">nginx多个严重漏洞可能导致远程代码执行，影响1.9.5至1.31.8版本。修复程序已在1.31.9主线版和1.30.7稳定版中发布。</span><span class="l-orig" data-l="orig" lang="en">On November 18, 2026, nginx announced the availability of a fix for multiple critical vulnerabilities in nginx that could lead to remote code execution. These vulnerabilities affect nginx releases 1.9.5 through 1.31.8 and is fixed in releases 1.31.9 (mainline) and 1.30.7 (stable). These vulnerabilities were identified…</span></p>
   
   
-  <div class="reasons"><span class="chip">官方来源</span><span class="chip">advisories</span></div><details class="related"><summary>近 30 天相关 <span class="meta">4</span></summary><ul><li><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-clamav-multi-e93M3vdA?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=ClamAV%20Vulnerabilities%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1">2026-11-24 ClamAV Vulnerabilities Affecting Cisco Products: November 2026</a> <span class="meta">（vulnerabilities、affecting、november）</span></li><li><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nov2026-java-rce-eCa6ss9z?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerability%20in%20Oracle%20OpenJDK%20(Java4Shell)%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1">2026-11-23 Vulnerability in Oracle OpenJDK (Java4Shell) Affecting Cisco Products: November 2026</a> <span class="meta">（affecting、november、products）</span></li><li><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-phpaftershell-nov-2026-kT9pL4Xe?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerability%20in%20PHP%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1">2026-11-24 Vulnerability in PHP Affecting Cisco Products: November 2026</a> <span class="meta">（affecting、november、products）</span></li><li><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-oct2026-node-js-Jj3SQ19u?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerabilities%20in%20Node.js%20and%20Brotli%20Affecting%20Cisco%20Products:%20October%202026%26vs_k=1">2026-11-24 Vulnerabilities in Node.js and Brotli Affecting Cisco Products: October 2026</a> <span class="meta">（vulnerabilities、affecting、products）</span></li></ul></details>
+  <div class="reasons"><span class="chip">官方来源</span><span class="chip">advisories</span></div><details class="related"><summary>近 30 天相关 <span class="meta">4</span></summary><ul><li><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-clamav-multi-e93M3vdA?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=ClamAV%20Vulnerabilities%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1">2026-11-24 ClamAV Vulnerabilities Affecting Cisco Products: November 2026</a> <span class="meta">（vulnerabilities、affecting、november）</span></li><li><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nov2026-java-rce-eCa6ss9z?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerability%20in%20Oracle%20OpenJDK%20(Java4Shell)%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1">2026-11-23 <span class="l-zh" data-l="zh">影响思科产品的Oracle OpenJDK漏洞</span><span class="l-orig" data-l="orig" lang="en">Vulnerability in Oracle OpenJDK (Java4Shell) Affecting Cisco Products: November 2026</span></a> <span class="meta">（affecting、november、products）</span></li><li><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-phpaftershell-nov-2026-kT9pL4Xe?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerability%20in%20PHP%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1">2026-11-24 <span class="l-zh" data-l="zh">影响思科产品的PHP漏洞</span><span class="l-orig" data-l="orig" lang="en">Vulnerability in PHP Affecting Cisco Products: November 2026</span></a> <span class="meta">（affecting、november、products）</span></li><li><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-oct2026-node-js-Jj3SQ19u?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerabilities%20in%20Node.js%20and%20Brotli%20Affecting%20Cisco%20Products:%20October%202026%26vs_k=1">2026-11-24 Vulnerabilities in Node.js and Brotli Affecting Cisco Products: October 2026</a> <span class="meta">（vulnerabilities、affecting、products）</span></li></ul></details>
 </article><article class="item-card " id="item-it_e79f99bfbdcff30d">
   <div class="item-top"><span class="score s-mid" title="重要性评分">59</span><span class="meta">11月26日 08:24 · JPCERT/CC · 統合版、JPCERT/CC · 統合版、JPCERT/CC · 統合版、JPCERT/CC · 統合版、JPCERT/CC · 統合版、JPCERT/CC · 統合版、JPCERT/CC · 統合版、JPCERT/CC · 統合版、JPCERT/CC · 統合版、JPCERT/CC · 統合版、JPCERT/CC · 統合版、JPCERT/CC · 統合版、JPCERT/CC · 統合版、JPCERT/CC · 統合版、JPCERT/CC · 統合版、JPCERT/CC · 統合版、JPCERT/CC · 統合版、JPCERT/CC · 統合版、JPCERT/CC · 統合版、JPCERT/CC · 統合版、JPCERT/CC · 統合版、JPCERT/CC · 統合版</span></div>
   <h3><a href="https://www.jpcert.or.jp/wr/2026/wr261126.html#1" rel="noopener noreferrer" target="_blank"><span>Weekly Report: 複数のPalo Alto Networks製品に脆弱性</span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
@@ -920,6 +928,14 @@
   
   
   <div class="reasons"><span class="chip">官方来源</span></div>
+</article><article class="item-card " id="item-it_037479685e404fa0">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">42</span><span class="meta">11月30日 02:15 · Microsoft Security Blog</span></div>
+  <h3><a href="https://www.microsoft.com/en-us/security/blog/2026/11/29/defending-against-artex-with-microsoft-perception/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">使用 Microsoft Perception 防御 ARTEX 攻击</span><span class="l-orig" data-l="orig" lang="en">Defending against ARTEX with Microsoft Perception</span></a></h3>
+  <div class="badges"><span class="badge badge-official">官方发布</span></div>
+  <p class="summary l-zh" data-l="zh">Microsoft Perception 可将威胁文章转化为暴露风险检查、威胁检测和按优先级排序的修复措施，以应对 ARTEX 攻击。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">ARTEX attacks at machine speed. See how Microsoft Perception turns one threat article into exposure checks, detections, and prioritized fixes. The post Defending against ARTEX with Microsoft Perception appeared first on Microsoft Security Blog .</p>
+  <p class="impact"><b>影响</b>安全团队可评估 Perception 能否用于 ARTEX 风险检查、威胁检测及修复排序，改善威胁信息到防御行动的衔接。</p>
+  
+  <div class="reasons"><span class="chip">官方来源</span></div>
 </article><article class="item-card " id="item-it_7fd61811521de727">
   <div class="item-top"><span class="score s-lo" title="重要性评分">34</span><span class="meta">11月23日 19:00 · CyberScoop</span></div>
   <h3><a href="https://cyberscoop.com/finding-software-vulnerability-with-ai-wordpress-patchstack/" rel="noopener noreferrer" target="_blank"><span>I’ve never hunted for a software vulnerability before. AI helped me find one in six hours.</span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
@@ -1168,6 +1184,14 @@
   
   
   <div class="reasons"><span class="chip">研究来源</span><span class="chip">advisories:body</span></div>
+</article><article class="item-card " id="item-it_f6d16680c26547a3">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">17</span><span class="meta">11月29日 17:21 · SANS Internet Storm Center</span></div>
+  <h3><a href="https://isc.sans.edu/diary/rss/33540" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Wireshark 4.6.10 发布</span><span class="l-orig" data-l="orig" lang="en">Wireshark 4.6.10 Released, (Sun, Nov 29th)</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  <p class="summary l-zh" data-l="zh">Wireshark 4.6.10 修复了 39 个漏洞和 14 个程序错误。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Wireshark release 4.6.10 fixes 39 vulnerabilities and 14 bugs.</p>
+  <p class="impact"><b>影响</b>使用 Wireshark 的团队宜先核实版本公告与漏洞影响范围，再结合实际使用情况安排升级。</p>
+  
+  <div class="reasons"><span class="chip">社区来源</span><span class="chip">advisories:body</span></div>
 </article></div></section>
 <section class="section"><div class="section-head"><h2>攻击与事件</h2></div>
 <div class="items"><article class="item-card " id="item-it_3077523564b045f2">
@@ -1415,6 +1439,14 @@
   <h3><a href="https://thehackernews.com/2026/11/suspected-vietnam-linked-hackers-target.html" rel="noopener noreferrer" target="_blank"><span>Suspected Vietnam-Linked Hackers Target Southeast Asia in South China Sea Espionage Campaign</span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
   <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
   <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录">A Vietnam-sponsored hacking group has been attributed to attacks targeting Southeast Asian military, government, and legislative organizations with an aim to gather intelligence on South China Sea defense and military agreements. The previously undocumented incursion set, detailed by SOCRadar, has been codenamed WeaveL…</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">incidents:body</span></div>
+</article><article class="item-card " id="item-it_5489918dd279ab90">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">23</span><span class="meta">11月30日 02:49 · CyberScoop</span></div>
+  <h3><a href="https://cyberscoop.com/cryptography-incident-review-group-ai-encryption-rumors/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">加密技术突破传闻之际，密码学家成立审查组</span><span class="l-orig" data-l="orig" lang="en">Cryptographers form review group in the midst of rumors over encryption discoveries</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  <p class="summary l-zh" data-l="zh">密码学事件审查组成立前，网上出现了有关人工智能可能在加密领域取得进展的猜测，但目前没有公开证据证实加密技术已被实际破解。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Cryptography Incident Review Group’s launch follows online speculation about possible AI advances in encryption, though no public evidence has confirmed a practical break. The post Cryptographers form review group in the midst of rumors over encryption discoveries appeared first on CyberScoop .</p>
   
   
   <div class="reasons"><span class="chip">主流媒体</span><span class="chip">incidents:body</span></div>
@@ -1864,6 +1896,14 @@
   <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
   <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录">The security startup consolidates four legacy security tools into an autonomous platform that uses context-aware AI to trace sensitive data lineage, analyze user intent, and automatically remediate threats across enterprise environments.</p>
   
+  
+  <div class="reasons"><span class="chip">主流媒体</span></div>
+</article><article class="item-card " id="item-it_edcf39dcadb172ba">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">16</span><span class="meta">11月29日 19:00 · WIRED · Security</span></div>
+  <h3><a href="https://www.wired.com/story/a-complete-guide-to-the-global-crackdown-on-meta-smart-glasses/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">全球多地限制使用 Meta 智能眼镜</span><span class="l-orig" data-l="orig" lang="en">A Complete Guide to the Global Crackdown on Meta Smart Glasses</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  <p class="summary l-zh" data-l="zh">从美国到澳大利亚，企业和其他机构正在限制使用包括 Ray-Ban Meta 眼镜在内的智能眼镜。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Don’t want some creep filming you with smart glasses? You’re not alone. From the US to Australia, businesses and other institutions are restricting the use of smart glasses like Ray-Ban Meta specs.</p>
+  <p class="impact"><b>影响</b>相关设备在企业与机构中的部署可能受限，使用团队需核实当地及所在机构的政策，并关注限制范围是否扩大。</p>
   
   <div class="reasons"><span class="chip">主流媒体</span></div>
 </article></div></section>
@@ -2396,6 +2436,22 @@
   
   
   <div class="reasons"><span class="chip">社区来源</span></div>
+</article><article class="item-card " id="item-it_9c2cc9671e448ec4">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">8</span><span class="meta">11月29日 17:23 · SANS Internet Storm Center</span></div>
+  <h3><a href="https://isc.sans.edu/diary/rss/33542" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">YARA-X 1.24.0 和 1.25.0 发布</span><span class="l-orig" data-l="orig" lang="en">YARA-X 1.24.0 &amp; YARA-X 1.25.0 Release, (Sun, Nov 29th)</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  <p class="summary l-zh" data-l="zh">YARA-X 1.24.0 带来了 8 项改进并修复了 15 个程序错误。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">YARA-X&amp;#;x26;#;39;s 1.24.0 release brings 8 improvements and 15 bugfixes.</p>
+  
+  
+  <div class="reasons"><span class="chip">社区来源</span></div>
+</article><article class="item-card " id="item-it_8754918e77039c9a">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">8</span><span class="meta">11月29日 17:24 · SANS Internet Storm Center</span></div>
+  <h3><a href="https://isc.sans.edu/diary/rss/33544" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">2026 年 SANS 假日黑客挑战赛开放</span><span class="l-orig" data-l="orig" lang="en">Holiday Hack Challenge 2026 is Now Open, (Sun, Nov 29th)</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  <p class="summary l-zh" data-l="zh">SANS 2026 假日黑客挑战赛“冰上金字塔”现已开放。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">The &quot;SANS 2026 Holiday Hack Challengeâ„¢: The Pyramid on the Ice&quot; is now open and can be found here.</p>
+  
+  
+  <div class="reasons"><span class="chip">社区来源</span></div>
 </article></div></section>
 <section class="section"><div class="section-head"><h2>安全 AI</h2></div>
 <div class="items"><article class="item-card " id="item-it_b0d72916ebeceea8">
@@ -2451,6 +2507,14 @@
 </article><article class="item-card " id="item-it_cfd99c26c6b472a0">
   <div class="item-top"><span class="score s-lo" title="重要性评分">31</span><span class="meta">11月23日 09:48 · 先知安全技术社区</span></div>
   <h3><a href="https://xz.aliyun.com/news/93435" rel="noopener noreferrer" target="_blank"><span>自部署 Ollama 流式响应包长侧信道攻击实测与缓解方案评估</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  <p class="summary">仅收录标题与链接，不存储漏洞细节或复现步骤。</p>
+  
+  
+  <div class="reasons"><span class="chip">社区来源</span><span class="chip">advisories:body</span><span class="chip">incidents</span></div>
+</article><article class="item-card " id="item-it_10a422bdad5fcd3e">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">31</span><span class="meta">11月29日 18:49 · 先知安全技术社区</span></div>
+  <h3><a href="https://xz.aliyun.com/news/93526" rel="noopener noreferrer" target="_blank"><span>大语言模型五层护栏对七种混淆攻击的拦截实测与输出审核优化</span></a></h3>
   <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
   <p class="summary">仅收录标题与链接，不存储漏洞细节或复现步骤。</p>
   
@@ -2512,6 +2576,83 @@
   
   
   <div class="reasons"><span class="chip">社区来源</span><span class="chip">advisories:body</span></div>
+</article><article class="item-card " id="item-it_60bbe629a4f1be42">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">17</span><span class="meta">11月29日 18:41 · 先知安全技术社区</span></div>
+  <h3><a href="https://xz.aliyun.com/news/93525" rel="noopener noreferrer" target="_blank"><span>GeoServer 五个 CVE 串成一条链：不用登录，从一句报错一路打到 root</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  <p class="summary">仅收录标题与链接，不存储漏洞细节或复现步骤。</p>
+  
+  
+  <div class="reasons"><span class="chip">社区来源</span><span class="chip">advisories:body</span></div>
+</article><article class="item-card " id="item-it_4f8bb7d1bcb740d7">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">17</span><span class="meta">11月30日 00:57 · 先知安全技术社区</span></div>
+  <h3><a href="https://xz.aliyun.com/news/93530" rel="noopener noreferrer" target="_blank"><span>Kerberos 拆解 之 AD 认证协议的机制、流量、利用、防御</span></a></h3>
+  <div class="badges"><span class="badge badge-rumor">单一来源传闻</span></div>
+  <p class="summary">仅收录标题与链接，不存储漏洞细节或复现步骤。</p>
+  
+  
+  <div class="reasons"><span class="chip">社区来源</span><span class="chip">advisories:body</span></div>
+</article></div></section>
+<section class="section"><div class="section-head"><h2>X 动态</h2></div>
+<div class="items"><article class="item-card " id="item-it_d0fab941c1b5be07">
+  <div class="item-top"><span class="score s-mid" title="重要性评分">53</span><span class="meta">11月29日 09:32 · X @CrowdStrike</span></div>
+  <h3><a href="https://x.com/CrowdStrike/status/2126851800967897113" rel="noopener noreferrer" target="_blank"><span><span class="l-zh" data-l="zh">包揽卡塔尔站前排发车位！🏎️
+
+@GeorgeRussell63 拿下杆位，Kimi Antonelli 紧随其后，位列P2。
+
+一切就绪，准备迎接正赛。🏁 https://t.co/8ig09PKZxa</span><span class="l-orig" data-l="orig" lang="en">Front row lockout in Qatar! 🏎️ @GeorgeRussell63 delivers pole position, with Kimi Antonelli right behind in P2. Locked in and ready for race day. 🏁 https://t.co/8ig09PKZxa</span></span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <div class="badges"><span class="badge badge-official">官方发布</span><span class="badge badge-multi">X 热度 1</span></div>
+  
+  
+  
+  <div class="reasons"><span class="chip">官方来源</span><span class="chip">模型或评测</span><span class="chip">跟踪实验室的官方账号发布</span></div>
+</article><article class="item-card " id="item-it_843d68d2a709409a">
+  <div class="item-top"><span class="score s-mid" title="重要性评分">53</span><span class="meta">11月30日 02:24 · X @CrowdStrike</span></div>
+  <h3><a href="https://x.com/CrowdStrike/status/2127106505937715235" rel="noopener noreferrer" target="_blank"><span><span class="l-zh" data-l="zh">包揽冠亚军 👏
+
+Kimi Antonelli夺得胜利，@GeorgeRussell63 在卡塔尔站拿下P2。
+
+任务完成。 https://t.co/wZ0TJm1bgL</span><span class="l-orig" data-l="orig" lang="en">DOUBLE PODIUM LOCKOUT 👏 Kimi Antonelli takes the victory with @GeorgeRussell63 securing P2 in Qatar. Mission accomplished. https://t.co/wZ0TJm1bgL</span></span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <div class="badges"><span class="badge badge-official">官方发布</span><span class="badge badge-multi">X 热度 1</span></div>
+  
+  
+  
+  <div class="reasons"><span class="chip">官方来源</span><span class="chip">模型或评测</span><span class="chip">跟踪实验室的官方账号发布</span></div>
+</article><article class="item-card " id="item-it_b271bd593931163c">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">46</span><span class="meta">11月29日 13:59 · X @kaspersky</span></div>
+  <h3><a href="https://x.com/kaspersky/status/2126919024734880229" rel="noopener noreferrer" target="_blank"><span>The #CyberMonday deals are real. 🚩Not every shop or sign-up is, though. 6 red flags to check before you pay. Any of them? Walk away. Which one have you actually seen? https://t.co/</span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <div class="badges"><span class="badge badge-official">官方发布</span><span class="badge badge-multi">X 热度 2</span></div>
+  <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录"><span class="l-zh" data-l="zh">#CyberMonday 的优惠是真实的。
+🚩但并非每家商店或每个注册页面都是真的。
+付款前要留意的6个危险信号。只要出现其中任何一个，就赶紧离开。
+你实际遇到过哪一种？ https://t.co/EysLNa8nlg</span><span class="l-orig" data-l="orig" lang="en">The #CyberMonday deals are real. 🚩Not every shop or sign-up is, though. 6 red flags to check before you pay. Any of them? Walk away. Which one have you actually seen? https://t.co/EysLNa8nlg</span></p>
+  
+  
+  <div class="reasons"><span class="chip">官方来源</span><span class="chip">跟踪实验室的官方账号发布</span></div>
+</article><article class="item-card " id="item-it_aedb1fd9c0fdca21">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">43</span><span class="meta">11月29日 14:33 · X @CertiK</span></div>
+  <h3><a href="https://x.com/CertiK/status/2126927560068018591" rel="noopener noreferrer" target="_blank"><span>For institutions entering digital asset markets, trust must be backed by evidence: secure infrastructure, verifiable controls and continuous risk assessment. Join our Chief Busine</span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <div class="badges"><span class="badge badge-official">官方发布</span><span class="badge badge-multi">X 热度 1</span></div>
+  <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录"><span class="l-zh" data-l="zh">对于进入数字资产市场的机构而言，信任必须有证据支撑：安全的基础设施、可验证的控制措施以及持续的风险评估。
+
+12月3–4日，欢迎在阿布扎比的 @proofoftalk 活动上与我们的首席商务官Jason Jiang相聚。
+
+我们在那里见！ https://t.co/f88wghvMKp</span><span class="l-orig" data-l="orig" lang="en">For institutions entering digital asset markets, trust must be backed by evidence: secure infrastructure, verifiable controls and continuous risk assessment. Join our Chief Business Officer, Jason Jiang, at @proofoftalk in Abu Dhabi on December 3–4. See you there! https://t.co/f88wghvMKp</span></p>
+  
+  
+  <div class="reasons"><span class="chip">官方来源</span><span class="chip">跟踪实验室的官方账号发布</span></div>
+</article><article class="item-card " id="item-it_681e7b227834cd12">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">43</span><span class="meta">11月29日 15:15 · X @Bugcrowd</span></div>
+  <h3><a href="https://x.com/Bugcrowd/status/2126938032418775494" rel="noopener noreferrer" target="_blank"><span><span class="l-zh" data-l="zh">这个黑客秘诀可能会帮你找到第一个P1漏洞。😏
+
+剧透：它也可能帮你找到第一个RCE漏洞。
+
+来快速看一下：👇 https://t.co/BoQT3asxeA</span><span class="l-orig" data-l="orig" lang="en">This hacking secret may lead to your first P1. 😏 Spoiler: This may also lead to your first RCE. Here's a quick watch: 👇 https://t.co/BoQT3asxeA</span></span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <div class="badges"><span class="badge badge-official">官方发布</span><span class="badge badge-multi">X 热度 1</span></div>
+  
+  
+  
+  <div class="reasons"><span class="chip">官方来源</span><span class="chip">跟踪实验室的官方账号发布</span></div>
 </article></div></section>
 <section class="section"><div class="section-head"><h2>待跟踪</h2></div>
 <div class="items"><article class="item-card " id="item-it_3ee3c7671e7ec7ed">

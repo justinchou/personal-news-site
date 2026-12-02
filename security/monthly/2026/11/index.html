@@ -26,18 +26,28 @@
 <nav class="crumbs" aria-label="面包屑"><a href="/security">网络安全</a><span aria-hidden="true">›</span><a href="/security/archive">归档</a><span aria-hidden="true">›</span><span aria-current="page">月报 2026-11</span></nav>
 <p class="kicker">按月汇总</p>
 <h1>网络安全月报 · 2026-11</h1>
-<p class="lede">覆盖工作日 11月14日、11月15日、11月16日、11月17日、11月18日、11月19日、11月20日、11月21日、11月22日、11月23日、11月24日、11月25日、11月26日、11月27日、11月28日。生成于 2026年11月29日 23:07，状态：部分（窗口尚未结束或数据不完整）。</p>
+<p class="lede">覆盖工作日 11月14日、11月15日、11月16日、11月17日、11月18日、11月19日、11月20日、11月21日、11月22日、11月23日、11月24日、11月25日、11月26日、11月27日、11月28日、11月29日、11月30日。生成于 2026年12月2日 11:30，状态：完整。</p>
 <div class="stats">
-<div class="stat"><b>15</b><span>已有工作日</span></div>
-<div class="stat"><b>545</b><span>去重后条目</span></div>
-<div class="stat"><b>126</b><span>必须知道</span></div>
-<div class="stat"><b>0</b><span>导入的 X 帖</span></div>
+<div class="stat"><b>17</b><span>已有工作日</span></div>
+<div class="stat"><b>653</b><span>去重后条目</span></div>
+<div class="stat"><b>137</b><span>必须知道</span></div>
+<div class="stat"><b>52</b><span>导入的 X 帖</span></div>
 </div>
 <p class='note'>月报按工作日日期所在的日历月汇总，不是按窗口结束时刻另切一月。</p>
 <p class='note'>若当月尚未结束，或本月还没有完整的每日档案，状态记为 partial。</p>
-
-<nav class="date-nav"><span>2026-11</span></nav>
+<section class="section llm-block" id="synthesis"><div class="section-head"><h2>本月综述（AI）</h2><span class="meta">11月安全综述：Java修复与AI工具链风险</span></div><p>本期条目集中于11月16—18日。Oracle与OpenJDK发布Java4Shell修复，Cloudflare推出相关WAF规则；AI/MCP工具链暴露文件读写、端点限制和代码执行风险。REDCap、Axis等业务系统及云基础工具亦有漏洞，另有覆盖开发平台、Chrome、Zyxel产品与工控领域的安全通告。所给材料未提供在野利用证据，不宜将漏洞披露等同于实际攻击。</p><div class="llm-themes"><div class="llm-theme"><h3>Java4Shell修复响应</h3><ul class="plain-list"><li>CVE-2026-114938为OpenJDK Base64解码器内存破坏漏洞，特定条件下可致未认证远程代码执行。</li><li>Oracle与OpenJDK项目于11月17日发布修复；多份预警聚焦同一漏洞。</li><li>Cloudflare为付费套餐发布6条相关WAF托管规则。</li></ul><p class="meta">相关：<a href="/daily/2026/11/18#item-it_15ae4d954f32446e">AL26-029 - Critical vuln</a></p></div><div class="llm-theme"><h3>AI与MCP组件边界漏洞</h3><ul class="plain-list"><li>DJL 0.7.0至0.38.0版的模型归档元数据未校验资源位置，可能导致任意本地文件读取。</li><li>AWS Pricing MCP服务器的成本报告工具存在路径穿越与任意文件写入漏洞。</li><li>AWS Labs Timestream for InfluxDB MCP服务器的连接配置对目标端点限制不当。</li><li>LiteLLM存在未受保护的替代通道，远程攻击者可能通过字节码改写执行任意代码。</li></ul><p class="meta">相关：<a href="/daily/2026/11/16#item-it_c3106ae9c566e601">CVE-2026-129266 - Arbitr</a> · <a href="/daily/2026/11/17#item-it_e04d75ded1ee2e1c">CVE-2026-126816 - Path t</a> · <a href="/daily/2026/11/17#item-it_6da397f169e28e19">CVE-2026-126681 - Improp</a></p></div><div class="llm-theme"><h3>业务系统代码执行风险</h3><ul class="plain-list"><li>REDCap代码注入漏洞可能允许未认证攻击者在服务器执行任意代码。</li><li>Apache Axis存在不安全反射漏洞，未认证远程攻击者可通过特制SOAP故障消息执行任意代码。</li><li>Puppet Enterprise报告处理存在不可信数据反序列化漏洞，持CA签发代理证书的客户端可利用。</li><li>Synology漏洞涉及BeeStation OS系统插件守护进程，输出编码或转义不当可能导致远程代码执行。</li></ul><p class="meta">相关：<a href="/daily/2026/11/18#item-it_13e10eb3ed381c45">CVE-2026-90817 Vanderbil</a> · <a href="/daily/2026/11/17#item-it_1e52a2ed1ed0ab62">CVE-2026-115731 Perforce</a></p></div><div class="llm-theme"><h3>云工具的授权与时序漏洞</h3><ul class="plain-list"><li>aws-privateca-issuer存在凭据加载及命名空间级签发者处理方面的授权错误。</li><li>AWS efs-utils本地端口选择存在检查与使用之间的竞争条件（TOCTOU）。</li></ul><p class="meta">相关：<a href="/daily/2026/11/17#item-it_468a8a420ed485d3">CVE-2026-130621- Time-of</a></p></div><div class="llm-theme"><h3>多平台与工控安全通告</h3><ul class="plain-list"><li>GitLab通告列出19.3.9、19.4.8、19.5.6之前版本；GitHub企业服务器亦有通告。</li><li>Chrome桌面稳定版、Zyxel产品及Oracle多项产品均有安全通告。</li><li>CODESYS通告涉及Automation Server Connector 1.40.0.0之前版本。</li><li>CISA发布工业控制系统及医疗领域安全通告。</li></ul><p class="meta">相关：<a href="/daily/2026/11/17#item-it_dad7b1f5861c48ab">GitLab security advisory</a> · <a href="/daily/2026/11/17#item-it_1acacb7015601dc4">Zyxel security advisory </a> · <a href="/daily/2026/11/17#item-it_5a872e3c9486a5f3">[Control systems] CODESY</a></p></div></div><h3>下一期观察</h3><ul class="plain-list"><li>Java4Shell补丁部署与相关WAF规则更新</li><li>REDCap、Axis等漏洞的修复及利用证据</li><li>DJL、LiteLLM及MCP组件的修复版本</li><li>云组件授权与竞争条件漏洞的修复进展</li><li>开发平台及工控产品的受影响范围与更新</li></ul><p class="meta">AI 生成 · gpt-6-astra · 2026-12-02 11:28 · 只基于本站本期数据，不构成投资建议</p></section>
+<nav class="date-nav"><span>2026-11</span><a href="/security/monthly/2026/12">2026-12 →</a></nav>
 <h2>必须知道</h2><ul>
+<li><a href="https://x.com/OpenZeppelin/status/2127457529819242757" rel="noopener noreferrer" target="_blank"><span>This month in The Onchain Brief, November edition: • OpenZeppelin Contracts passes $40 trillion in value transferred • The multi-signature architecture behind Monument&#x27;s tokenized</span></a><div class='meta'>11月30日 · 重要性 83</div></li>
+<li><a href="https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog" rel="noopener noreferrer" target="_blank"><span>CISA Adds Two Known Exploited Vulnerabilities to Catalog</span></a><div class='meta'>11月30日 · 重要性 80</div></li>
+<li><a href="https://x.com/trailofbits/status/2127434592030494904" rel="noopener noreferrer" target="_blank"><span>RT @computerality: while i was eating turkey, catching up with family, and learning lean over thanksgiving, astra was busy using trailmark on optimizing recent lean proofs. had som</span></a><div class='meta'>11月30日 · 重要性 80</div></li>
+<li><a href="https://aws.amazon.com/security/security-bulletins/rss/2026-204-aws/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">CVE-2026-137930：Strands Agents Tools密钥泄露漏洞</span><span class="l-orig" data-l="orig" lang="en">CVE-2026-137930 - Improper removal of sensitive information on redirect in Strands Agents Tools</span></a><div class='meta'>11月30日 · 重要性 80</div></li>
+<li><a href="https://cyber.gc.ca/en/alerts-advisories/dell-security-advisory-av26-1213" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Dell安全通报（AV26-1213）</span><span class="l-orig" data-l="orig" lang="en">Dell security advisory (AV26-1213)</span></a><div class='meta'>11月30日 · 重要性 78</div></li>
+<li><a href="https://cyber.gc.ca/en/alerts-advisories/control-systems-abb-security-advisory-av26-1215" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">ABB控制系统安全通报（AV26-1215）</span><span class="l-orig" data-l="orig" lang="en">[Control systems] ABB security advisory (AV26-1215)</span></a><div class='meta'>11月30日 · 重要性 78</div></li>
+<li><a href="https://blog.github.com/security/vulnerability-research/private-vulnerability-reporting-is-reshaping-open-source-security-on-github/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">私密漏洞报告正重塑GitHub开源安全</span><span class="l-orig" data-l="orig" lang="en">Private vulnerability reporting is reshaping open source security on GitHub</span></a><div class='meta'>11月30日 · 重要性 78</div></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-125160" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">CVE-2026-125160：TYPO3 CMS信息泄露漏洞</span><span class="l-orig" data-l="orig" lang="en">CVE-2026-125160 TYPO3 TYPO3 CMS Information Disclosure Vulnerability</span></a><div class='meta'>11月30日 · 重要性 72</div></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-61500" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">CVE-2026-61500：Rejetto HFS伪随机数漏洞</span><span class="l-orig" data-l="orig" lang="en">CVE-2026-61500 Rejetto Rejetto HTTP File Server (HFS) Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) Vulnerability</span></a><div class='meta'>11月30日 · 重要性 72</div></li>
+<li><a href="https://x.com/SlowMist_Team/status/2127344348396429526" rel="noopener noreferrer" target="_blank"><span>AI-driven attacks are accelerating, putting critical #Web3 assets such as hot wallets, private keys, and signing systems at greater risk. When attackers get an AI edge, defenders</span></a><div class='meta'>11月30日 · 重要性 72</div></li>
 <li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-90817" rel="noopener noreferrer" target="_blank"><span>CVE-2026-90817 Vanderbilt University Vanderbilt University Research Electronic Data Capture (REDCap) Code Injection Vulnerability</span></a><div class='meta'>11月18日 · 重要性 68</div></li>
 <li><a href="https://aws.amazon.com/security/security-bulletins/rss/2026-183-aws/" rel="noopener noreferrer" target="_blank"><span>CVE-2026-129266 - Arbitrary local file read via unvalidated resource location in model archive metadata in Deep Java Library</span></a><div class='meta'>11月16日 · 重要性 60</div></li>
 <li><a href="https://aws.amazon.com/security/security-bulletins/rss/2026-184-aws/" rel="noopener noreferrer" target="_blank"><span>CVE-2026-126816 - Path traversal and arbitrary file write in the cost report generator of aws-pricing-mcp-server</span></a><div class='meta'>11月17日 · 重要性 60</div></li>
@@ -48,106 +58,113 @@
 <li><a href="https://cyber.gc.ca/en/alerts-advisories/control-systems-codesys-security-advisory-av26-1169" rel="noopener noreferrer" target="_blank"><span>[Control systems] CODESYS security advisory (AV26-1169)</span></a><div class='meta'>11月17日 · 重要性 60</div></li>
 <li><a href="https://aws.amazon.com/security/security-bulletins/rss/2026-186-aws/" rel="noopener noreferrer" target="_blank"><span>CVE-2026-130621- Time-of-check time-of-use race condition in the port selection in AWS efs-utils</span></a><div class='meta'>11月17日 · 重要性 60</div></li>
 <li><a href="https://cyber.gc.ca/en/alerts-advisories/al26-029-critical-vulnerability-impacting-oracle-java-cve-2026-114938" rel="noopener noreferrer" target="_blank"><span>AL26-029 - Critical vulnerability impacting Oracle Java - CVE-2026-114938</span></a><div class='meta'>11月18日 · 重要性 60</div></li>
-<li><a href="https://jvn.jp/vu/JVNVU99888632/" rel="noopener noreferrer" target="_blank"><span>CISA ICS Advisory / ICS Medical Advisory（2026年11月17日）</span></a><div class='meta'>11月18日 · 重要性 60</div></li>
-<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2024-10441" rel="noopener noreferrer" target="_blank"><span>CVE-2024-10441 Synology Synology DiskStation Manager (DSM) Improper Encoding or Escaping of Output Vulnerability</span></a><div class='meta'>11月18日 · 重要性 60</div></li>
-<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-40217" rel="noopener noreferrer" target="_blank"><span>CVE-2026-40217 BerriAI BerriAI LiteLLM Unprotected Alternate Channel Vulnerability</span></a><div class='meta'>11月18日 · 重要性 60</div></li>
-<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-90436" rel="noopener noreferrer" target="_blank"><span>CVE-2026-90436 Apache Apache Axis Unsafe Reflection Vulnerability</span></a><div class='meta'>11月18日 · 重要性 60</div></li>
-<li><a href="https://www.jpcert.or.jp/newsflash/2026111801.html" rel="noopener noreferrer" target="_blank"><span>お知らせ：CyberNewsFlash「OpenJDKにおけるリモートコード実行につながる脆弱性（CVE-2026-114938）について」</span></a><div class='meta'>11月18日 · 重要性 60</div></li>
-<li><a href="https://cert.europa.eu/publications/security-advisories/2026-021/" rel="noopener noreferrer" target="_blank"><span>2026-021: High Severity Vulnerability in Java SE and OpenJDK</span></a><div class='meta'>11月18日 · 重要性 60</div></li>
-<li><a href="https://cyber.gc.ca/en/alerts-advisories/oracle-corporation-security-advisory-av26-1170" rel="noopener noreferrer" target="_blank"><span>Oracle Corporation security advisory (AV26-1170)</span></a><div class='meta'>11月18日 · 重要性 60</div></li>
-<li><a href="https://cyber.gc.ca/en/alerts-advisories/google-security-advisory-av26-1171" rel="noopener noreferrer" target="_blank"><span>Google security advisory (AV26-1171)</span></a><div class='meta'>11月18日 · 重要性 60</div></li>
-<li><a href="https://cyber.gc.ca/en/alerts-advisories/github-security-advisory-av26-1172" rel="noopener noreferrer" target="_blank"><span>GitHub security advisory (AV26-1172)</span></a><div class='meta'>11月18日 · 重要性 60</div></li>
-<li><a href="https://blog.cloudflare.com/java4shell-waf-protection/" rel="noopener noreferrer" target="_blank"><span>How Cloudflare WAF helps protect against Java4Shell (CVE-2026-114938)</span></a><div class='meta'>11月18日 · 重要性 60</div></li>
 </ul>
 <h2>本月高频实体</h2><div class='reasons'>
-<span class='chip'>Microsoft 17</span>
-<span class='chip'>AWS 9</span>
+<span class='chip'>CVE 87</span>
+<span class='chip'>Microsoft 18</span>
+<span class='chip'>Malware 14</span>
+<span class='chip'>AWS 11</span>
+<span class='chip'>Data Breach 9</span>
 <span class='chip'>Google 8</span>
+<span class='chip'>Ransomware 7</span>
 <span class='chip'>NVIDIA 6</span>
 <span class='chip'>Amazon 6</span>
+<span class='chip'>Zero-Day 6</span>
+<span class='chip'>Phishing 5</span>
+<span class='chip'>Remote Code Execution 5</span>
+<span class='chip'>SOC 5</span>
+<span class='chip'>Path Traversal 4</span>
 <span class='chip'>Grok 4</span>
+<span class='chip'>WAF 4</span>
+<span class='chip'>Authentication Bypass 4</span>
+<span class='chip'>Encryption 4</span>
 <span class='chip'>OpenAI 4</span>
-<span class='chip'>Claude 2</span>
-<span class='chip'>Apple 2</span>
-<span class='chip'>IBM 2</span>
-<span class='chip'>Cursor 1</span>
-<span class='chip'>Claude Code 1</span>
-<span class='chip'>Qwen 1</span>
-<span class='chip'>Meta 1</span>
-<span class='chip'>OpenRouter 1</span>
+<span class='chip'>Threat Intelligence 3</span>
 </div>
 <h2>板块分布</h2><div class='panel'>
-<div class="change-row"><div><strong>必须知道</strong> · 126</div><div class="bar"><i style="width:92.0%"></i></div><div></div></div>
-<div class="change-row"><div><strong>漏洞与补丁</strong> · 112</div><div class="bar"><i style="width:81.8%"></i></div><div></div></div>
-<div class="change-row"><div><strong>攻击与事件</strong> · 137</div><div class="bar"><i style="width:100.0%"></i></div><div></div></div>
-<div class="change-row"><div><strong>泄露与勒索</strong> · 56</div><div class="bar"><i style="width:40.9%"></i></div><div></div></div>
-<div class="change-row"><div><strong>供应链</strong> · 9</div><div class="bar"><i style="width:6.6%"></i></div><div></div></div>
-<div class="change-row"><div><strong>云与身份</strong> · 5</div><div class="bar"><i style="width:3.6%"></i></div><div></div></div>
-<div class="change-row"><div><strong>区块链</strong> · 8</div><div class="bar"><i style="width:5.8%"></i></div><div></div></div>
+<div class="change-row"><div><strong>必须知道</strong> · 134</div><div class="bar"><i style="width:84.3%"></i></div><div></div></div>
+<div class="change-row"><div><strong>漏洞与补丁</strong> · 127</div><div class="bar"><i style="width:79.9%"></i></div><div></div></div>
+<div class="change-row"><div><strong>攻击与事件</strong> · 159</div><div class="bar"><i style="width:100.0%"></i></div><div></div></div>
+<div class="change-row"><div><strong>泄露与勒索</strong> · 67</div><div class="bar"><i style="width:42.1%"></i></div><div></div></div>
+<div class="change-row"><div><strong>供应链</strong> · 10</div><div class="bar"><i style="width:6.3%"></i></div><div></div></div>
+<div class="change-row"><div><strong>云与身份</strong> · 5</div><div class="bar"><i style="width:3.1%"></i></div><div></div></div>
+<div class="change-row"><div><strong>区块链</strong> · 9</div><div class="bar"><i style="width:5.7%"></i></div><div></div></div>
 <div class="change-row"><div><strong>法规合规</strong> · 1</div><div class="bar"><i style="width:2.0%"></i></div><div></div></div>
-<div class="change-row"><div><strong>研究与工具</strong> · 44</div><div class="bar"><i style="width:32.1%"></i></div><div></div></div>
-<div class="change-row"><div><strong>安全 AI</strong> · 3</div><div class="bar"><i style="width:2.2%"></i></div><div></div></div>
-<div class="change-row"><div><strong>中文社区</strong> · 41</div><div class="bar"><i style="width:29.9%"></i></div><div></div></div>
-<div class="change-row"><div><strong>待跟踪</strong> · 3</div><div class="bar"><i style="width:2.2%"></i></div><div></div></div>
+<div class="change-row"><div><strong>研究与工具</strong> · 50</div><div class="bar"><i style="width:31.4%"></i></div><div></div></div>
+<div class="change-row"><div><strong>安全 AI</strong> · 3</div><div class="bar"><i style="width:2.0%"></i></div><div></div></div>
+<div class="change-row"><div><strong>中文社区</strong> · 50</div><div class="bar"><i style="width:31.4%"></i></div><div></div></div>
+<div class="change-row"><div><strong>X 动态</strong> · 35</div><div class="bar"><i style="width:22.0%"></i></div><div></div></div>
+<div class="change-row"><div><strong>待跟踪</strong> · 3</div><div class="bar"><i style="width:2.0%"></i></div><div></div></div>
 </div>
 <h2>来源覆盖</h2><div class='table-wrap'><table class='table'><thead><tr><th>来源</th><th>成功天数</th><th>失败天数</th></tr></thead><tbody>
-<tr><td>CISA · All Advisories</td><td>0</td><td>15</td></tr>
-<tr><td>CISA · Cybersecurity Advisories</td><td>0</td><td>15</td></tr>
-<tr><td>CISA News</td><td>0</td><td>15</td></tr>
-<tr><td>Ars Technica · Security</td><td>15</td><td>0</td></tr>
-<tr><td>AWS Security Bulletins</td><td>15</td><td>0</td></tr>
-<tr><td>BleepingComputer</td><td>15</td><td>0</td></tr>
-<tr><td>CERT-EU · Security Advisories</td><td>15</td><td>0</td></tr>
-<tr><td>CERT-FR (ANSSI)</td><td>15</td><td>0</td></tr>
-<tr><td>CERT/CC Vulnerability Notes</td><td>15</td><td>0</td></tr>
-<tr><td>Check Point Research</td><td>15</td><td>0</td></tr>
-<tr><td>Cisco Security Advisories</td><td>15</td><td>0</td></tr>
-<tr><td>Cisco Talos Blog</td><td>15</td><td>0</td></tr>
-<tr><td>Citizen Lab</td><td>15</td><td>0</td></tr>
-<tr><td>Cloudflare Blog · Security</td><td>15</td><td>0</td></tr>
-<tr><td>CrowdStrike Blog</td><td>15</td><td>0</td></tr>
-<tr><td>CyberScoop</td><td>15</td><td>0</td></tr>
-<tr><td>Dark Reading</td><td>15</td><td>0</td></tr>
-<tr><td>DataBreaches.net</td><td>15</td><td>0</td></tr>
-<tr><td>ESET WeLiveSecurity</td><td>15</td><td>0</td></tr>
-<tr><td>GitHub Security Blog</td><td>15</td><td>0</td></tr>
-<tr><td>Google Security Blog</td><td>15</td><td>0</td></tr>
-<tr><td>Google Cloud Threat Intelligence</td><td>15</td><td>0</td></tr>
-<tr><td>Halborn Blog</td><td>15</td><td>0</td></tr>
-<tr><td>Have I Been Pwned · Latest breaches</td><td>15</td><td>0</td></tr>
-<tr><td>Immunefi Blog</td><td>15</td><td>0</td></tr>
-<tr><td>JPCERT/CC · 統合版</td><td>15</td><td>0</td></tr>
-<tr><td>JPCERT/CC · English alerts</td><td>15</td><td>0</td></tr>
-<tr><td>JVN</td><td>15</td><td>0</td></tr>
-<tr><td>Krebs on Security</td><td>15</td><td>0</td></tr>
-<tr><td>Least Authority Blog</td><td>15</td><td>0</td></tr>
-<tr><td>Microsoft Security Blog</td><td>15</td><td>0</td></tr>
-<tr><td>NCSC UK · News</td><td>15</td><td>0</td></tr>
-<tr><td>NCSC UK · Reports</td><td>15</td><td>0</td></tr>
-<tr><td>Google Project Zero</td><td>15</td><td>0</td></tr>
-<tr><td>Rapid7 Blog</td><td>15</td><td>0</td></tr>
-<tr><td>The Register · Security</td><td>15</td><td>0</td></tr>
-<tr><td>Rekt</td><td>15</td><td>0</td></tr>
-<tr><td>SANS Internet Storm Center</td><td>15</td><td>0</td></tr>
-<tr><td>Schneier on Security</td><td>15</td><td>0</td></tr>
-<tr><td>Kaspersky Securelist</td><td>15</td><td>0</td></tr>
-<tr><td>SecurityWeek</td><td>15</td><td>0</td></tr>
-<tr><td>SentinelOne Blog</td><td>15</td><td>0</td></tr>
-<tr><td>嘶吼</td><td>15</td><td>0</td></tr>
-<tr><td>SlowMist</td><td>15</td><td>0</td></tr>
-<tr><td>The Record</td><td>15</td><td>0</td></tr>
-<tr><td>The Hacker News</td><td>15</td><td>0</td></tr>
-<tr><td>Trail of Bits Blog</td><td>15</td><td>0</td></tr>
-<tr><td>Trend Micro Research</td><td>15</td><td>0</td></tr>
-<tr><td>Troy Hunt</td><td>15</td><td>0</td></tr>
-<tr><td>Palo Alto Unit 42</td><td>15</td><td>0</td></tr>
-<tr><td>WIRED · Security</td><td>15</td><td>0</td></tr>
-<tr><td>先知安全技术社区</td><td>15</td><td>0</td></tr>
-<tr><td>Zellic Blog</td><td>15</td><td>0</td></tr>
-<tr><td>Canadian Centre for Cyber Security · Alerts</td><td>14</td><td>0</td></tr>
-<tr><td>CISA Known Exploited Vulnerabilities</td><td>14</td><td>0</td></tr>
+<tr><td>CISA · All Advisories</td><td>2</td><td>15</td></tr>
+<tr><td>CISA · Cybersecurity Advisories</td><td>2</td><td>15</td></tr>
+<tr><td>CISA News</td><td>2</td><td>15</td></tr>
+<tr><td>Cisco Security Advisories</td><td>16</td><td>1</td></tr>
+<tr><td>Ars Technica · Security</td><td>17</td><td>0</td></tr>
+<tr><td>AWS Security Bulletins</td><td>17</td><td>0</td></tr>
+<tr><td>BleepingComputer</td><td>17</td><td>0</td></tr>
+<tr><td>CERT-EU · Security Advisories</td><td>17</td><td>0</td></tr>
+<tr><td>CERT-FR (ANSSI)</td><td>17</td><td>0</td></tr>
+<tr><td>CERT/CC Vulnerability Notes</td><td>17</td><td>0</td></tr>
+<tr><td>Check Point Research</td><td>17</td><td>0</td></tr>
+<tr><td>Cisco Talos Blog</td><td>17</td><td>0</td></tr>
+<tr><td>Citizen Lab</td><td>17</td><td>0</td></tr>
+<tr><td>Cloudflare Blog · Security</td><td>17</td><td>0</td></tr>
+<tr><td>CrowdStrike Blog</td><td>17</td><td>0</td></tr>
+<tr><td>CyberScoop</td><td>17</td><td>0</td></tr>
+<tr><td>Dark Reading</td><td>17</td><td>0</td></tr>
+<tr><td>DataBreaches.net</td><td>17</td><td>0</td></tr>
+<tr><td>ESET WeLiveSecurity</td><td>17</td><td>0</td></tr>
+<tr><td>GitHub Security Blog</td><td>17</td><td>0</td></tr>
+<tr><td>Google Security Blog</td><td>17</td><td>0</td></tr>
+<tr><td>Google Cloud Threat Intelligence</td><td>17</td><td>0</td></tr>
+<tr><td>Halborn Blog</td><td>17</td><td>0</td></tr>
+<tr><td>Have I Been Pwned · Latest breaches</td><td>17</td><td>0</td></tr>
+<tr><td>Immunefi Blog</td><td>17</td><td>0</td></tr>
+<tr><td>JPCERT/CC · 統合版</td><td>17</td><td>0</td></tr>
+<tr><td>JPCERT/CC · English alerts</td><td>17</td><td>0</td></tr>
+<tr><td>JVN</td><td>17</td><td>0</td></tr>
+<tr><td>Krebs on Security</td><td>17</td><td>0</td></tr>
+<tr><td>Least Authority Blog</td><td>17</td><td>0</td></tr>
+<tr><td>Microsoft Security Blog</td><td>17</td><td>0</td></tr>
+<tr><td>NCSC UK · News</td><td>17</td><td>0</td></tr>
+<tr><td>NCSC UK · Reports</td><td>17</td><td>0</td></tr>
+<tr><td>Google Project Zero</td><td>17</td><td>0</td></tr>
+<tr><td>Rapid7 Blog</td><td>17</td><td>0</td></tr>
+<tr><td>The Register · Security</td><td>17</td><td>0</td></tr>
+<tr><td>Rekt</td><td>17</td><td>0</td></tr>
+<tr><td>SANS Internet Storm Center</td><td>17</td><td>0</td></tr>
+<tr><td>Schneier on Security</td><td>17</td><td>0</td></tr>
+<tr><td>Kaspersky Securelist</td><td>17</td><td>0</td></tr>
+<tr><td>SecurityWeek</td><td>17</td><td>0</td></tr>
+<tr><td>SentinelOne Blog</td><td>17</td><td>0</td></tr>
+<tr><td>嘶吼</td><td>17</td><td>0</td></tr>
+<tr><td>SlowMist</td><td>17</td><td>0</td></tr>
+<tr><td>The Record</td><td>17</td><td>0</td></tr>
+<tr><td>The Hacker News</td><td>17</td><td>0</td></tr>
+<tr><td>Trail of Bits Blog</td><td>17</td><td>0</td></tr>
+<tr><td>Trend Micro Research</td><td>17</td><td>0</td></tr>
+<tr><td>Troy Hunt</td><td>17</td><td>0</td></tr>
+<tr><td>Palo Alto Unit 42</td><td>17</td><td>0</td></tr>
+<tr><td>WIRED · Security</td><td>17</td><td>0</td></tr>
+<tr><td>先知安全技术社区</td><td>17</td><td>0</td></tr>
+<tr><td>Zellic Blog</td><td>17</td><td>0</td></tr>
+<tr><td>Canadian Centre for Cyber Security · Alerts</td><td>16</td><td>0</td></tr>
+<tr><td>CISA Known Exploited Vulnerabilities</td><td>16</td><td>0</td></tr>
 </tbody></table></div>
 <h2>重要性最高的条目</h2><ul>
+<li><a href="https://x.com/OpenZeppelin/status/2127457529819242757" rel="noopener noreferrer" target="_blank"><span>This month in The Onchain Brief, November edition: • OpenZeppelin Contracts passes $40 trillion in value transferred • The multi-signature architecture behind Monument&#x27;s tokenized</span></a><div class='meta'>11月30日 · 重要性 83</div></li>
+<li><a href="https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog" rel="noopener noreferrer" target="_blank"><span>CISA Adds Two Known Exploited Vulnerabilities to Catalog</span></a><div class='meta'>11月30日 · 重要性 80</div></li>
+<li><a href="https://x.com/trailofbits/status/2127434592030494904" rel="noopener noreferrer" target="_blank"><span>RT @computerality: while i was eating turkey, catching up with family, and learning lean over thanksgiving, astra was busy using trailmark on optimizing recent lean proofs. had som</span></a><div class='meta'>11月30日 · 重要性 80</div></li>
+<li><a href="https://aws.amazon.com/security/security-bulletins/rss/2026-204-aws/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">CVE-2026-137930：Strands Agents Tools密钥泄露漏洞</span><span class="l-orig" data-l="orig" lang="en">CVE-2026-137930 - Improper removal of sensitive information on redirect in Strands Agents Tools</span></a><div class='meta'>11月30日 · 重要性 80</div></li>
+<li><a href="https://cyber.gc.ca/en/alerts-advisories/dell-security-advisory-av26-1213" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Dell安全通报（AV26-1213）</span><span class="l-orig" data-l="orig" lang="en">Dell security advisory (AV26-1213)</span></a><div class='meta'>11月30日 · 重要性 78</div></li>
+<li><a href="https://cyber.gc.ca/en/alerts-advisories/control-systems-abb-security-advisory-av26-1215" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">ABB控制系统安全通报（AV26-1215）</span><span class="l-orig" data-l="orig" lang="en">[Control systems] ABB security advisory (AV26-1215)</span></a><div class='meta'>11月30日 · 重要性 78</div></li>
+<li><a href="https://blog.github.com/security/vulnerability-research/private-vulnerability-reporting-is-reshaping-open-source-security-on-github/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">私密漏洞报告正重塑GitHub开源安全</span><span class="l-orig" data-l="orig" lang="en">Private vulnerability reporting is reshaping open source security on GitHub</span></a><div class='meta'>11月30日 · 重要性 78</div></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-125160" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">CVE-2026-125160：TYPO3 CMS信息泄露漏洞</span><span class="l-orig" data-l="orig" lang="en">CVE-2026-125160 TYPO3 TYPO3 CMS Information Disclosure Vulnerability</span></a><div class='meta'>11月30日 · 重要性 72</div></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-61500" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">CVE-2026-61500：Rejetto HFS伪随机数漏洞</span><span class="l-orig" data-l="orig" lang="en">CVE-2026-61500 Rejetto Rejetto HTTP File Server (HFS) Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) Vulnerability</span></a><div class='meta'>11月30日 · 重要性 72</div></li>
+<li><a href="https://x.com/SlowMist_Team/status/2127344348396429526" rel="noopener noreferrer" target="_blank"><span>AI-driven attacks are accelerating, putting critical #Web3 assets such as hot wallets, private keys, and signing systems at greater risk. When attackers get an AI edge, defenders</span></a><div class='meta'>11月30日 · 重要性 72</div></li>
+<li><a href="https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">防范恶意使用智能体攻击框架</span><span class="l-orig" data-l="orig" lang="en">Defending Against Malicious Use of Agentic Offensive Frameworks</span></a><div class='meta'>11月30日 · 重要性 69</div></li>
 <li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-90817" rel="noopener noreferrer" target="_blank"><span>CVE-2026-90817 Vanderbilt University Vanderbilt University Research Electronic Data Capture (REDCap) Code Injection Vulnerability</span></a><div class='meta'>11月18日 · 重要性 68</div></li>
 <li><a href="https://aws.amazon.com/security/security-bulletins/rss/2026-183-aws/" rel="noopener noreferrer" target="_blank"><span>CVE-2026-129266 - Arbitrary local file read via unvalidated resource location in model archive metadata in Deep Java Library</span></a><div class='meta'>11月16日 · 重要性 60</div></li>
 <li><a href="https://aws.amazon.com/security/security-bulletins/rss/2026-184-aws/" rel="noopener noreferrer" target="_blank"><span>CVE-2026-126816 - Path traversal and arbitrary file write in the cost report generator of aws-pricing-mcp-server</span></a><div class='meta'>11月17日 · 重要性 60</div></li>
@@ -157,17 +174,6 @@
 <li><a href="https://cyber.gc.ca/en/alerts-advisories/gitlab-security-advisory-av26-1168" rel="noopener noreferrer" target="_blank"><span>GitLab security advisory (AV26-1168)</span></a><div class='meta'>11月17日 · 重要性 60</div></li>
 <li><a href="https://cyber.gc.ca/en/alerts-advisories/control-systems-codesys-security-advisory-av26-1169" rel="noopener noreferrer" target="_blank"><span>[Control systems] CODESYS security advisory (AV26-1169)</span></a><div class='meta'>11月17日 · 重要性 60</div></li>
 <li><a href="https://aws.amazon.com/security/security-bulletins/rss/2026-186-aws/" rel="noopener noreferrer" target="_blank"><span>CVE-2026-130621- Time-of-check time-of-use race condition in the port selection in AWS efs-utils</span></a><div class='meta'>11月17日 · 重要性 60</div></li>
-<li><a href="https://aws.amazon.com/security/security-bulletins/rss/2026-187-aws/" rel="noopener noreferrer" target="_blank"><span>CVE-2026-130622 and CVE-2026-130623 - Incorrect authorization in credential loading and handling for namespace-scoped issuers in AWS Private CA Connector for Kubernetes (aws-privateca-issuer)</span></a><div class='meta'>11月18日 · 重要性 60</div></li>
-<li><a href="https://cyber.gc.ca/en/alerts-advisories/al26-029-critical-vulnerability-impacting-oracle-java-cve-2026-114938" rel="noopener noreferrer" target="_blank"><span>AL26-029 - Critical vulnerability impacting Oracle Java - CVE-2026-114938</span></a><div class='meta'>11月18日 · 重要性 60</div></li>
-<li><a href="https://jvn.jp/vu/JVNVU99888632/" rel="noopener noreferrer" target="_blank"><span>CISA ICS Advisory / ICS Medical Advisory（2026年11月17日）</span></a><div class='meta'>11月18日 · 重要性 60</div></li>
-<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2024-10441" rel="noopener noreferrer" target="_blank"><span>CVE-2024-10441 Synology Synology DiskStation Manager (DSM) Improper Encoding or Escaping of Output Vulnerability</span></a><div class='meta'>11月18日 · 重要性 60</div></li>
-<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-40217" rel="noopener noreferrer" target="_blank"><span>CVE-2026-40217 BerriAI BerriAI LiteLLM Unprotected Alternate Channel Vulnerability</span></a><div class='meta'>11月18日 · 重要性 60</div></li>
-<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-90436" rel="noopener noreferrer" target="_blank"><span>CVE-2026-90436 Apache Apache Axis Unsafe Reflection Vulnerability</span></a><div class='meta'>11月18日 · 重要性 60</div></li>
-<li><a href="https://www.jpcert.or.jp/newsflash/2026111801.html" rel="noopener noreferrer" target="_blank"><span>お知らせ：CyberNewsFlash「OpenJDKにおけるリモートコード実行につながる脆弱性（CVE-2026-114938）について」</span></a><div class='meta'>11月18日 · 重要性 60</div></li>
-<li><a href="https://cert.europa.eu/publications/security-advisories/2026-021/" rel="noopener noreferrer" target="_blank"><span>2026-021: High Severity Vulnerability in Java SE and OpenJDK</span></a><div class='meta'>11月18日 · 重要性 60</div></li>
-<li><a href="https://cyber.gc.ca/en/alerts-advisories/oracle-corporation-security-advisory-av26-1170" rel="noopener noreferrer" target="_blank"><span>Oracle Corporation security advisory (AV26-1170)</span></a><div class='meta'>11月18日 · 重要性 60</div></li>
-<li><a href="https://cyber.gc.ca/en/alerts-advisories/google-security-advisory-av26-1171" rel="noopener noreferrer" target="_blank"><span>Google security advisory (AV26-1171)</span></a><div class='meta'>11月18日 · 重要性 60</div></li>
-<li><a href="https://cyber.gc.ca/en/alerts-advisories/github-security-advisory-av26-1172" rel="noopener noreferrer" target="_blank"><span>GitHub security advisory (AV26-1172)</span></a><div class='meta'>11月18日 · 重要性 60</div></li>
 </ul>
   </div></main>
   <footer class="footer"><div class="footer-inner">
