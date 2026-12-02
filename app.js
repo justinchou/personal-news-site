@@ -413,7 +413,7 @@
       for (let k = 0; k <= 4; k++) { const v = lo + (hi - lo) * k / 4; g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${fmt(v)}</text>`; }
       const y0 = new Date(t0).getFullYear(), y1 = new Date(t1).getFullYear(), step = Math.max(1, Math.ceil((y1 - y0 + 1) / 8));
       for (let yr = y0 + 1; yr <= y1; yr += step) { const t = new Date(yr, 0, 1).getTime(); g += `<text x="${x(t)}" y="${H - 8}" text-anchor="middle">${yr}</text><line class="vx" x1="${x(t)}" x2="${x(t)}" y1="${T}" y2="${H - B}"/>`; }
-      const zero = !isLog && lo < 0 && hi > 0 ? `<line class="zero" x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}"/>` : "";
+      const zero = lo < 0 && hi > 0 ? `<line class="zero" x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}"/>` : "";
       const paths = lines.map((l) => `<path fill="none" stroke-width="1.8" stroke="${COLORS[l.n % COLORS.length]}" d="${l.p.map((p, i) => (i ? "L" : "M") + x(p[0].getTime()).toFixed(1) + "," + y(p[1]).toFixed(1)).join("")}"/>`).join("");
       box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}"><g class="grid">${g}</g>${zero}${paths}<g class="hover" visibility="hidden"><line class="hx" y1="${T}" y2="${H - B}"/><text class="ht" y="${T + 12}"></text></g><rect class="hit" x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/></svg>`;
       const svg = box.querySelector("svg"), hov = svg.querySelector(".hover"), hit = svg.querySelector(".hit");
@@ -669,7 +669,13 @@
         let tag = el.nextElementSibling && el.nextElementSibling.classList.contains("live-tag") ? el.nextElementSibling : null;
         if (!tag) { tag = document.createElement("small"); tag.className = "live-tag"; el.after(tag); }
         tag.textContent = hm(q.quote_time);
-        tag.title = `${L("行情时间", "Quote time")} ${hm(q.quote_time)} ${bjLabel()} · ${srcInfo(q).name} · ${L("延迟", "delay")}: ${srcInfo(q).delay}`;
+        if (el.dataset.liveRole === "last") {
+          tag.textContent = `${hm(q.quote_time)} ${L("盘中/夜盘最新", "intraday / overnight")}`;
+          tag.title = L("腾讯行情最新价，含夜盘、盘前、盘后；数据源未区分官方收盘。官方收盘见同行「官方收盘」。21:00–24:00 美东的成交属于下一交易日，1 日涨跌以数据源前收为准。",
+            "Tencent last quote, including overnight, pre-market and after-hours; the source does not flag the official close. Official close is shown on the same row. 21:00–24:00 ET trades belong to the next session; the 1-day change uses the source previous close.");
+        } else {
+          tag.title = `${L("行情时间", "Quote time")} ${hm(q.quote_time)} ${bjLabel()} · ${srcInfo(q).name} · ${L("延迟", "delay")}: ${srcInfo(q).delay}`;
+        }
       } else if (f === "pct" && q.change_pct != null) {
         el.innerHTML = ""; const s = document.createElement("span");
         s.className = q.change_pct > 0 ? "is-up" : (q.change_pct < 0 ? "is-down" : "");
