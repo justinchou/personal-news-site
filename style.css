@@ -1184,6 +1184,11 @@ html[data-lang-mode="orig"] .lang-btn .li-orig { display: block; }
 .live-group { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem; font-size: .92rem; }
 .live-group b { min-width: 6.5em; }
 .live-src { display: block; font-weight: 400; font-size: .72rem; margin-top: .2rem; line-height: 1.35; }
+.wl-px { display: inline-flex; flex-direction: column; align-items: flex-end; gap: .12rem; line-height: 1.25; }
+.wl-official { display: block; font-variant-numeric: tabular-nums; }
+.wl-official > .meta { display: inline; margin-left: .35em; font-size: .72em; font-weight: 400; }
+#notes { margin: 0 0 .85rem; }
+#notes > summary { font-size: .86rem; }
 
 /* ===== round 17: compact macro home, watchlist market separators, calendar subscribe ===== */
 .btn { display: inline-flex; align-items: center; gap: .3rem; padding: .32rem .7rem; border-radius: 999px; border: 1px solid var(--line-2); background: var(--card-2); color: var(--ink); font: inherit; font-size: .82rem; text-decoration: none; cursor: pointer; white-space: nowrap; }
