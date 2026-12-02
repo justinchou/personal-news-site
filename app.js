@@ -814,8 +814,390 @@ document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("clic
   selC.addEventListener("change", load);
   selS.addEventListener("change", render);
   chk.addEventListener("change", render);
+  window.dvGotoBacktest = (mkt, code, start) => {
+    if (mkt) selM.value = mkt;
+    fillCodes();
+    if (code && [...selC.options].some((o) => o.value === code)) selC.value = code;
+    const after = () => {
+      if (start && [...selS.options].some((o) => o.value === String(start))) selS.value = String(start);
+      render();
+    };
+    const prev = load;
+    const k = `${selM.value}-${selC.value.replace(/\./g, "_")}`;
+    out.innerHTML = '<p class="meta">加载中…</p>';
+    const go = (d) => { cache[k] || (cache[k] = d); cur = d; const years = Object.keys(d.pre).sort(); const keep = String(start || selS.value); selS.innerHTML = years.map((y) => `<option value="${y}">${y}</option>`).join(""); selS.value = years.includes(keep) ? keep : (years[Math.max(0, years.length - 11)] || years[0]); render(); };
+    if (cache[k]) { go(cache[k]); }
+    else fetch(`${box.dataset.base}${k}.json`).then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((d) => { cache[k] = d; go(d); }).catch(() => { out.innerHTML = '<p class="meta">回测数据加载失败。</p>'; });
+    const target = document.getElementById("backtest");
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
   fillCodes();
   load();
+})();
+
+
+// ===== dividend year-panel track: heatmap, filters, detail, path =====
+(() => {
+  const root = document.querySelector("[data-div-track]");
+  if (!root) return;
+  const MK = { cn: "A 股", hk: "港股", us: "美股" };
+  const BEN = { cn: "一年期定存基准", hk: "12 个月 HIBOR", us: "1 年期美债" };
+  const FLAG = {
+    special: "特别股息?", extra: "多派一次", cut: "当年削减",
+    cut_next: "次年削减", crash: "股价大跌", payout: "派息率>100%", anomaly: "异常>40%"
+  };
+  const pct = (x, d = 2, s = false) => (x == null ? "—" : `${s && x > 0 ? "+" : ""}${(x * 100).toFixed(d)}%`);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const num = (x, d = 1) => (x == null || Number.isNaN(x) ? "—" : Number(x).toFixed(d));
+
+  const shell = () => {
+    root.innerHTML = `
+      <div class="dv-path" data-tr="path"></div>
+      <div class="dv-track-ctl">
+        <div class="tabs" role="tablist" data-tr="tabs"></div>
+        <label>搜索 <input type="search" data-tr="q" placeholder="名称或代码" autocomplete="off"></label>
+        <label>排序
+          <select data-tr="sort">
+            <option value="n_top10">上榜次数</option>
+            <option value="max_streak">连续上榜年数</option>
+            <option value="after3y">上榜后 3 年平均股息率</option>
+            <option value="after3r">上榜后 3 年平均排名</option>
+            <option value="beat_ratio">跑赢基准年份比例</option>
+            <option value="yield_sd">股息率稳定性（标准差低→高）</option>
+            <option value="last_full_yield">最新完整年股息率</option>
+            <option value="name">名称</option>
+          </select>
+        </label>
+        <label>至少上榜 <input type="number" data-tr="minTop" min="1" step="1" value="1"></label>
+        <label>至少连续 <input type="number" data-tr="minStreak" min="1" step="1" value="1"></label>
+        <label>颜色
+          <select data-tr="color">
+            <option value="yield">股息率</option>
+            <option value="excess">税后相对基准</option>
+          </select>
+        </label>
+        <label>陷阱
+          <select data-tr="trap">
+            <option value="all">全部</option>
+            <option value="has">只看曾有特别股息或价格陷阱</option>
+            <option value="clean">排除曾有特别股息或价格陷阱</option>
+          </select>
+        </label>
+      </div>
+      <div class="dv-track-legend" data-tr="legend"></div>
+      <div class="dv-hm-wrap" tabindex="0" data-tr="hm"></div>
+      <p class="meta" data-tr="count"></p>
+      <div class="dv-detail" data-tr="detail" hidden><p class="meta">点一行或一个年份格子，查看该公司全部年份，并可跳到下方回测。</p></div>
+    `;
+  };
+
+  const afterOf = (s, h, key) => {
+    const a = (s.after || {})[String(h)];
+    return a ? a[key] : null;
+  };
+  const sortVal = (s, key) => {
+    if (key === "after3y") return afterOf(s, 3, "yield");
+    if (key === "after3r") return afterOf(s, 3, "rank");
+    if (key === "name") return (s.name || s.code || "").toLowerCase();
+    return s[key];
+  };
+  const hasTrap = (s) => (s.traps || []).some((f) => f === "special" || f === "crash" || f === "cut" || f === "payout");
+
+  const filterSort = (stocks, st) => {
+    const q = st.q.trim().toLowerCase();
+    let list = stocks.filter((s) => {
+      if (s.n_top10 < st.minTop) return false;
+      if (s.max_streak < st.minStreak) return false;
+      if (st.trap === "has" && !hasTrap(s)) return false;
+      if (st.trap === "clean" && hasTrap(s)) return false;
+      if (q && !(`${s.name} ${s.code}`.toLowerCase().includes(q))) return false;
+      return true;
+    });
+    const key = st.sort;
+    const dir = key === "yield_sd" || key === "after3r" || key === "name" ? 1 : -1;
+    list.sort((a, b) => {
+      const av = sortVal(a, key), bv = sortVal(b, key);
+      if (av == null && bv == null) return a.code.localeCompare(b.code);
+      if (av == null) return 1;
+      if (bv == null) return -1;
+      if (typeof av === "string") return dir * av.localeCompare(bv, "zh") || a.code.localeCompare(b.code);
+      return dir * (av - bv) || a.code.localeCompare(b.code);
+    });
+    return list;
+  };
+
+  const cellColor = (rec, bench, mode) => {
+    if (!rec || rec.yield == null) return { cls: "dv-miss", p: 0, label: "—" };
+    if (mode === "excess") {
+      if (bench == null || rec.yield_at == null) return { cls: "dv-zero", p: 0, label: "—" };
+      const ex = rec.yield_at - bench;
+      const p = Math.min(100, Math.round(Math.abs(ex) / 0.08 * 100));
+      if (Math.abs(ex) < 1e-8) return { cls: "dv-zero", p: 0, label: "0" };
+      return { cls: ex > 0 ? "dv-ex-pos" : "dv-ex-neg", p, label: rec.in_top10 ? String(rec.rank) : "" };
+    }
+    if (rec.yield === 0) return { cls: "dv-zero", p: 0, label: "0" };
+    const p = Math.min(100, Math.round(rec.yield / 0.12 * 100));
+    return { cls: "dv-y" + (rec.in_top10 ? " dv-top" : ""), p, label: rec.in_top10 ? String(rec.rank) : "" };
+  };
+
+  const dots = (flags) => {
+    const keep = ["special", "extra", "cut", "cut_next", "crash", "payout"];
+    const fs = (flags || []).filter((f) => keep.includes(f));
+    if (!fs.length) return "";
+    return `<span class="dv-dots">${fs.map((f) => `<i class="dv-dot ${f}" title="${esc(FLAG[f] || f)}"></i>`).join("")}</span>`;
+  };
+
+  const tip = (y, rec, bench, mode) => {
+    if (!rec) return `${y}：无价格，无法计算`;
+    const bits = [`${y} 年股息率 ${pct(rec.yield, 2)}`];
+    if (rec.rank != null) bits.push(`排名第 ${rec.rank} / ${rec.n}`);
+    else if ((rec.flags || []).includes("anomaly")) bits.push("未入排名（股息率 > 40%）");
+    bits.push(`税后 ${pct(rec.yield_at, 2)}`);
+    if (bench != null) bits.push(`基准 ${pct(bench, 2)}，超额 ${pct(rec.yield_at - bench, 2, true)}`);
+    if (rec.beats === true) bits.push("跑赢基准");
+    if (rec.beats === false) bits.push("未跑赢基准");
+    if (rec.partial) bits.push("未满一年");
+    const fl = (rec.flags || []).map((f) => FLAG[f] || f);
+    if (fl.length) bits.push(fl.join("、"));
+    return bits.join(" · ");
+  };
+
+  const lineChart = (series, opts) => {
+    const W = 640, H = 200, padL = 44, padR = 10, padT = 18, padB = 22;
+    const xs = series[0].pts.map((p) => p[0]);
+    if (xs.length < 2 && !(xs.length === 1)) return '<p class="meta">样本不足，无法画出路径。</p>';
+    const ys = series.flatMap((s) => s.pts.map((p) => p[1])).filter((v) => v != null);
+    if (!ys.length) return '<p class="meta">没有可画的数据。</p>';
+    let lo = Math.min(...ys), hi = Math.max(...ys);
+    if (lo === hi) { lo -= 1; hi += 1; }
+    if (opts.pad) { const g = (hi - lo) * 0.08 || 1; lo -= g; hi += g; }
+    if (opts.invert) { const t = lo; lo = hi; hi = t; }
+    const x0 = xs[0], x1 = xs[xs.length - 1] || x0 + 1;
+    const X = (x) => padL + ((x - x0) / Math.max(1, x1 - x0)) * (W - padL - padR);
+    const Y = (v) => padT + ((v - lo) / (hi - lo || 1)) * (H - padT - padB);
+    const path = (pts) => {
+      const ok = pts.filter((p) => p[1] != null);
+      if (ok.length < 2) return "";
+      return `<path d="${ok.map((p, i) => `${i ? "L" : "M"}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join("")}" class="${pts.cls || ""}"/>`;
+    };
+    // attach cls via object — pts is array, we pass series[i].cls
+    const paths = series.map((s) => {
+      const ok = s.pts.filter((p) => p[1] != null);
+      if (ok.length < 2) {
+        return ok.length === 1 ? `<circle cx="${X(ok[0][0]).toFixed(1)}" cy="${Y(ok[0][1]).toFixed(1)}" r="3" class="${s.cls}"/>` : "";
+      }
+      return `<path d="${ok.map((p, i) => `${i ? "L" : "M"}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join("")}" class="${s.cls}"/>`;
+    }).join("");
+    const zero = (opts.zero != null && lo !== hi && ((lo <= opts.zero && opts.zero <= hi) || (hi <= opts.zero && opts.zero <= lo)))
+      ? `<path d="M${padL},${Y(opts.zero).toFixed(1)} H${W - padR}" class="dv-zero-line"/>` : "";
+    const ns = opts.counts || [];
+    const nMarks = ns.map((c) => c && c.n ? `<text x="${X(c.x).toFixed(1)}" y="${H - 6}" text-anchor="middle" class="dv-ax">${c.n}</text>` : "").join("");
+    const yLabel = (v) => (opts.yfmt ? opts.yfmt(v) : String(v));
+    return `<svg class="dv-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opts.label || "")}">`
+      + zero + paths
+      + `<text x="${padL}" y="12" class="dv-ax">${esc(opts.label || "")}</text>`
+      + `<text x="${padL - 4}" y="${(Y(hi) + 4).toFixed(0)}" text-anchor="end" class="dv-ax">${esc(yLabel(hi))}</text>`
+      + `<text x="${padL - 4}" y="${(Y(lo) + 4).toFixed(0)}" text-anchor="end" class="dv-ax">${esc(yLabel(lo))}</text>`
+      + `<text x="${padL}" y="${H - 6}" class="dv-ax">${x0}</text>`
+      + `<text x="${W - padR}" y="${H - 6}" text-anchor="end" class="dv-ax">${x1}</text>`
+      + nMarks
+      + `</svg>`;
+  };
+
+  const pathData = (stocks, md) => {
+    const left = (window.__dvPath && window.__dvPath.left) || 5;
+    const right = (window.__dvPath && window.__dvPath.right) || 10;
+    const offsets = [];
+    for (let o = -left; o <= right; o++) offsets.push(o);
+    const yld = offsets.map((o) => ({ o, vs: [], n: 0 }));
+    const rk = offsets.map((o) => ({ o, vs: [], n: 0 }));
+    stocks.forEach((s) => {
+      if (s.first_top == null) return;
+      offsets.forEach((o, i) => {
+        const rec = s.years[String(s.first_top + o)];
+        if (!rec || rec.yield == null) return;
+        if ((rec.flags || []).includes("anomaly")) return;
+        yld[i].vs.push(rec.yield); yld[i].n++;
+        if (rec.rank != null) { rk[i].vs.push(rec.rank); rk[i].n++; }
+      });
+    });
+    const mean = (row) => row.vs.length ? row.vs.reduce((a, b) => a + b, 0) / row.vs.length : null;
+    return { offsets, yld, rk, mean, left, right };
+  };
+
+  const renderPath = (el, stocks, md) => {
+    const P = pathData(stocks, md);
+    const yPts = P.yld.map((r) => [r.o, P.mean(r)]);
+    const rPts = P.rk.map((r) => [r.o, P.mean(r)]);
+    const counts = P.yld.map((r) => ({ x: r.o, n: r.n }));
+    el.innerHTML = `<h3 class="meta" style="font-size:1rem;font-weight:600;color:inherit;margin:.2rem 0 .35rem">以上榜当年为原点的平均路径</h3>`
+      + `<p class="meta">每家公司以<b>首次进入前 10</b> 的年份为第 0 年，再对当前筛选结果里的公司取平均。只计入有股息率、且未被 &gt;40% 异常规则排除的公司-年份；横轴下方数字是该相对年份的样本数。这张图回答的是：进前 10 之后，长期股息和排名通常会怎样走。</p>`
+      + lineChart([{ pts: yPts, cls: "dv-l-mean" }], { label: "平均股息率", yfmt: (v) => pct(v, 1), pad: true, counts, zero: 0 })
+      + lineChart([{ pts: rPts, cls: "dv-l-rank" }], { label: "平均排名（越上越好）", yfmt: (v) => (v == null ? "—" : num(v, 0)), pad: true, invert: true, counts })
+      + `<p class="meta"><span class="dv-key dv-l-stock"></span>平均股息率　<span class="dv-key" style="background:#3d6fc9"></span>平均排名　当前 ${stocks.length} 家公司</p>`;
+  };
+
+  const renderLegend = (el, mode) => {
+    el.innerHTML = (mode === "excess"
+      ? `<span class="dv-leg-scale">税后 − 基准 <span class="meta">−8%</span><span class="dv-leg-bar dv-leg-ex"></span><span class="meta">+8%</span></span>`
+      : `<span class="dv-leg-scale">股息率 <span class="meta">0%</span><span class="dv-leg-bar"></span><span class="meta">12%+</span></span>`)
+      + `<span><i class="dv-leg-sw dv-leg-miss"></i>无法计算</span>`
+      + `<span><i class="dv-leg-sw dv-leg-zero"></i>股息率 0 或持平基准</span>`
+      + `<span>格子里的数字 = 当年名次（仅上榜年）</span>`
+      + `<span><i class="dv-dot special"></i>特别/多派　<i class="dv-dot cut"></i>削减/派息率　<i class="dv-dot crash"></i>股价大跌</span>`;
+  };
+
+  const renderHeat = (el, stocks, md, mode, selected) => {
+    const years = md.years || [];
+    const bench = md.bench || {};
+    const head = `<th class="dv-hm-name">公司</th>` + years.map((y) => `<th>${y}${y === md.partial_year ? "*" : ""}</th>`).join("");
+    const body = stocks.map((s) => {
+      const on = selected && selected.code === s.code ? " is-on" : "";
+      const cells = years.map((y) => {
+        const rec = s.years[String(y)];
+        const c = cellColor(rec, bench[String(y)], mode);
+        const style = (c.cls === "dv-y" || c.cls.startsWith("dv-ex")) ? ` style="--p:${c.p}%"` : "";
+        return `<td class="dv-c ${c.cls}" data-code="${esc(s.code)}" data-year="${y}" title="${esc(tip(y, rec, bench[String(y)], mode))}"${style}>`
+          + `<span class="dv-rk">${c.label || ""}</span>${dots(rec && rec.flags)}</td>`;
+      }).join("");
+      return `<tr class="${on}" data-code="${esc(s.code)}"><th scope="row">${esc(s.name)}<span class="meta">${esc(s.code)}</span></th>${cells}</tr>`;
+    }).join("");
+    el.innerHTML = `<table class="dv-hm"><thead><tr>${head}</tr></thead><tbody>${body || ""}</tbody></table>`;
+  };
+
+  const detailChart = (s, md) => {
+    const years = md.years || [];
+    const bench = md.bench || {};
+    const yld = years.map((y) => {
+      const rec = s.years[String(y)];
+      return [y, rec && rec.yield != null ? rec.yield : null];
+    });
+    const at = years.map((y) => {
+      const rec = s.years[String(y)];
+      return [y, rec && rec.yield_at != null ? rec.yield_at : null];
+    });
+    const bn = years.map((y) => [y, bench[String(y)] == null ? null : bench[String(y)]]);
+    return lineChart(
+      [{ pts: yld, cls: "dv-l-mean" }, { pts: at, cls: "dv-l-at" }, { pts: bn, cls: "dv-l-bench" }],
+      { label: "股息率 vs 基准", yfmt: (v) => pct(v, 1), pad: true }
+    ) + `<p class="meta"><span class="dv-key dv-l-stock"></span>税前股息率　<span class="dv-key" style="background:#1a7f4e"></span>税后股息率　<span class="dv-key dv-l-bench"></span>${BEN[s.mkt] || "基准"}</p>`;
+  };
+
+  const renderDetail = (el, s, md, year) => {
+    if (!s) { el.hidden = true; return; }
+    const years = md.years || [];
+    const rows = years.map((y) => {
+      const rec = s.years[String(y)];
+      const on = String(y) === String(year) ? ' class="is-on"' : "";
+      if (!rec) return `<tr${on}><td>${y}${y === md.partial_year ? "*" : ""}</td><td colspan="8" class="meta">无价格，无法计算</td></tr>`;
+      const beat = rec.beats == null ? "—" : (rec.beats ? '<span class="dv-yes">跑赢</span>' : '<span class="dv-no">未跑赢</span>');
+      const rank = rec.rank == null ? ((rec.flags || []).includes("anomaly") ? "未入排名" : "—") : (rec.in_top10 ? `第 ${rec.rank} 名` : rec.rank);
+      const flags = (rec.flags || []).map((f) => FLAG[f] || f).join("、") || "—";
+      return `<tr${on}><td>${y}${rec.partial ? "*" : ""}</td><td class="num">${pct(rec.yield)}</td><td class="num">${pct(rec.yield_at)}</td>`
+        + `<td class="num">${rank}${rec.n != null && rec.rank != null ? ` / ${rec.n}` : ""}</td>`
+        + `<td class="num">${pct(rec.price_ret, 1, true)}</td><td class="num">${rec.paid_streak} / ${rec.grow_streak}</td>`
+        + `<td>${esc(flags)}</td><td>${beat}</td></tr>`;
+    }).join("");
+    const a3 = s.after && s.after["3"];
+    const after = a3 ? `上榜后 3 年平均股息率 ${pct(a3.yield)}、平均排名 ${a3.rank ?? "—"}（${a3.n} 年）` : "上榜后 3 年尚无完整数据";
+    el.hidden = false;
+    el.innerHTML = `<div class="dv-detail-hd"><h3>${esc(s.name)}（${esc(s.code)}）</h3>`
+      + `<span class="meta">上榜 ${s.n_top10} 次 · 最长连续 ${s.max_streak} 年 · 首次 ${s.first_top ?? "—"} · 最近 ${s.last_top ?? "—"} · 跑赢基准 ${s.beat_ratio == null ? "—" : pct(s.beat_ratio, 0)}（${s.beat_n} 年）· ${after}</span>`
+      + `<button type="button" class="btn" data-tr-bt="${esc(s.mkt)}:${esc(s.code)}:${s.first_top || ""}">在回测中打开这只股票</button></div>`
+      + detailChart(s, md)
+      + `<div class="table-wrap"><table class="table dv-table"><thead><tr><th>年份</th><th class="num">股息率</th><th class="num">税后</th><th class="num">排名 / 样本</th><th class="num">当年股价</th><th class="num">连续派息/增长</th><th>风险提示</th><th>税后 vs 基准</th></tr></thead><tbody>${rows}</tbody></table></div>`
+      + `<p class="meta">* 未满一年。排名是当年全部可计算成分股中、排除股息率 &gt; 40% 之后的名次。</p>`;
+  };
+
+  const boot = (data) => {
+    window.__dvPath = data.path || { left: 5, right: 10, origin: "first_top" };
+    const mkts = ["cn", "hk", "us"].filter((k) => data.markets && data.markets[k]);
+    let mkt = mkts[0] || "cn";
+    let selected = null;
+    let selYear = null;
+    shell();
+    const q = (k) => root.querySelector(`[data-tr="${k}"]`);
+    const tabs = q("tabs");
+    tabs.innerHTML = mkts.map((k, i) => `<button type="button" data-tr-mkt="${k}" aria-selected="${i === 0 ? "true" : "false"}">${MK[k]}</button>`).join("");
+    const state = () => ({
+      q: q("q").value, sort: q("sort").value, color: q("color").value, trap: q("trap").value,
+      minTop: Math.max(1, parseInt(q("minTop").value || "1", 10) || 1),
+      minStreak: Math.max(1, parseInt(q("minStreak").value || "1", 10) || 1),
+    });
+    const stocksOf = () => {
+      const md = data.markets[mkt];
+      const list = (md.stocks || []).map((s) => Object.assign({ mkt }, s));
+      return filterSort(list, state());
+    };
+    const paint = () => {
+      const md = data.markets[mkt];
+      const list = stocksOf();
+      if (selected && !list.some((s) => s.code === selected.code)) { selected = null; selYear = null; }
+      renderLegend(q("legend"), state().color);
+      renderPath(q("path"), list, md);
+      renderHeat(q("hm"), list, md, state().color, selected);
+      q("count").textContent = `显示 ${list.length} / ${(md.stocks || []).length} 家（${MK[mkt]}）。横向滚动查看全部年份。* 为未满一年。`;
+      const cur = selected && list.find((s) => s.code === selected.code);
+      if (cur) renderDetail(q("detail"), cur, md, selYear);
+      else { q("detail").hidden = false; q("detail").innerHTML = '<p class="meta">点一行或一个年份格子，查看该公司全部年份，并可跳到下方回测。</p>'; }
+    };
+    tabs.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-tr-mkt]");
+      if (!b) return;
+      mkt = b.dataset.trMkt;
+      tabs.querySelectorAll("[data-tr-mkt]").forEach((x) => x.setAttribute("aria-selected", x === b ? "true" : "false"));
+      selected = null; selYear = null;
+      paint();
+    });
+    ["q", "sort", "color", "trap", "minTop", "minStreak"].forEach((k) => {
+      q(k).addEventListener("input", paint);
+      q(k).addEventListener("change", paint);
+    });
+    q("hm").addEventListener("click", (e) => {
+      const cell = e.target.closest("[data-code]");
+      if (!cell || !q("hm").contains(cell)) return;
+      const code = cell.dataset.code;
+      const year = cell.dataset.year || null;
+      const s = stocksOf().find((x) => x.code === code);
+      selected = s || { code };
+      selYear = year;
+      paint();
+      q("detail").scrollIntoView({ block: "nearest", behavior: "smooth" });
+    });
+    root.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-tr-bt]");
+      if (!b) return;
+      const [mk, code, start] = b.dataset.trBt.split(":");
+      if (typeof window.dvGotoBacktest === "function") window.dvGotoBacktest(mk, code, start);
+      else {
+        const box = document.querySelector("[data-div-bt]");
+        if (!box) return;
+        const selM = box.querySelector('[data-bt="mkt"]');
+        const selC = box.querySelector('[data-bt="code"]');
+        if (selM) { selM.value = mk; selM.dispatchEvent(new Event("change")); }
+        setTimeout(() => { if (selC) { selC.value = code; selC.dispatchEvent(new Event("change")); } }, 0);
+        document.getElementById("backtest")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+    paint();
+  };
+
+  const fallback = root.querySelector("[data-track-fallback]");
+  const fail = (msg) => {
+    if (fallback) {
+      const p = document.createElement("p");
+      p.className = "meta";
+      p.textContent = msg;
+      fallback.prepend(p);
+    } else {
+      root.innerHTML = `<p class="meta">${esc(msg)}</p>`;
+    }
+  };
+  const url = root.dataset.panel;
+  if (!url) { fail("未配置历年追踪数据。"); return; }
+  fetch(url).then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then(boot).catch(() => {
+    fail("历年追踪数据加载失败。下面保留各市场候选公司的摘要。");
+  });
 })();
 
 // ===== round 18/19: home mini calendar — a day's events inline (no navigation); today open by default =====

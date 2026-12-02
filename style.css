@@ -1301,6 +1301,62 @@ button.mc-d.is-sel { background: var(--accent); color: #fff; opacity: 1; } butto
 .mc-nb:hover, .mc-nb:focus-visible { color: var(--accent); }
 .dv-flag.dv-extra{background:#eef6ea;color:#2f6b1f;border-color:#c5e0b8}
 
+/* ===== dividend year-panel track ===== */
+.dv-track{margin-top:.4rem}
+.dv-track-ctl{display:flex;flex-wrap:wrap;gap:.55rem .9rem;align-items:center;margin:.2rem 0 .7rem}
+.dv-track-ctl label{display:inline-flex;gap:.35rem;align-items:center;font-size:.92rem;min-width:0}
+.dv-track-ctl select,.dv-track-ctl input[type="search"],.dv-track-ctl input[type="number"]{
+  font:inherit;padding:.25rem .4rem;border-radius:6px;border:1px solid var(--line,#ccc);
+  background:var(--card,#fff);color:inherit;max-width:100%}
+.dv-track-ctl input[type="search"]{flex:1 1 160px;min-width:10rem;max-width:18rem}
+.dv-track-ctl input[type="number"]{width:4.2rem}
+.dv-track-legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center;font-size:.82rem;color:var(--muted,#666);margin:0 0 .5rem}
+.dv-leg-scale{display:inline-flex;align-items:center;gap:.35rem}
+.dv-leg-bar{width:7rem;height:.55rem;border-radius:3px;border:1px solid var(--line,#ddd);
+  background:linear-gradient(90deg,color-mix(in srgb,#c0392b 8%,var(--card,#fff)),#c0392b)}
+.dv-leg-bar.dv-leg-ex{background:linear-gradient(90deg,#2e86c1,color-mix(in srgb,var(--card,#fff) 70%,#888),#c0392b)}
+.dv-leg-sw{display:inline-block;width:.7rem;height:.7rem;border-radius:2px;border:1px solid var(--line,#ccc);vertical-align:middle;margin-right:.2rem}
+.dv-leg-miss{background:repeating-linear-gradient(45deg,transparent,transparent 2px,var(--line,#ccc) 2px,var(--line,#ccc) 3px)}
+.dv-leg-zero{background:var(--card,#fff)}
+.dv-dot{display:inline-block;width:.42rem;height:.42rem;border-radius:50%;margin:0 1px;vertical-align:middle}
+.dv-dot.special,.dv-dot.extra{background:#c9a227}
+.dv-dot.cut,.dv-dot.cut_next,.dv-dot.payout{background:#c0392b}
+.dv-dot.crash{background:#3d6fc9}
+.dv-hm-wrap{overflow-x:auto;overflow-y:auto;max-height:min(70vh,640px);border:1px solid var(--line,#ddd);border-radius:10px;-webkit-overflow-scrolling:touch}
+.dv-hm{border-collapse:separate;border-spacing:0;font-size:.75rem;min-width:100%}
+.dv-hm th,.dv-hm td{border-right:1px solid color-mix(in srgb,var(--line,#ddd) 70%,transparent);border-bottom:1px solid color-mix(in srgb,var(--line,#ddd) 70%,transparent);text-align:center;padding:0;white-space:nowrap;vertical-align:middle}
+.dv-hm thead th{position:sticky;top:0;z-index:2;background:var(--card,#fff);font-weight:600;padding:.25rem .2rem;font-variant-numeric:tabular-nums}
+.dv-hm thead th.dv-hm-name,.dv-hm tbody th{position:sticky;left:0;z-index:3;text-align:left;background:var(--card,#fff);min-width:7.2rem;max-width:10.5rem;padding:.2rem .45rem;font-weight:600;white-space:normal;line-height:1.25}
+.dv-hm thead th.dv-hm-name{z-index:4}
+.dv-hm tbody th .meta{font-weight:400;display:block}
+.dv-hm tbody tr{cursor:pointer}
+.dv-hm tbody tr:hover th,.dv-hm tbody tr:hover td{outline:1px solid color-mix(in srgb,var(--accent,#c0392b) 45%,transparent);outline-offset:-1px}
+.dv-hm tbody tr.is-on th{box-shadow:inset 3px 0 0 var(--accent,#c0392b)}
+.dv-c{width:2.15rem;min-width:2.15rem;height:1.7rem;position:relative;font-variant-numeric:tabular-nums}
+.dv-c.dv-miss{background:repeating-linear-gradient(45deg,transparent,transparent 2px,color-mix(in srgb,var(--line,#ccc) 55%,transparent) 2px,color-mix(in srgb,var(--line,#ccc) 55%,transparent) 3px);color:var(--muted,#888)}
+.dv-c.dv-zero{background:var(--card,#fff);color:var(--muted,#888)}
+.dv-c.dv-y{background:color-mix(in srgb,#c0392b var(--p,0%),var(--card,#fff))}
+.dv-c.dv-ex-pos{background:color-mix(in srgb,#c0392b var(--p,0%),var(--card,#fff))}
+.dv-c.dv-ex-neg{background:color-mix(in srgb,#2e86c1 var(--p,0%),var(--card,#fff))}
+.dv-c.dv-top .dv-rk{font-weight:700}
+.dv-c .dv-rk{display:block;line-height:1.7rem}
+.dv-c .dv-dots{position:absolute;right:1px;bottom:1px;line-height:1;display:flex;gap:1px}
+.dv-detail{margin:.8rem 0 1rem;border:1px solid var(--line,#ddd);border-radius:10px;padding:.7rem .9rem;background:var(--card,#fff)}
+.dv-detail h3{margin:.1rem 0 .4rem;font-size:1.05rem}
+.dv-detail-hd{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:baseline;margin-bottom:.4rem}
+.dv-path{margin:0 0 1rem}
+.dv-path .dv-chart{max-height:220px}
+.dv-chart .dv-l-mean{stroke:#c0392b}
+.dv-chart .dv-l-rank{stroke:#3d6fc9}
+.dv-chart .dv-l-bench,.dv-key.dv-l-bench{stroke:#7f8c8d;stroke-dasharray:5 4;background:#7f8c8d}
+.dv-chart .dv-l-at{stroke:#1a7f4e}
+.dv-chart .dv-zero-line{stroke:var(--line,#ccc);stroke-dasharray:2 3}
+.dv-chart circle.dv-n{fill:var(--muted,#888)}
+@media (max-width: 640px){
+  .dv-hm tbody th,.dv-hm thead th.dv-hm-name{min-width:5.6rem;max-width:7.2rem;font-size:.72rem}
+  .dv-c{width:1.85rem;min-width:1.85rem}
+}
+
 /* ===== round 19: event-kind colours (home mini calendar + full calendar) =====
    purple = central banks, blue = data releases, amber = earnings; no red/green (reserved for up/down) */
 :root { --k-cb: #b18cff; --k-data: #4ea3ff; --k-earn: #f2b134; }
