@@ -2445,6 +2445,41 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
       if (years) return years + " 年";
       return months ? months + " 个月" : n + " 天";
     };
+    const ddDuration = (peak, trough) => {
+      if (!peak || !trough) return "—";
+      const n = Math.round((new Date(trough + "T00:00:00Z") - new Date(peak + "T00:00:00Z")) / 86400000);
+      if (n < 0) return "—";
+      return fmtDays(n);
+    };
+    const assignIntervalRows = (windows, maxRows) => {
+      // Greedy pack by start time into up to maxRows non-overlapping rows (time-axis).
+      const items = windows.slice().sort((a, b) => {
+        if (a.peak !== b.peak) return a.peak < b.peak ? -1 : 1;
+        const da = toT(a.trough) - toT(a.peak), db = toT(b.trough) - toT(b.peak);
+        return db - da;
+      });
+      const rows = [];
+      items.forEach((w) => {
+        let placed = false;
+        for (let r = 0; r < rows.length; r++) {
+          const conflict = rows[r].some((o) => !(w.trough < o.peak || w.peak > o.trough));
+          if (!conflict) { rows[r].push(w); w.row = r; placed = true; break; }
+        }
+        if (!placed) {
+          if (rows.length < maxRows) {
+            w.row = rows.length;
+            rows.push([w]);
+          } else {
+            // Fallback: least-loaded row (still separate hit targets; may time-overlap visually only if >maxRows)
+            let best = 0;
+            for (let r = 1; r < rows.length; r++) if (rows[r].length < rows[best].length) best = r;
+            w.row = best;
+            rows[best].push(w);
+          }
+        }
+      });
+      return { items: items, rowCount: Math.max(1, rows.length) };
+    };
     const fmtNum = (v) => {
       if (v == null || isNaN(v)) return "—";
       if (Math.abs(v) >= 1000) return v.toLocaleString("en-US", { maximumFractionDigits: 1 });
@@ -2645,7 +2680,18 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
       }
       if (!lines.length) { canvas.innerHTML = "<p class='note'>所选起始年没有可画的数据</p>"; return; }
       const all = lines.flatMap((l) => l.p).concat(tbillLine ? tbillLine.p : []);
-      const W = canvas.clientWidth || 800, H = 460, L = 56, R = 16, T = 16, B = 100;
+      const windows = [];
+      lines.forEach((l) => {
+        const dd = l.mdd;
+        if (dd && dd.depth < 0 && dd.peak && dd.trough && pointOn(l.p, dd.peak) && pointOn(l.p, dd.trough)) {
+          windows.push({ id: l.id, zh: l.zh, peak: dd.peak, trough: dd.trough, depth: dd.depth });
+        }
+      });
+      const packed = assignIntervalRows(windows, 3);
+      const rowCount = packed.rowCount;
+      // Header row above plot (labels never sit on curves). Bottom: year axis + up to 3 interval rows.
+      const W = canvas.clientWidth || 800, H = 480 + Math.max(0, rowCount - 1) * 22;
+      const L = 56, R = 16, T = 40, B = 56 + rowCount * 22;
       const isLog = !!state.isLog;
       const pos = all.filter((p) => p[1] > 0);
       if (isLog && !pos.length) { canvas.innerHTML = "<p class='note'>对数坐标需要正的净值</p>"; return; }
@@ -2657,11 +2703,11 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
       const pad = (hi - lo) * 0.06; lo -= pad; hi += pad;
       const times = all.map((p) => toT(p[0]));
       const tx0 = Math.min.apply(null, times), tx1 = Math.max(tx0 + 1, Math.max.apply(null, times));
-      const x = (t) => L + (t - tx0) / (tx1 - tx0) * (W - L - R);
+      const plotLeft = L, plotRight = W - R, plotW = plotRight - plotLeft;
+      const x = (t) => plotLeft + (t - tx0) / (tx1 - tx0) * plotW;
       const y = (v) => T + (hi - tf(v)) / (hi - lo) * (H - T - B);
-      const axisY = H - B + 14;
-      const bracketY = H - 42;
-      const chipY = H - 22;
+      const axisY = H - B + 12;
+      const intervalBaseY = H - B + 28;
       const fmtAxis = (v) => {
         const raw = isLog ? inv(v) : v;
         return Math.abs(raw) >= 1000 ? raw.toLocaleString("en-US", { maximumFractionDigits: 0 }) : raw.toFixed(0);
@@ -2669,8 +2715,8 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
       let g = "";
       for (let k = 0; k <= 4; k++) {
         const v = lo + (hi - lo) * k / 4;
-        g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(inv(v)) + '" y2="' + y(inv(v)) + '"/>'
-          + '<text x="' + (L - 6) + '" y="' + (y(inv(v)) + 4) + '" text-anchor="end">' + fmtAxis(v) + "</text>";
+        g += '<line x1="' + plotLeft + '" x2="' + plotRight + '" y1="' + y(inv(v)) + '" y2="' + y(inv(v)) + '"/>'
+          + '<text x="' + (plotLeft - 6) + '" y="' + (y(inv(v)) + 4) + '" text-anchor="end">' + fmtAxis(v) + "</text>";
       }
       const y0 = new Date(tx0).getUTCFullYear(), y1 = new Date(tx1).getUTCFullYear(), step = Math.max(1, Math.ceil((y1 - y0 + 1) / 8));
       for (let yr = y0; yr <= y1; yr += step) {
@@ -2680,39 +2726,38 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
           + '<line class="vx" x1="' + x(t) + '" x2="' + x(t) + '" y1="' + T + '" y2="' + (H - B) + '"/>';
       }
 
-      const windows = [];
-      lines.forEach((l) => {
-        const dd = l.mdd;
-        if (dd && dd.depth < 0 && dd.peak && dd.trough && pointOn(l.p, dd.peak) && pointOn(l.p, dd.trough)) {
-          windows.push({ id: l.id, zh: l.zh, peak: dd.peak, trough: dd.trough, depth: dd.depth });
-        }
-      });
-      const groups = mergeDrawdownWindows(windows, DD_MERGE_THRESHOLD);
       const focus = state.focusId;
       const focusLine = lines.find((l) => l.id === focus);
       const focusDd = focusLine && focusLine.mdd;
 
-      // Focus band (only one) + opaque amplitude label.
+      // Top header: who / max-DD% / duration — never on the curves.
+      let headerSvg = "";
+      if (focusDd && focusDd.depth < 0 && focusDd.peak && focusDd.trough) {
+        const color = COLORS[focus];
+        const who = shortName(focus, focusLine.zh);
+        const dur = ddDuration(focusDd.peak, focusDd.trough);
+        headerSvg += '<g class="bf-dd-header" data-bf-dd-header="' + focus + '">'
+          + '<rect class="bf-dd-header-bg" x="' + plotLeft + '" y="4" width="' + plotW + '" height="28" rx="4" ry="4"/>'
+          + '<circle cx="' + (plotLeft + 14) + '" cy="18" r="4" fill="' + color + '"/>'
+          + '<text class="bf-dd-header-who" data-bf-dd-who="' + focus + '" x="' + (plotLeft + 24) + '" y="22" fill="' + color + '">' + who + "</text>"
+          + '<text class="bf-dd-header-depth" data-bf-dd-depth="' + focus + '" x="' + (plotLeft + plotW * 0.42) + '" y="22">' + pct(focusDd.depth) + "</text>"
+          + '<text class="bf-dd-header-dur" data-bf-dd-dur="' + focus + '" x="' + (plotLeft + plotW * 0.68) + '" y="22">历时 ' + dur + "</text>"
+          + '<text class="bf-dd-header-hint" x="' + (plotRight - 6) + '" y="22" text-anchor="end">最大回撤</text></g>';
+      } else {
+        headerSvg += '<g class="bf-dd-header" data-bf-dd-header=""><text class="bf-dd-header-hint" x="' + (plotLeft + 8) + '" y="22">无回撤焦点</text></g>';
+      }
+
+      // Focus band only (no on-curve amplitude pill).
       let bandSvg = "";
       if (focusDd && focusDd.depth < 0 && focusDd.peak && focusDd.trough) {
         const x1 = x(toT(focusDd.peak)), x2 = x(toT(focusDd.trough));
         const left = Math.min(x1, x2), right = Math.max(x1, x2);
         const color = COLORS[focus];
         bandSvg += '<rect class="bf-dd-focus-band" data-bf-dd-focus-band="' + focus + '" x="' + left.toFixed(1) + '" y="' + T + '" width="' + Math.max(1, right - left).toFixed(1) + '" height="' + (H - T - B) + '" fill="' + color + '"/>';
-        const troughPt = pointOn(focusLine.p, focusDd.trough) || focusLine.p[focusLine.p.length - 1];
-        const lx = Math.min(W - R - 8, Math.max(L + 8, x(toT(troughPt[0]))));
-        let ly = y(troughPt[1]) - 18;
-        if (ly < T + 14) ly = y(troughPt[1]) + 22;
-        const label = shortName(focus, focusLine.zh) + " " + pct(focusDd.depth);
-        const tw = Math.max(72, label.length * 7.2);
-        bandSvg += '<g class="bf-dd-focus-label" data-bf-dd-focus-label="' + focus + '">'
-          + '<rect x="' + (lx - tw / 2).toFixed(1) + '" y="' + (ly - 11).toFixed(1) + '" width="' + tw.toFixed(1) + '" height="18" rx="3" ry="3"/>'
-          + '<text x="' + lx.toFixed(1) + '" y="' + (ly + 2).toFixed(1) + '" text-anchor="middle">' + label + "</text></g>";
       }
 
       let pathSvg = "";
       let ddSvg = "";
-      // T-bill under equity strokes
       if (tbillLine) {
         pathSvg += '<path class="bf-line bf-tbill-line" stroke="' + COLORS.tbill + '" d="' + pathD(tbillLine.p, x, y) + '"/>';
       }
@@ -2738,34 +2783,32 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
         }
       });
 
-      // Helper brackets + focus chips for merged windows
+      // Stacked per-series intervals under the chart (non-overlapping hit targets; no merged chip).
       let bracketSvg = "";
-      groups.forEach((g0, gi) => {
-        const x1 = x(toT(g0.start)), x2 = x(toT(g0.end));
+      packed.items.forEach((w) => {
+        const x1 = x(toT(w.peak)), x2 = x(toT(w.trough));
         const left = Math.min(x1, x2), right = Math.max(x1, x2);
-        const mid = (left + right) / 2;
-        const stroke = g0.members.some((m) => m.id === focus) ? COLORS[focus] : "var(--ink-3)";
-        bracketSvg += '<g class="bf-dd-bracket-group" data-bf-dd-bracket="' + gi + '">'
-          + '<line class="bf-dd-bracket" x1="' + left.toFixed(1) + '" x2="' + right.toFixed(1) + '" y1="' + bracketY + '" y2="' + bracketY + '" stroke="' + stroke + '"/>'
-          + '<line class="bf-dd-bracket" x1="' + left.toFixed(1) + '" x2="' + left.toFixed(1) + '" y1="' + (bracketY - 4) + '" y2="' + (bracketY + 4) + '" stroke="' + stroke + '"/>'
-          + '<line class="bf-dd-bracket" x1="' + right.toFixed(1) + '" x2="' + right.toFixed(1) + '" y1="' + (bracketY - 4) + '" y2="' + (bracketY + 4) + '" stroke="' + stroke + '"/>';
-        // chips
-        const chipW = Math.max(64, (right - left) / Math.max(1, g0.members.length) - 4);
-        g0.members.forEach((m, mi) => {
-          const cx = left + (mi + 0.5) * (right - left) / g0.members.length;
-          const on = m.id === focus ? " is-active" : "";
-          const label = shortName(m.id, m.zh) + " " + pct(m.depth);
-          bracketSvg += '<g class="bf-dd-chip' + on + '" data-bf-focus-target="' + m.id + '" transform="translate(' + cx.toFixed(1) + "," + chipY + ')">'
-            + '<rect x="' + (-chipW / 2).toFixed(1) + '" y="-9" width="' + chipW.toFixed(1) + '" height="16" rx="3" ry="3" fill="' + COLORS[m.id] + '"/>'
-            + '<text y="2.5" text-anchor="middle">' + label + "</text></g>";
-        });
-        bracketSvg += "</g>";
+        const row = w.row || 0;
+        const yy = intervalBaseY + row * 22;
+        const on = w.id === focus ? " is-active" : "";
+        const label = shortName(w.id, w.zh) + " " + pct(w.depth);
+        const hitW = Math.max(12, right - left);
+        bracketSvg += '<g class="bf-dd-interval' + on + '" data-bf-dd-interval="' + w.id + '" data-bf-focus-target="' + w.id + '" data-bf-dd-row="' + row + '">'
+          + '<line class="bf-dd-bracket" x1="' + left.toFixed(1) + '" x2="' + right.toFixed(1) + '" y1="' + yy + '" y2="' + yy + '" stroke="' + COLORS[w.id] + '"/>'
+          + '<line class="bf-dd-bracket" x1="' + left.toFixed(1) + '" x2="' + left.toFixed(1) + '" y1="' + (yy - 4) + '" y2="' + (yy + 4) + '" stroke="' + COLORS[w.id] + '"/>'
+          + '<line class="bf-dd-bracket" x1="' + right.toFixed(1) + '" x2="' + right.toFixed(1) + '" y1="' + (yy - 4) + '" y2="' + (yy + 4) + '" stroke="' + COLORS[w.id] + '"/>'
+          + '<rect class="bf-dd-interval-hit" data-bf-focus-target="' + w.id + '" x="' + left.toFixed(1) + '" y="' + (yy - 9) + '" width="' + hitW.toFixed(1) + '" height="18"/>'
+          + '<text class="bf-dd-interval-label" x="' + ((left + right) / 2).toFixed(1) + '" y="' + (yy + 4) + '" text-anchor="middle" fill="' + COLORS[w.id] + '">' + label + "</text>"
+          + "</g>";
       });
 
-      canvas.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" width="100%" height="' + H + '"><g class="grid">' + g + "</g>"
+      // Hit layer covers full plot width; clamp maps edge hovers onto first/last points.
+      canvas.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" width="100%" height="' + H + '">'
+        + headerSvg
+        + '<g class="grid">' + g + "</g>"
         + bandSvg + pathSvg + ddSvg + bracketSvg
         + '<g class="hover" visibility="hidden"><line y1="' + T + '" y2="' + (H - B) + '"/></g>'
-        + '<rect class="hit" x="' + L + '" y="' + T + '" width="' + (W - L - R) + '" height="' + (H - T - B) + '" fill="transparent"/></svg>';
+        + '<rect class="hit" data-bf-hit="1" x="' + (plotLeft - 6) + '" y="' + T + '" width="' + (plotW + 12) + '" height="' + (H - T - B) + '" fill="transparent"/></svg>';
 
       const svg = canvas.querySelector("svg");
       const hov = svg.querySelector(".hover");
@@ -2784,16 +2827,31 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
           draw();
         });
       });
-      const showPriceTip = (ev) => {
+      const clientToTime = (clientX) => {
         const r = svg.getBoundingClientRect();
-        const t = tx0 + ((ev.clientX - r.left) * W / r.width - L) / (W - L - R) * (tx1 - tx0);
+        // Map client X into SVG viewBox X, then into [tx0, tx1], clamped so endpoints are reachable.
+        const svgX = (clientX - r.left) * W / Math.max(1, r.width);
+        const ratio = (svgX - plotLeft) / Math.max(1e-9, plotW);
+        const clamped = Math.max(0, Math.min(1, ratio));
+        return tx0 + clamped * (tx1 - tx0);
+      };
+      const nearestPoint = (path, t) => {
+        if (!path || !path.length) return null;
+        // Explicit endpoint snap when clamped to range ends.
+        if (t <= toT(path[0][0])) return path[0];
+        if (t >= toT(path[path.length - 1][0])) return path[path.length - 1];
+        let b = path[0];
+        for (let i = 0; i < path.length; i++) {
+          const ti = toT(path[i][0]), tb = toT(b[0]);
+          if (Math.abs(ti - t) < Math.abs(tb - t)) b = path[i];
+        }
+        return b;
+      };
+      const showPriceTip = (ev) => {
+        const t = clientToTime(ev.clientX);
         const series = lines.concat(tbillLine ? [tbillLine] : []);
         const bits = series.map((l) => {
-          let b = l.p[0];
-          for (let i = 0; i < l.p.length; i++) {
-            const ti = toT(l.p[i][0]), tb = toT(b[0]);
-            if (Math.abs(ti - t) < Math.abs(tb - t)) b = l.p[i];
-          }
+          const b = nearestPoint(l.p, t);
           return { zh: l.zh, d: b[0], v: b[1], id: l.id, mdd: l.mdd };
         });
         const dateLabel = bits[0] ? bits[0].d : "";
