@@ -1680,9 +1680,16 @@ html.js #x-feed .x-fold.is-long:not(.is-open) .x-text {
 
 
 /* Buffett comparison chart */
-.bf-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.1rem;margin:.2rem 0 .7rem}
-.bf-toolbar label{display:inline-flex;align-items:center;gap:.4rem;font-size:.9rem;color:var(--ink-2)}
-.bf-toolbar select{font:inherit;padding:.25rem .5rem;border:1px solid var(--line);border-radius:6px;background:var(--card);color:inherit}
+.bf-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:.85rem 1.25rem;margin:.2rem 0 .7rem}
+.bf-year{display:flex;align-items:center;gap:.55rem;flex:1 1 220px;min-width:200px;max-width:420px}
+.bf-year label{font-size:.9rem;color:var(--ink-2);white-space:nowrap}
+.bf-year input[type=range]{flex:1;accent-color:var(--accent);height:1.4rem;cursor:pointer}
+.bf-year-value{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.05rem;color:var(--ink);min-width:3.2rem;text-align:right}
+.bf-seg{display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--card) 85%,var(--bg));gap:2px}
+.bf-seg-btn{border:0;background:transparent;color:var(--ink-2);border-radius:999px;padding:.38rem .95rem;cursor:pointer;font:inherit;font-size:.86rem;line-height:1.2;transition:background .15s,color .15s,box-shadow .15s}
+.bf-seg-btn:hover{color:var(--ink)}
+.bf-seg-btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:700;box-shadow:0 1px 2px color-mix(in srgb,var(--accent) 35%,transparent)}
+.bf-seg-btn[aria-pressed="false"]{opacity:.85}
 .bf-chart-wrap{margin:.2rem 0 .8rem}
 .bf-chart-box{position:relative;width:100%}
 .bf-chart-box svg{display:block;width:100%;height:auto;max-height:420px}
@@ -1692,6 +1699,10 @@ html.js #x-feed .x-fold.is-long:not(.is-open) .x-text {
 .bf-chart-box .zero{stroke:var(--line);stroke-dasharray:3 3}
 .bf-chart-box .hover line{stroke:var(--ink-2);stroke-dasharray:3 3;stroke-width:1}
 .bf-chart-box .hit{cursor:crosshair}
-.bf-chart-box path{fill:none;stroke-width:1.9}
+.bf-chart-box path.bf-line{fill:none;stroke-width:1.9}
+.bf-chart-box .bf-dd-band{opacity:.16}
+.bf-chart-box .bf-dd-mark{stroke-width:1.5}
+.bf-chart-box .bf-dd-label{font-size:10px;font-weight:600}
 .bf-key{display:inline-flex;align-items:center;gap:.35rem;font-size:.85rem;color:var(--ink-2)}
 .bf-key i{width:14px;height:3px;border-radius:2px;display:inline-block}
+.bf-key.bf-dd-key i{width:12px;height:12px;border-radius:2px;opacity:.35}

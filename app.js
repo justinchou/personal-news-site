@@ -2198,6 +2198,7 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
     const tip = wrap.querySelector("[data-bf-tip]") || document.querySelector("[data-bf-tip]");
     const legend = wrap.querySelector("[data-bf-legend]");
     const yearSel = document.querySelector("[data-bf-year]");
+    const yearLabel = document.querySelector("[data-bf-year-label]");
     const note = document.querySelector("[data-bf-mode-note]");
     const lateNote = document.querySelector("[data-bf-late-note]");
     const table = document.querySelector("[data-bf-metrics]");
@@ -2358,6 +2359,19 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
       if (Math.abs(v) >= 1000) return v.toLocaleString("en-US", { maximumFractionDigits: 1 });
       return v.toFixed(1);
     };
+    const pointOn = (path, date) => {
+      if (!path || !date) return null;
+      for (let i = 0; i < path.length; i++) if (path[i][0] === date) return path[i];
+      return null;
+    };
+    const setYear = (y) => {
+      state.year = +y;
+      if (yearSel) {
+        yearSel.value = String(state.year);
+        yearSel.setAttribute("aria-valuenow", String(state.year));
+      }
+      if (yearLabel) yearLabel.textContent = String(state.year);
+    };
     const renderTable = (result) => {
       if (!table) return;
       ORDER.forEach((sid) => {
@@ -2380,7 +2394,7 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
         else if (dd.depth < 0) recov = "仍在水下，自峰值已持续 " + fmtDays(dd.days_underwater);
         tr.innerHTML = "<th>" + (data.series[sid] || {}).zh + "</th><td>" + startCell + "</td>"
           + '<td class="num">' + ret + '</td><td class="num">' + ann + "</td>"
-          + '<td class="num">' + depth + "</td><td>" + span + "</td><td>" + recov + "</td>";
+          + '<td class="num">' + depth + "</td><td data-bf-dd-span=\"" + sid + "\">" + span + "</td><td>" + recov + "</td>";
       });
       const headAnn = table.querySelector("thead th:nth-child(4)");
       if (headAnn) headAnn.textContent = state.mode === "dca" ? "XIRR" : "年化 / IRR";
@@ -2413,17 +2427,19 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
         legend.innerHTML = ORDER.map((sid) => {
           const rec = data.series[sid] || {};
           return '<span class="bf-key"><i style="background:' + COLORS[sid] + '"></i>' + (rec.zh || sid) + "</span>";
-        }).join("");
+        }).join("") + '<span class="bf-key bf-dd-key"><i style="background:var(--ink-2)"></i>最大回撤段</span>';
       }
       if (!canvas) return;
       const lines = [];
       ORDER.forEach((sid) => {
         const rec = result[sid] || {};
-        if (rec.path && rec.path.length) lines.push({ id: sid, zh: (data.series[sid] || {}).zh || sid, p: rec.path });
+        if (rec.path && rec.path.length) {
+          lines.push({ id: sid, zh: (data.series[sid] || {}).zh || sid, p: rec.path, mdd: (rec.metrics || {}).mdd || null });
+        }
       });
       if (!lines.length) { canvas.innerHTML = "<p class='note'>所选起始年没有可画的数据</p>"; return; }
       const all = lines.flatMap((l) => l.p);
-      const W = canvas.clientWidth || 800, H = 380, L = 56, R = 16, T = 16, B = 30;
+      const W = canvas.clientWidth || 800, H = 400, L = 56, R = 16, T = 18, B = 36;
       const isLog = !!state.isLog;
       const pos = all.filter((p) => p[1] > 0);
       if (isLog && !pos.length) { canvas.innerHTML = "<p class='note'>对数坐标需要正的净值</p>"; return; }
@@ -2433,9 +2449,6 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
       let lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
       if (lo === hi) { lo -= 1; hi += 1; }
       const pad = (hi - lo) * 0.06; lo -= pad; hi += pad;
-      const t0 = new Date(all[0][0] + "T00:00:00Z").getTime();
-      const t1 = Math.max(t0 + 1, new Date(all[all.length - 1][0] + "T00:00:00Z").getTime());
-      // Use min/max across lines
       const times = all.map((p) => new Date(p[0] + "T00:00:00Z").getTime());
       const tx0 = Math.min.apply(null, times), tx1 = Math.max(tx0 + 1, Math.max.apply(null, times));
       const x = (t) => L + (t - tx0) / (tx1 - tx0) * (W - L - R);
@@ -2457,11 +2470,42 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
         g += '<text x="' + x(t) + '" y="' + (H - 8) + '" text-anchor="middle">' + yr + "</text>"
           + '<line class="vx" x1="' + x(t) + '" x2="' + x(t) + '" y1="' + T + '" y2="' + (H - B) + '"/>';
       }
+      // Max-drawdown bands and markers — dates must match table mdd.peak / mdd.trough.
+      let ddSvg = "";
+      const labelSlots = [];
+      lines.forEach((l, idx) => {
+        const dd = l.mdd;
+        if (!dd || !(dd.depth < 0) || !dd.peak || !dd.trough) return;
+        const peakPt = pointOn(l.p, dd.peak);
+        const troughPt = pointOn(l.p, dd.trough);
+        if (!peakPt || !troughPt) return;
+        const x1 = x(new Date(dd.peak + "T00:00:00Z").getTime());
+        const x2 = x(new Date(dd.trough + "T00:00:00Z").getTime());
+        const left = Math.min(x1, x2), right = Math.max(x1, x2);
+        const width = Math.max(1.5, right - left);
+        const color = COLORS[l.id];
+        ddSvg += '<rect class="bf-dd-band" data-bf-dd="' + l.id + '" data-bf-dd-peak="' + dd.peak + '" data-bf-dd-trough="' + dd.trough + '" data-bf-dd-depth="' + dd.depth + '"'
+          + ' x="' + left.toFixed(1) + '" y="' + T + '" width="' + width.toFixed(1) + '" height="' + (H - T - B) + '" fill="' + color + '"/>';
+        ddSvg += '<line class="bf-dd-mark" data-bf-dd-peak-line="' + l.id + '" x1="' + x1.toFixed(1) + '" x2="' + x1.toFixed(1) + '" y1="' + T + '" y2="' + (H - B) + '" stroke="' + color + '" stroke-dasharray="3 3" opacity="0.55"/>';
+        ddSvg += '<line class="bf-dd-mark" data-bf-dd-trough-line="' + l.id + '" x1="' + x2.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y1="' + T + '" y2="' + (H - B) + '" stroke="' + color + '" stroke-dasharray="3 3" opacity="0.55"/>';
+        ddSvg += '<circle data-bf-dd-peak-dot="' + l.id + '" cx="' + x1.toFixed(1) + '" cy="' + y(peakPt[1]).toFixed(1) + '" r="3.5" fill="' + color + '" stroke="#fff" stroke-width="1"/>';
+        ddSvg += '<circle data-bf-dd-trough-dot="' + l.id + '" cx="' + x2.toFixed(1) + '" cy="' + y(troughPt[1]).toFixed(1) + '" r="3.5" fill="' + color + '" stroke="#fff" stroke-width="1"/>';
+        const label = pct(dd.depth);
+        let lx = Math.min(right - 4, Math.max(left + 4, (left + right) / 2));
+        let ly = Math.min(H - B - 6, Math.max(T + 12, y(troughPt[1]) - 10 - idx * 12));
+        // Nudge away from other labels if too close horizontally.
+        labelSlots.forEach((s) => {
+          if (Math.abs(s.x - lx) < 42 && Math.abs(s.y - ly) < 12) ly = Math.min(H - B - 6, s.y + 12);
+        });
+        labelSlots.push({ x: lx, y: ly });
+        ddSvg += '<text class="bf-dd-label" data-bf-dd-label="' + l.id + '" x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" fill="' + color + '" text-anchor="middle">' + label + "</text>";
+      });
       const paths = lines.map((l) => {
         const d = l.p.map((p, i) => (i ? "L" : "M") + x(new Date(p[0] + "T00:00:00Z").getTime()).toFixed(1) + "," + y(p[1]).toFixed(1)).join("");
-        return '<path stroke="' + COLORS[l.id] + '" d="' + d + '"/>';
+        return '<path class="bf-line" stroke="' + COLORS[l.id] + '" d="' + d + '"/>';
       }).join("");
-      canvas.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" width="100%" height="' + H + '"><g class="grid">' + g + "</g>" + paths
+      canvas.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" width="100%" height="' + H + '"><g class="grid">' + g + "</g>"
+        + '<g class="bf-dd">' + ddSvg + "</g>" + paths
         + '<g class="hover" visibility="hidden"><line y1="' + T + '" y2="' + (H - B) + '"/></g>'
         + '<rect class="hit" x="' + L + '" y="' + T + '" width="' + (W - L - R) + '" height="' + (H - T - B) + '" fill="transparent"/></svg>';
       const svg = canvas.querySelector("svg");
@@ -2503,7 +2547,11 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
       });
     };
     if (yearSel) {
-      yearSel.addEventListener("change", () => { state.year = +yearSel.value; draw(); });
+      // Range slider: update immediately while dragging.
+      const onYear = () => { setYear(yearSel.value); draw(); };
+      yearSel.addEventListener("input", onYear);
+      yearSel.addEventListener("change", onYear);
+      setYear(yearSel.value || state.year);
     }
     document.querySelectorAll("[data-bf-mode]").forEach((b) => {
       b.addEventListener("click", () => {
