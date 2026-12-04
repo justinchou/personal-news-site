@@ -36,22 +36,26 @@
 <div class="section-head"><h2>总回报对比</h2>
 <span class="meta">默认起始年 1996 年（B 股上市之年）；最新官方收盘 2026-12-03</span></div>
 <div class="bf-toolbar">
-<label>起始年
-<select data-bf-year="1996"><option value="1980">1980</option><option value="1981">1981</option><option value="1982">1982</option><option value="1983">1983</option><option value="1984">1984</option><option value="1985">1985</option><option value="1986">1986</option><option value="1987">1987</option><option value="1988">1988</option><option value="1989">1989</option><option value="1990">1990</option><option value="1991">1991</option><option value="1992">1992</option><option value="1993">1993</option><option value="1994">1994</option><option value="1995">1995</option><option value="1996" selected>1996</option><option value="1997">1997</option><option value="1998">1998</option><option value="1999">1999</option><option value="2000">2000</option><option value="2001">2001</option><option value="2002">2002</option><option value="2003">2003</option><option value="2004">2004</option><option value="2005">2005</option><option value="2006">2006</option><option value="2007">2007</option><option value="2008">2008</option><option value="2009">2009</option><option value="2010">2010</option><option value="2011">2011</option><option value="2012">2012</option><option value="2013">2013</option><option value="2014">2014</option><option value="2015">2015</option><option value="2016">2016</option><option value="2017">2017</option><option value="2018">2018</option><option value="2019">2019</option><option value="2020">2020</option><option value="2021">2021</option><option value="2022">2022</option><option value="2023">2023</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option></select>
-</label>
-<div class="tabs" role="tablist">
-<button type="button" data-bf-mode="lump" aria-pressed="true">一次性买入</button>
-<button type="button" data-bf-mode="dca" aria-pressed="false">每月定投</button>
+<div class="bf-year">
+<label for="bf-year-slider">起始年</label>
+<input id="bf-year-slider" type="range" data-bf-year min="1980" max="2026" value="1996" step="1" aria-valuemin="1980" aria-valuemax="2026" aria-valuenow="1996" aria-label="起始年">
+<span class="bf-year-value" data-bf-year-label>1996</span>
+<span class="meta">年</span>
 </div>
-<div class="tabs" role="tablist">
-<button type="button" data-bf-scale="linear" aria-pressed="true">线性坐标</button>
-<button type="button" data-bf-scale="log" aria-pressed="false">对数坐标</button>
+<div class="bf-seg" role="group" aria-label="买入方式">
+<button type="button" class="bf-seg-btn" data-bf-mode="lump" aria-pressed="true">一次性买入</button>
+<button type="button" class="bf-seg-btn" data-bf-mode="dca" aria-pressed="false">每月定投</button>
+</div>
+<div class="bf-seg" role="group" aria-label="坐标">
+<button type="button" class="bf-seg-btn" data-bf-scale="linear" aria-pressed="true">线性坐标</button>
+<button type="button" class="bf-seg-btn" data-bf-scale="log" aria-pressed="false">对数坐标</button>
 </div>
 </div>
 <p class="note" data-bf-mode-note>一次性买入时，年化收益（CAGR）与 IRR 是同一个数：期初投入一笔，期末收回一笔。下表按实际日历天数、以 365.25 日为一年计算。</p>
 <div class="bf-chart-wrap" data-bf-chart>
   <div class="cmp-legend" data-bf-legend></div>
   <div class="bf-chart-box"><div data-bf-canvas></div><div class="dv-chart-tip" data-bf-tip hidden></div></div>
+  <p class="meta" data-bf-dd-note>浅色色带标出各序列的<strong>最大回撤段</strong>（峰值到谷底），日期与下表「最大回撤」一致；切换起始年或买入方式后会重算。</p>
 </div>
 <div class="table-wrap"><table class="table" data-bf-metrics><thead><tr><th>序列</th><th>起始日</th><th class="num">累计收益</th><th class="num">年化 / IRR</th><th class="num">最大回撤</th><th>回撤起止</th><th>收复前高</th></tr></thead><tbody><tr data-bf-row="brk"><th>伯克希尔</th><td>1996-01-02</td><td class="num">2639.0%</td><td class="num">11.3%</td><td class="num">-51.5%</td><td>2007-12-10 → 2009-03-05</td><td>已收复（2013-02-14，历时 5 年 2 个月）</td></tr><tr data-bf-row="spx_tr"><th>标普 500 总回报</th><td>1996-01-02</td><td class="num">1985.0%</td><td class="num">10.3%</td><td class="num">-55.3%</td><td>2007-10-09 → 2009-03-09</td><td>已收复（2012-04-02，历时 4 年 5 个月）</td></tr><tr data-bf-row="ndx_tr"><th>纳斯达克 100 总回报</th><td>1999-03-04 <span class="tag">自 1999-03-04 接入</span></td><td class="num">1647.5%</td><td class="num">10.9%</td><td class="num">-82.9%</td><td>2000-03-27 → 2002-10-07</td><td>已收复（2014-11-26，历时 14 年 8 个月）</td></tr></tbody></table></div>
 <p class="note" data-bf-late-note></p>
