@@ -1700,9 +1700,15 @@ html.js #x-feed .x-fold.is-long:not(.is-open) .x-text {
 .bf-chart-box .hover line{stroke:var(--ink-2);stroke-dasharray:3 3;stroke-width:1}
 .bf-chart-box .hit{cursor:crosshair}
 .bf-chart-box path.bf-line{fill:none;stroke-width:1.9}
-.bf-chart-box .bf-dd-band{opacity:.16}
-.bf-chart-box .bf-dd-mark{stroke-width:1.5}
-.bf-chart-box .bf-dd-label{font-size:10px;font-weight:600}
+.bf-chart-box path.bf-dd-seg{fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.bf-chart-box path.bf-dd-seg.is-dim{opacity:.22}
+.bf-chart-box path.bf-line.is-dim{opacity:.28}
+.bf-chart-box .bf-dd-dot.is-dim{opacity:.25}
+.bf-chart-box .bf-dd-bracket{fill:none;stroke-width:1.6}
+.bf-chart-box .bf-dd-bracket.is-dim{opacity:.28}
+.bf-chart-box .bf-dd-bracket-hit{fill:transparent;cursor:crosshair}
+.bf-chart-box .bf-dd-bracket-label{font-size:10px;font-weight:600}
+.bf-chart-box .bf-dd-bracket-label.is-dim{opacity:.35}
 .bf-key{display:inline-flex;align-items:center;gap:.35rem;font-size:.85rem;color:var(--ink-2)}
 .bf-key i{width:14px;height:3px;border-radius:2px;display:inline-block}
-.bf-key.bf-dd-key i{width:12px;height:12px;border-radius:2px;opacity:.35}
+.bf-key.bf-dd-key i{width:14px;height:3px;border-radius:2px;background:var(--ink-2)}
