@@ -26,7 +26,7 @@
 <nav class="crumbs" aria-label="面包屑"><a href="/security">网络安全</a><span aria-hidden="true">›</span><a href="/security/archive">归档</a><span aria-hidden="true">›</span><span aria-current="page">周报 2026-W49</span></nav>
 <p class="kicker">一周回顾</p>
 <h1>网络安全周报 · 2026-W49</h1>
-<p class="meta">覆盖工作日：11月30日、12月1日、12月2日 · 状态：部分（窗口尚未结束或数据不完整）</p>
+<p class="meta">覆盖工作日：11月30日、12月1日、12月2日、12月3日 · 状态：部分（窗口尚未结束或数据不完整）</p>
 
 
 <section class="section" id="x-stance">
@@ -270,6 +270,94 @@
   
   
   <div class="reasons"><span class="chip">官方来源</span><span class="chip">advisories</span></div><details class="related"><summary>近 30 天相关 <span class="meta">5</span></summary><ul><li><a href="https://aws.amazon.com/security/security-bulletins/rss/2026-204-aws/">2026-11-30 CVE-2026-137930 - Improper removal of sensitive information on redirect in Strands Agents Tools</a> <span class="meta">（CVE、improper、strands）</span></li><li><a href="https://aws.amazon.com/security/security-bulletins/rss/2026-185-aws/">2026-11-17 CVE-2026-126681 - Improper restriction of intended endpoints in AWS Labs Timestream for InfluxDB MCP Server</a> <span class="meta">（CVE、improper）</span></li><li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2024-10441">2026-11-18 CVE-2024-10441 Synology Synology DiskStation Manager (DSM) Improper Encoding or Escaping of Output Vulnerability</a> <span class="meta">（CVE、improper）</span></li><li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-42884">2026-11-20 CVE-2025-42884 SAP SAP NetWeaver Improper Neutralization of Special Elements in Data Query Logic Vulnerability</a> <span class="meta">（CVE、improper）</span></li><li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-123890">2026-11-20 CVE-2026-123890 Broadcom VMWare vCenter Authentication Bypass Using an Alternate Path or Channel Vulnerability</a> <span class="meta">（CVE、path）</span></li></ul></details>
+</article><article class="item-card " id="item-it_c425bd749d5d8052">
+  <div class="item-top"><span class="score s-mid" title="重要性评分">60</span><span class="meta">12月3日 05:36 · AWS Security Bulletins</span></div>
+  <h3><a href="https://aws.amazon.com/security/security-bulletins/rss/2026-208-aws/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">AWS HealthOmics MCP Server 存在搜索路径漏洞</span><span class="l-orig" data-l="orig" lang="en">CVE-2026-142134 - Uncontrolled search path element in the workflow linting tools in AWS HealthOmics MCP Server</span></a></h3>
+  <div class="badges"><span class="badge badge-official">官方公告</span><span class="badge badge-ok">已核对</span></div>
+  <p class="summary l-zh" data-l="zh">工作流检查工具可能从工作流包加载 Python 文件，导致攻击者以 MCP 服务器运行用户的身份执行任意代码。受影响版本为 &gt;= 0.0.9 且 &lt; 0.1.10。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Bulletin ID: 2026-208-AWS Publication Date: 12/02/2026 12:00 PM PST Description: We identified CVE-2026-142134, an issue in the workflow linting tools in AWS HealthOmics MCP Server. When linting a workflow, the server could load a Python file from the linted workflow bundle in place of the linter. This might allow an a…</p>
+  <p class="impact"><b>影响</b>使用该服务器的团队应核查版本，优先处置版本号≥0.0.9且&lt;0.1.10的部署，防范恶意工作流包触发代码执行。</p>
+  
+  <div class="reasons"><span class="chip">官方来源</span><span class="chip">advisories</span></div><details class="related"><summary>近 30 天相关 <span class="meta">5</span></summary><ul><li><a href="https://aws.amazon.com/security/security-bulletins/rss/2026-185-aws/">2026-11-17 CVE-2026-126681 - Improper restriction of intended endpoints in AWS Labs Timestream for InfluxDB MCP Server</a> <span class="meta">（AWS、CVE、server）</span></li><li><a href="https://aws.amazon.com/security/security-bulletins/rss/2026-206-aws/">2026-12-01 Issue with Language Servers for AWS - MCP consent, command execution and workspace boundary issues (CVE-2026-137931, CVE-2026-137932, CVE-2026-137933, CVE-2026-137934, CVE-2026-137935)</a> <span class="meta">（AWS、CVE、mcp）</span></li><li><a href="https://aws.amazon.com/security/security-bulletins/rss/2026-197-aws/">2026-11-24 CVE-2026-134069 - Use of a default cryptographic key in the instance registration of Amazon SSM Agent on AWS Windows Server AMIs</a> <span class="meta">（AWS、CVE、server）</span></li><li><a href="https://aws.amazon.com/security/security-bulletins/rss/2026-205-aws/">2026-12-01 CVE-2026-139820 - Relative path traversal in AWS postgresql-logfdw</a> <span class="meta">（AWS、CVE）</span></li><li><a href="https://aws.amazon.com/security/security-bulletins/rss/2026-184-aws/">2026-11-17 CVE-2026-126816 - Path traversal and arbitrary file write in the cost report generator of aws-pricing-mcp-server</a> <span class="meta">（AWS、CVE）</span></li></ul></details>
+</article><article class="item-card " id="item-it_b6672e144a87f318">
+  <div class="item-top"><span class="score s-mid" title="重要性评分">60</span><span class="meta">12月3日（仅日期，无钟点，时区未知） · CISA Known Exploited Vulnerabilities</span></div>
+  <h3><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-87887" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Acronis Backup 存在授权漏洞</span><span class="l-orig" data-l="orig" lang="en">CVE-2026-87887 Acronis Acronis Acronis Backup Incorrect Authorization Vulnerability</span></a></h3>
+  <div class="badges"><span class="badge badge-official">官方公告</span><span class="badge badge-ok">已核对</span></div>
+  <p class="summary l-zh" data-l="zh">Acronis Backup 的 cPanel &amp; WHM 插件及 Plesk 扩展存在授权不当漏洞，可能导致敏感信息泄露。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Acronis Backup plugin for cPanel &amp; WHM and Acronis Backup extension for Plesk contain an incorrect authorization vulnerability that allows for sensitive information disclosure.</p>
+  
+  
+  <div class="reasons"><span class="chip">官方来源</span><span class="chip">advisories</span></div><details class="related"><summary>近 30 天相关 <span class="meta">5</span></summary><ul><li><a href="https://aws.amazon.com/security/security-bulletins/rss/2026-187-aws/">2026-11-18 CVE-2026-130622 and CVE-2026-130623 - Incorrect authorization in credential loading and handling for namespace-scoped issuers in AWS Private CA Connector for Kubernetes (aws-privateca-issuer)</a> <span class="meta">（CVE、authorization、incorrect）</span></li><li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-129243">2026-11-27 CVE-2026-129243 OSGeo OSGeo GeoServer Incorrect Authorization Vulnerability</a> <span class="meta">（CVE、authorization、incorrect）</span></li><li><a href="https://aws.amazon.com/security/security-bulletins/rss/2026-194-aws/">2026-11-20 CVE-2026-133199 - Incorrect privilege assignment on reused e-mail addresses or group names in AWS ssosync</a> <span class="meta">（CVE、incorrect）</span></li><li><a href="https://aws.amazon.com/security/security-bulletins/rss/2026-204-aws/">2026-11-30 CVE-2026-137930 - Improper removal of sensitive information on redirect in Strands Agents Tools</a> <span class="meta">（CVE）</span></li><li><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nov2026-java-rce-eCa6ss9z?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerability%20in%20Oracle%20OpenJDK%20(Java4Shell)%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1">2026-12-01 Vulnerability in Oracle OpenJDK (Java4Shell) Affecting Cisco Products: November 2026</a> <span class="meta">（CVE）</span></li></ul></details>
+</article><article class="item-card " id="item-it_20f532ea8ed7bd9b">
+  <div class="item-top"><span class="score s-mid" title="重要性评分">60</span><span class="meta">12月3日 20:00 · CISA · All Advisories</span></div>
+  <h3><a href="https://www.cisa.gov/news-events/alerts/2026/12/03/cisa-adds-one-known-exploited-vulnerability-catalog" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">CISA 将 Acronis Backup 漏洞列入已遭利用目录</span><span class="l-orig" data-l="orig" lang="en">CISA Adds One Known Exploited Vulnerability to Catalog</span></a></h3>
+  <div class="badges"><span class="badge badge-official">官方公告</span><span class="badge badge-ok">已核对</span></div>
+  <p class="summary l-zh" data-l="zh">CISA 根据实际利用证据，将 CVE-2026-87887 加入已知遭利用漏洞目录，并要求联邦机构优先快速修复高风险漏洞。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">CISA has added one new vulnerability to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-87887 Acronis Backup Incorrect Authorization Vulnerability This type of vulnerability is a frequent attack vector for malicious cyber actors and poses significant risks to the f…</p>
+  
+  
+  <div class="reasons"><span class="chip">官方来源</span><span class="chip">advisories</span></div><details class="related"><summary>近 30 天相关 <span class="meta">5</span></summary><ul><li><a href="https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog">2026-11-30 CISA Adds Two Known Exploited Vulnerabilities to Catalog</a> <span class="meta">（exploited、catalog、known）</span></li><li><a href="https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks">2026-11-30 Defending Against Malicious Use of Agentic Offensive Frameworks</a> <span class="meta">（cisa）</span></li><li><a href="https://jvn.jp/vu/JVNVU96910018/">2026-12-02 JVN: CISA ICS Advisory / ICS Medical Advisory（2026年12月01日）</a> <span class="meta">（cisa）</span></li><li><a href="https://jvn.jp/vu/JVNVU99888632/">2026-11-18 CISA ICS Advisory / ICS Medical Advisory（2026年11月17日）</a> <span class="meta">（cisa）</span></li><li><a href="https://jvn.jp/vu/JVNVU92814490/">2026-11-20 CISA ICS Advisory / ICS Medical Advisory（2026年11月19日）</a> <span class="meta">（cisa）</span></li></ul></details>
+</article><article class="item-card " id="item-it_69a141b639c27a07">
+  <div class="item-top"><span class="score s-mid" title="重要性评分">60</span><span class="meta">12月3日 21:30 · Cisco Security Advisories</span></div>
+  <h3><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-finesse-ssrf-mmSuyugS?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Cisco%20Finesse%20Server-Side%20Request%20Forgery%20Vulnerability%26vs_k=1" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Cisco Finesse 存在服务器端请求伪造漏洞</span><span class="l-orig" data-l="orig" lang="en">Cisco Finesse Server-Side Request Forgery Vulnerability</span></a></h3>
+  <div class="badges"><span class="badge badge-official">官方公告</span><span class="badge badge-ok">已核对</span></div>
+  <p class="summary l-zh" data-l="zh">未经身份验证的远程攻击者可通过构造 HTTP 请求，利用该漏洞获取与受影响设备关联服务的部分敏感信息。Cisco 已发布软件更新，暂无其他应对措施。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">A vulnerability in the web-based management interface of Cisco Finesse could allow an unauthenticated, remote attacker to conduct server-side request forgery (SSRF) attacks through an affected device. This vulnerability is due to improper input validation for specific HTTP requests. An attacker could exploit this vulne…</p>
+  
+  
+  <div class="reasons"><span class="chip">官方来源</span><span class="chip">advisories</span></div><details class="related"><summary>近 30 天相关 <span class="meta">4</span></summary><ul><li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-134624">2026-11-23 CVE-2026-134624 N-able N-able MailAssure (SpamExperts) Server-Side Request Forgery (SSRF) Vulnerability</a> <span class="meta">（server-side、forgery、request）</span></li><li><a href="https://aws.amazon.com/security/security-bulletins/rss/2026-201-aws/">2026-11-24 CVE-2026-135414 - Server-side request forgery in snapshot repository registration in Amazon OpenSearch Service</a> <span class="meta">（server-side、forgery、request）</span></li><li><a href="https://aws.amazon.com/security/security-bulletins/rss/2026-204-aws/">2026-11-30 CVE-2026-137930 - Improper removal of sensitive information on redirect in Strands Agents Tools</a> <span class="meta">（request）</span></li><li><a href="https://www.rapid7.com/blog/post/ve-calendar-forgery-and-stored-xss-in-zimbra-part-2">2026-12-02 Untrusted Email to Browser Authority: Calendar Forgery and Stored XSS in Zimbra (Part 2)</a> <span class="meta">（forgery）</span></li></ul></details>
+</article><article class="item-card " id="item-it_07830f60ad182405">
+  <div class="item-top"><span class="score s-mid" title="重要性评分">60</span><span class="meta">12月3日 23:01 · Canadian Centre for Cyber Security · Alerts</span></div>
+  <h3><a href="https://cyber.gc.ca/en/alerts-advisories/jetbrains-security-advisory-av26-1224" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">JetBrains 发布安全通报</span><span class="l-orig" data-l="orig" lang="en">JetBrains security advisory (AV26-1224)</span></a></h3>
+  <div class="badges"><span class="badge badge-official">官方公告</span><span class="badge badge-ok">已核对</span></div>
+  <p class="summary l-zh" data-l="zh">TeamCity 存在漏洞，受影响版本包括低于 2026.3、2026.2.3 和 2026.1.7 的版本。加拿大网络安全中心建议用户和管理员及时应用必要更新。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Serial number: AV26-1224 Date: December 3, 2026 As of December 2, 2026, JetBrains is affected by a vulnerability in the following product: TeamCity Prior to 2026.3 Prior to 2026.2.3 Prior to 2026.1.7 The Cyber Centre encourages users and administrators to review the provided web links and apply any necessary updates as…</p>
+  
+  
+  <div class="reasons"><span class="chip">官方来源</span><span class="chip">advisories</span></div><details class="related"><summary>近 30 天相关 <span class="meta">4</span></summary><ul><li><a href="https://aws.amazon.com/security/security-bulletins/rss/2026-206-aws/">2026-12-01 Issue with Language Servers for AWS - MCP consent, command execution and workspace boundary issues (CVE-2026-137931, CVE-2026-137932, CVE-2026-137933, CVE-2026-137934, CVE-2026-137935)</a> <span class="meta">（jetbrains）</span></li><li><a href="https://cyber.gc.ca/en/alerts-advisories/jetbrains-security-advisory-av26-1176">2026-11-18 JetBrains security advisory (AV26-1176)</a> <span class="meta">（jetbrains）</span></li><li><a href="https://cyber.gc.ca/en/alerts-advisories/jetbrains-security-advisory-av26-1181">2026-11-19 JetBrains security advisory (AV26-1181)</a> <span class="meta">（jetbrains）</span></li><li><a href="https://cyber.gc.ca/en/alerts-advisories/jetbrains-security-advisory-av26-1192">2026-11-23 JetBrains security advisory (AV26-1192)</a> <span class="meta">（jetbrains）</span></li></ul></details>
+</article><article class="item-card " id="item-it_039b8e55fa7069cc">
+  <div class="item-top"><span class="score s-mid" title="重要性评分">60</span><span class="meta">12月3日 23:47 · Canadian Centre for Cyber Security · Alerts</span></div>
+  <h3><a href="https://cyber.gc.ca/en/alerts-advisories/opentext-security-advisory-av26-1225" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">OpenText 发布安全通报</span><span class="l-orig" data-l="orig" lang="en">OpenText security advisory (AV26-1225)</span></a></h3>
+  <div class="badges"><span class="badge badge-official">官方公告</span><span class="badge badge-ok">已核对</span></div>
+  <p class="summary l-zh" data-l="zh">Operations Agent OA 12.30 中低于 CHF_OA_251126 的版本受 CVE-2026-125924 漏洞影响。加拿大网络安全中心建议及时应用必要更新。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Serial number: AV26-1225 Date: December 3, 2026 As of December 3, 2026, OpenText is affected by a vulnerability in the following product: Operations Agent Version OA 12.30 Prior to CHF_OA_251126 The Cyber Centre encourages users and administrators to review the provided web link and apply any necessary updates as they…</p>
+  
+  
+  <div class="reasons"><span class="chip">官方来源</span><span class="chip">advisories</span></div>
+</article><article class="item-card " id="item-it_2c7fe20b3942a4a2">
+  <div class="item-top"><span class="score s-mid" title="重要性评分">60</span><span class="meta">12月3日 23:53 · Canadian Centre for Cyber Security · Alerts</span></div>
+  <h3><a href="https://cyber.gc.ca/en/alerts-advisories/vbulletin-security-advisory-av26-1226" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">vBulletin 发布安全通报</span><span class="l-orig" data-l="orig" lang="en">vBulletin security advisory (AV26-1226)</span></a></h3>
+  <div class="badges"><span class="badge badge-official">官方公告</span><span class="badge badge-ok">已核对</span></div>
+  <p class="summary l-zh" data-l="zh">vBulletin 低于 6.2.2 Patch Level 1、6.2.3 Patch Level 1 和 6.2.4 Patch Level 1 的版本受漏洞影响。加拿大网络安全中心建议及时应用必要更新。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Serial number: AV26-1226 Date: December 3, 2026 As of December 2, 2026, vBulletin is affected by a vulnerability in the following product: vBulletin Prior to 6.2.2 Patch Level 1 Prior to 6.2.3 Patch Level 1 Prior to 6.2.4 Patch Level 1 The Cyber Centre encourages users and administrators to review the provided web link…</p>
+  
+  
+  <div class="reasons"><span class="chip">官方来源</span><span class="chip">advisories</span></div>
+</article><article class="item-card " id="item-it_1d0ad2740aa152ff">
+  <div class="item-top"><span class="score s-mid" title="重要性评分">60</span><span class="meta">12月4日 02:43 · Canadian Centre for Cyber Security · Alerts</span></div>
+  <h3><a href="https://cyber.gc.ca/en/alerts-advisories/mitel-security-advisory-av26-1227" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Mitel 发布安全通报</span><span class="l-orig" data-l="orig" lang="en">Mitel security advisory (AV26-1227)</span></a></h3>
+  <div class="badges"><span class="badge badge-official">官方公告</span><span class="badge badge-ok">已核对</span></div>
+  <p class="summary l-zh" data-l="zh">Mitel 表示，影响 MiCollab 和 MiVoice Business Solution Virtual Instance 的漏洞正遭实际利用。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Serial number: AV26-1227 Date: December 3, 2026 As of December 2, 2026, Mitel is affected by a vulnerability in the following products: MiCollab Prior to or equal to 10.3 (10.3.0.18) MiVoice Business Solution Virtual Instance (MiVB SVI) Prior to or equal to R2.1.0.9-2 Mitel indicates that vulnerabilities affecting Mite…</p>
+  
+  
+  <div class="reasons"><span class="chip">官方来源</span><span class="chip">advisories</span></div><details class="related"><summary>近 30 天相关 <span class="meta">5</span></summary><ul><li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-133275">2026-11-25 CVE-2026-133275 Mitel Mitel MiCollab Unrestricted Upload of File with Dangerous Type Vulnerability</a> <span class="meta">（mitel）</span></li><li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-133303">2026-11-25 CVE-2026-133303 Mitel Mitel MiCollab XML Injection Vulnerability</a> <span class="meta">（mitel）</span></li><li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-133311">2026-11-25 CVE-2026-133311 Mitel Mitel MiCollab Weak Authentication Vulnerability</a> <span class="meta">（mitel）</span></li><li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-133323">2026-11-25 CVE-2026-133323 Mitel Mitel MiCollab OS Command Injection Vulnerability</a> <span class="meta">（mitel）</span></li><li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-133324">2026-11-25 CVE-2026-133324 Mitel Mitel MiCollab Not Failing Securely Vulnerability</a> <span class="meta">（mitel）</span></li></ul></details>
+</article><article class="item-card " id="item-it_e78809cd1c5a4477">
+  <div class="item-top"><span class="score s-mid" title="重要性评分">60</span><span class="meta">12月4日 04:09 · Canadian Centre for Cyber Security · Alerts</span></div>
+  <h3><a href="https://cyber.gc.ca/en/alerts-advisories/fortra-security-advisory-av26-1228" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Fortra 发布安全通报</span><span class="l-orig" data-l="orig" lang="en">Fortra security advisory (AV26-1228)</span></a></h3>
+  <div class="badges"><span class="badge badge-official">官方公告</span><span class="badge badge-ok">已核对</span></div>
+  <p class="summary l-zh" data-l="zh">GoAnywhere MFT 低于 7.10.3 的版本受漏洞影响。加拿大网络安全中心建议用户和管理员及时应用必要更新。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Serial number: AV26-1228 Date: December 3, 2026 As of December 2, 2026, Fortra is affected by a vulnerability in the following product: GoAnywhere MFT Prior to 7.10.3 The Cyber Centre encourages users and administrators to review the provided web links and apply any necessary updates as they become available. Stored Cr…</p>
+  
+  
+  <div class="reasons"><span class="chip">官方来源</span><span class="chip">advisories</span></div>
+</article><article class="item-card " id="item-it_9432b54c81675f7e">
+  <div class="item-top"><span class="score s-mid" title="重要性评分">60</span><span class="meta">12月4日 04:20 · Canadian Centre for Cyber Security · Alerts</span></div>
+  <h3><a href="https://cyber.gc.ca/en/alerts-advisories/teamviewer-security-advisory-av26-1229" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">TeamViewer 发布安全通报</span><span class="l-orig" data-l="orig" lang="en">TeamViewer security advisory (AV26-1229)</span></a></h3>
+  <div class="badges"><span class="badge badge-official">官方公告</span><span class="badge badge-ok">已核对</span></div>
+  <p class="summary l-zh" data-l="zh">TeamViewer 的多个客户端、主机及其他产品版本存在漏洞，包括低于 15.84 的 Full Client、Full Host 和 Portable 版本。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Serial number: AV26-1229 Date: December 3, 2026 As of December 3, 2026, TeamViewer is affected by vulnerabilities in the following products: TeamViewer Full Client (Windows, Linux, macOS) Prior to 15.84 TeamViewer Full Host (Windows, Linux, macOS) Prior to 15.84 TeamViewer Portable (Windows) Prior to 15.84 ITbrain_Back…</p>
+  
+  
+  <div class="reasons"><span class="chip">官方来源</span><span class="chip">advisories</span></div>
+</article><article class="item-card " id="item-it_035a01db72b8ac1e">
+  <div class="item-top"><span class="score s-mid" title="重要性评分">60</span><span class="meta">12月4日 04:23 · Cisco Security Advisories</span></div>
+  <h3><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-oct2026-node-js-Jj3SQ19u?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerabilities%20in%20Node.js%20and%20Brotli%20Affecting%20Cisco%20Products:%20October%202026%26vs_k=1" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Node.js 和 Brotli 漏洞影响 Cisco 产品</span><span class="l-orig" data-l="orig" lang="en">Vulnerabilities in Node.js and Brotli Affecting Cisco Products: October 2026</span></a></h3>
+  <div class="badges"><span class="badge badge-official">官方公告</span><span class="badge badge-ok">已核对</span></div>
+  <p class="summary l-zh" data-l="zh">Node.js 发布了多个漏洞的修复，涉及 Brotli 解码、DNS 解析和 TLS 证书验证，可能导致远程代码执行或流量拦截。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">On October 21, 2026, Node.js announced the availability of fixes for multiple vulnerabilities across the following supported release lines: 22.x, 24.x, and 26.x. These vulnerabilities impact critical operations such as the Brotli decoder, DNS resolution, and TLS certificate validation. The vulnerabilities pose risks fo…</p>
+  
+  
+  <div class="reasons"><span class="chip">官方来源</span><span class="chip">advisories</span></div>
 </article><article class="item-card " id="item-it_602ae45644f0d158">
   <div class="item-top"><span class="score s-mid" title="重要性评分">59</span><span class="meta">12月1日 20:00 · NCSC UK · News</span></div>
   <h3><a href="https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">NCSC就近期后量子密码学研究发表声明</span><span class="l-orig" data-l="orig" lang="en">NCSC statement on recent post-quantum cryptography research</span></a></h3>
@@ -366,6 +454,14 @@
   
   
   <div class="reasons"><span class="chip">官方来源</span><span class="chip">多源报道</span></div><details class="related"><summary>近 30 天相关 <span class="meta">5</span></summary><ul><li><a href="https://jvn.jp/jp/JVN73624238/">2026-12-01 JVN: Movable TypeにおけるOSコマンドインジェクションの脆弱性</a> <span class="meta">（jvn、脆弱性）</span></li><li><a href="https://jvn.jp/jp/JVN78929433/">2026-11-25 JVN: 源内Webにおけるサーバサイドリクエストフォージェリの脆弱性</a> <span class="meta">（jvn、脆弱性）</span></li><li><a href="https://jvn.jp/vu/JVNVU92527429/">2026-11-25 JVN: Apache Tomcatにおける複数の脆弱性（2026年11月19日）</a> <span class="meta">（jvn、脆弱性）</span></li><li><a href="https://jvn.jp/jp/JVN25972114/">2026-11-26 JVN: baserCMSにおける複数の脆弱性</a> <span class="meta">（jvn、脆弱性）</span></li><li><a href="https://jvn.jp/jp/JVN16383801/">2026-11-26 JVN: Androidアプリ「東京消防庁公式アプリ」におけるパストラバーサルの脆弱性</a> <span class="meta">（jvn、脆弱性）</span></li></ul></details>
+</article><article class="item-card " id="item-it_db649082bfc8f902">
+  <div class="item-top"><span class="score s-mid" title="重要性评分">50</span><span class="meta">12月3日 13:00 · JPCERT/CC · 統合版、JVN</span></div>
+  <h3><a href="https://jvn.jp/jp/JVN12986769/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">SHIRASAGI 存在服务器端请求伪造漏洞</span><span class="l-orig" data-l="orig" lang="en">JVN: SHIRASAGIにおけるサーバサイドリクエストフォージェリの脆弱性</span></a></h3>
+  <div class="badges"><span class="badge badge-official">官方公告</span><span class="badge badge-ok">已核对</span></div>
+  <p class="summary l-zh" data-l="zh">SHIRASAGI Project 提供的 SHIRASAGI 存在服务器端请求伪造漏洞。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">SHIRASAGI Projectが提供するSHIRASAGIには、サーバサイドリクエストフォージェリの脆弱性が存在します。</p>
+  
+  
+  <div class="reasons"><span class="chip">官方来源</span><span class="chip">多源报道</span></div><details class="related"><summary>近 30 天相关 <span class="meta">5</span></summary><ul><li><a href="https://jvn.jp/vu/JVNVU93781704/">2026-12-02 JVN: OpenSSLにおける脆弱性に対するアップデート（2026年12月1日）</a> <span class="meta">（jvn、脆弱性）</span></li><li><a href="https://jvn.jp/jp/JVN73624238/">2026-12-01 JVN: Movable TypeにおけるOSコマンドインジェクションの脆弱性</a> <span class="meta">（jvn、脆弱性）</span></li><li><a href="https://jvn.jp/jp/JVN78929433/">2026-11-25 JVN: 源内Webにおけるサーバサイドリクエストフォージェリの脆弱性</a> <span class="meta">（jvn、脆弱性）</span></li><li><a href="https://jvn.jp/vu/JVNVU92527429/">2026-11-25 JVN: Apache Tomcatにおける複数の脆弱性（2026年11月19日）</a> <span class="meta">（jvn、脆弱性）</span></li><li><a href="https://jvn.jp/jp/JVN25972114/">2026-11-26 JVN: baserCMSにおける複数の脆弱性</a> <span class="meta">（jvn、脆弱性）</span></li></ul></details>
 </article></div></section>
 <section class="section"><div class="section-head"><h2>漏洞与补丁</h2></div>
 <div class="items"><article class="item-card " id="item-it_d6ab25d2998a938e">
@@ -648,6 +744,102 @@
   
   
   <div class="reasons"><span class="chip">官方来源</span></div>
+</article><article class="item-card " id="item-it_473f003b2193e550">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">42</span><span class="meta">12月3日 08:00 · CERT-FR (ANSSI)</span></div>
+  <h3><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1667/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Redmine 存在多个漏洞</span><span class="l-orig" data-l="orig" lang="en">Multiples vulnérabilités dans Redmine (03 décembre 2026)</span></a></h3>
+  <div class="badges"><span class="badge badge-official">官方公告</span><span class="badge badge-ok">已核对</span></div>
+  <p class="summary l-zh" data-l="zh">部分漏洞可能导致远程拒绝服务、数据泄露及远程跨站脚本攻击。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">De multiples vulnérabilités ont été découvertes dans Redmine. Certaines d&#x27;entre elles permettent à un attaquant de provoquer un déni de service à distance, une atteinte à la confidentialité des données et une injection de code indirecte à distance (XSS).</p>
+  
+  
+  <div class="reasons"><span class="chip">官方来源</span></div>
+</article><article class="item-card " id="item-it_42f61b4b52d7707f">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">42</span><span class="meta">12月3日 08:00 · CERT-FR (ANSSI)</span></div>
+  <h3><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1660/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Synology Secure SignIn Service 存在多个漏洞</span><span class="l-orig" data-l="orig" lang="en">Multiples vulnérabilités dans Synology Secure SignIn Service pour DSM (03 décembre 2026)</span></a></h3>
+  <div class="badges"><span class="badge badge-official">官方公告</span><span class="badge badge-ok">已核对</span></div>
+  <p class="summary l-zh" data-l="zh">DSM 的 Synology Secure SignIn Service 存在多个漏洞，部分漏洞可能导致远程拒绝服务，并损害数据的保密性和完整性。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">De multiples vulnérabilités ont été découvertes dans Synology Secure SignIn Service pour DSM. Certaines d&#x27;entre elles permettent à un attaquant de provoquer un déni de service à distance, une atteinte à la confidentialité des données et une atteinte à l&#x27;intégrité des données.</p>
+  
+  
+  <div class="reasons"><span class="chip">官方来源</span></div>
+</article><article class="item-card " id="item-it_fdba626cb5281146">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">42</span><span class="meta">12月3日 08:00 · CERT-FR (ANSSI)</span></div>
+  <h3><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1663/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Tenable Enclave Security 存在多个漏洞</span><span class="l-orig" data-l="orig" lang="en">Multiples vulnérabilités dans Tenable Enclave Security (03 décembre 2026)</span></a></h3>
+  <div class="badges"><span class="badge badge-official">官方公告</span><span class="badge badge-ok">已核对</span></div>
+  <p class="summary l-zh" data-l="zh">部分漏洞可能导致远程任意代码执行，并损害数据的保密性和完整性。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">De multiples vulnérabilités ont été découvertes dans Tenable Enclave Security. Certaines d&#x27;entre elles permettent à un attaquant de provoquer une exécution de code arbitraire à distance, une atteinte à la confidentialité des données et une atteinte à l&#x27;intégrité des données.</p>
+  
+  
+  <div class="reasons"><span class="chip">官方来源</span></div>
+</article><article class="item-card " id="item-it_8d4047ba4e05bfa9">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">42</span><span class="meta">12月3日 08:00 · CERT-FR (ANSSI)</span></div>
+  <h3><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1668/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Mitel 产品存在多个漏洞</span><span class="l-orig" data-l="orig" lang="en">Multiples vulnérabilités dans les produits Mitel (03 décembre 2026)</span></a></h3>
+  <div class="badges"><span class="badge badge-official">官方公告</span><span class="badge badge-ok">已核对</span></div>
+  <p class="summary l-zh" data-l="zh">这些漏洞可能导致厂商未说明的安全问题。Mitel 表示，没有 CVE 标识符的漏洞正遭积极利用。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">De multiples vulnérabilités ont été découvertes dans les produits Mitel. Elles permettent à un attaquant de provoquer un problème de sécurité non spécifié par l&#x27;éditeur. Mitel indique que des vulnérabilités, sans identifiants CVE, sont activement exploitées.</p>
+  
+  
+  <div class="reasons"><span class="chip">官方来源</span></div>
+</article><article class="item-card " id="item-it_738fca9e6dc67ab3">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">42</span><span class="meta">12月3日 08:00 · CERT-FR (ANSSI)</span></div>
+  <h3><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1664/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Shibboleth 产品存在多个漏洞</span><span class="l-orig" data-l="orig" lang="en">Multiples vulnérabilités dans les produits Shibboleth (03 décembre 2026)</span></a></h3>
+  <div class="badges"><span class="badge badge-official">官方公告</span><span class="badge badge-ok">已核对</span></div>
+  <p class="summary l-zh" data-l="zh">部分漏洞可能导致任意代码执行、数据泄露及安全策略绕过。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">De multiples vulnérabilités ont été découvertes dans les produits Shibboleth. Certaines d&#x27;entre elles permettent à un attaquant de provoquer une exécution de code arbitraire, une atteinte à la confidentialité des données et un contournement de la politique de sécurité.</p>
+  
+  
+  <div class="reasons"><span class="chip">官方来源</span></div>
+</article><article class="item-card " id="item-it_b7af09a0fbc0d58c">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">42</span><span class="meta">12月3日 08:00 · CERT-FR (ANSSI)</span></div>
+  <h3><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1665/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">FreeBSD 存在权限提升漏洞</span><span class="l-orig" data-l="orig" lang="en">Vulnérabilité dans FreeBSD (03 décembre 2026)</span></a></h3>
+  <div class="badges"><span class="badge badge-official">官方公告</span><span class="badge badge-ok">已核对</span></div>
+  <p class="summary l-zh" data-l="zh">FreeBSD 中发现的漏洞可使攻击者提升权限。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Une vulnérabilité a été découverte dans FreeBSD. Elle permet à un attaquant de provoquer une élévation de privilèges.</p>
+  
+  
+  <div class="reasons"><span class="chip">官方来源</span></div>
+</article><article class="item-card " id="item-it_83cc98e3dbdf2661">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">42</span><span class="meta">12月3日 08:00 · CERT-FR (ANSSI)</span></div>
+  <h3><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1661/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Mattermost Desktop App发现漏洞</span><span class="l-orig" data-l="orig" lang="en">Vulnérabilité dans Mattermost Desktop App (03 décembre 2026)</span></a></h3>
+  <div class="badges"><span class="badge badge-official">官方公告</span><span class="badge badge-ok">已核对</span></div>
+  <p class="summary l-zh" data-l="zh">Mattermost Desktop App发现漏洞，攻击者可利用该漏洞远程发起拒绝服务攻击。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Une vulnérabilité a été découverte dans Mattermost Desktop App. Elle permet à un attaquant de provoquer un déni de service à distance.</p>
+  
+  
+  <div class="reasons"><span class="chip">官方来源</span></div>
+</article><article class="item-card " id="item-it_c6a36ab7b78da297">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">42</span><span class="meta">12月3日 08:00 · CERT-FR (ANSSI)</span></div>
+  <h3><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1662/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Splunk监控产品发现远程代码执行漏洞</span><span class="l-orig" data-l="orig" lang="en">Vulnérabilité dans Splunk Observability Synthetic Monitoring (03 décembre 2026)</span></a></h3>
+  <div class="badges"><span class="badge badge-official">官方公告</span><span class="badge badge-ok">已核对</span></div>
+  <p class="summary l-zh" data-l="zh">Splunk Observability Synthetic Monitoring发现漏洞，攻击者可利用该漏洞远程执行任意代码。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Une vulnérabilité a été découverte dans Splunk Observability Synthetic Monitoring. Elle permet à un attaquant de provoquer une exécution de code arbitraire à distance.</p>
+  
+  
+  <div class="reasons"><span class="chip">官方来源</span></div>
+</article><article class="item-card " id="item-it_53639a5ccac7d1e9">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">42</span><span class="meta">12月3日 08:00 · CERT-FR (ANSSI)</span></div>
+  <h3><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1666/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">HPE Aruba Networking产品发现漏洞</span><span class="l-orig" data-l="orig" lang="en">Vulnérabilité dans les produits HPE Aruba Networking (03 décembre 2026)</span></a></h3>
+  <div class="badges"><span class="badge badge-official">官方公告</span><span class="badge badge-ok">已核对</span></div>
+  <p class="summary l-zh" data-l="zh">HPE Aruba Networking产品发现漏洞，攻击者可利用该漏洞远程执行任意代码。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Une vulnérabilité a été découverte dans les produits HPE Aruba Networking. Elle permet à un attaquant de provoquer une exécution de code arbitraire à distance.</p>
+  
+  
+  <div class="reasons"><span class="chip">官方来源</span></div>
+</article><article class="item-card " id="item-it_1bbf6d55e882478e">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">42</span><span class="meta">12月3日 10:34 · Microsoft Security Blog</span></div>
+  <h3><a href="https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">微软调查SoftwareOK攻击链中的后门</span><span class="l-orig" data-l="orig" lang="en">Unpacking the SoftwareOK attack chain: A Python RAT and native backdoor</span></a></h3>
+  <div class="badges"><span class="badge badge-official">官方公告</span><span class="badge badge-ok">已核对</span></div>
+  <p class="summary l-zh" data-l="zh">微软调查发现，被篡改的Q-Dir和DesktopOK安装程序部署了基于Python的后门，使攻击者能够持续远程访问Windows设备。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Microsoft investigates tampered Q-Dir and DesktopOK installers that deployed Python-based backdoors, enabling persistent remote access to Windows devices. The post Unpacking the SoftwareOK attack chain: A Python RAT and native backdoor appeared first on Microsoft Security Blog .</p>
+  
+  
+  <div class="reasons"><span class="chip">官方来源</span></div>
+</article><article class="item-card " id="item-it_b7bcbd75411bbe93">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">42</span><span class="meta">12月3日 20:13 · Cloudflare Blog · Security</span></div>
+  <h3><a href="https://blog.cloudflare.com/project-quantum-leap/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Cloudflare将全面采用后量子技术提前至2027年</span><span class="l-orig" data-l="orig" lang="en">Project Quantum Leap: Cloudflare will be fully post-quantum in 2027</span></a></h3>
+  <div class="badges"><span class="badge badge-official">官方公告</span><span class="badge badge-ok">已核对</span></div>
+  <p class="summary l-zh" data-l="zh">Cloudflare称，人工智能加速的研究使转向后量子密码技术更为紧迫，公司将全面采用后量子技术的期限从2029年提前至2027年。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Cloudflare spent almost a decade helping push the industry to post-quantum cryptography. Now that AI-accelerated research has made the move to post-quantum even more urgent we’ve moved our deadline to be fully post-quantum from 2029 to 2027.</p>
+  <p class="impact"><b>影响</b>全面采用目标由2029年提前至2027年，相关团队可据此复核密码技术迁移节奏，并关注实际推进进度。</p>
+  
+  <div class="reasons"><span class="chip">官方来源</span></div>
+</article><article class="item-card " id="item-it_ca6b54ad07713a43">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">42</span><span class="meta">12月4日 01:00 · Microsoft Security Blog</span></div>
+  <h3><a href="https://www.microsoft.com/en-us/security/blog/2026/12/03/whats-new-in-microsoft-security-december-2026/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">微软发布2026年12月安全更新</span><span class="l-orig" data-l="orig" lang="en">What’s new in Microsoft Security: December 2026</span></a></h3>
+  <div class="badges"><span class="badge badge-official">官方公告</span><span class="badge badge-ok">已核对</span></div>
+  <p class="summary l-zh" data-l="zh">微软本月的In the Loop关注相关更新对安全、终端和身份管理团队的实际影响。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">This month’s In the Loop focuses on their practical implications for security, endpoint, and identity teams. The post What’s new in Microsoft Security: December 2026 appeared first on Microsoft Security Blog .</p>
+  
+  
+  <div class="reasons"><span class="chip">官方来源</span></div>
 </article><article class="item-card " id="item-it_2675f1d861e58c09">
   <div class="item-top"><span class="score s-lo" title="重要性评分">40</span><span class="meta">12月2日 00:59 · The Record</span></div>
   <h3><a href="https://therecord.media/cisa-says-numerous-attacks-on-govs-artex-cairn-aofs" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">美国网络安全机构应对针对政府的多起 AI 攻击</span><span class="l-orig" data-l="orig" lang="en">CISA responding to ‘numerous’ AI attacks on federal, state agencies</span></a></h3>
@@ -712,6 +904,38 @@
   
   
   <div class="reasons"><span class="chip">主流媒体</span><span class="chip">advisories</span></div>
+</article><article class="item-card " id="item-it_56f63d45e10ca98b">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">34</span><span class="meta">12月3日 17:33 · The Hacker News</span></div>
+  <h3><a href="https://thehackernews.com/2026/12/critical-vbulletin-flaw-gets-public.html" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">vBulletin严重漏洞利用代码公开</span><span class="l-orig" data-l="orig" lang="en">Critical vBulletin Flaw Gets Public Exploit for Unauthenticated Remote Code Execution</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">vBulletin严重漏洞CVE-2026-137330的概念验证利用代码已公开，该漏洞允许未登录用户在自托管论坛服务器上运行系统命令。漏洞已在11月19日的更新中修复。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">A proof-of-concept exploit is now public for a critical flaw in vBulletin that allows anyone without an account to run operating system commands on a self-hosted forum server. The flaw, tracked as CVE-2026-137330 and named vBulletin2Shell, was fixed in a November 19 update, and security researcher Duarte Santos publish…</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">advisories</span></div>
+</article><article class="item-card " id="item-it_1caa50fae2d46000">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">34</span><span class="meta">12月3日 18:32 · SecurityWeek</span></div>
+  <h3><a href="https://www.securityweek.com/androids-december-2026-updates-patch-vulnerabilities-improve-protections/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Android 2026年12月更新修复漏洞并加强防护</span><span class="l-orig" data-l="orig" lang="en">Android’s December 2026 Updates Patch Vulnerabilities, Improve Protections</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">谷歌向更多Android用户推出了增强的安全和隐私功能，并改进了诈骗防护。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Google rolled out enhanced security and privacy features and improved scam protections for more Android users. The post Android’s December 2026 Updates Patch Vulnerabilities, Improve Protections appeared first on SecurityWeek .</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">advisories</span></div>
+</article><article class="item-card " id="item-it_c75b8ab9c7df89bd">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">34</span><span class="meta">12月3日 20:13 · SecurityWeek</span></div>
+  <h3><a href="https://www.securityweek.com/django-patches-django4shell-flaw-leading-to-rce/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Django修复可导致远程代码执行的漏洞</span><span class="l-orig" data-l="orig" lang="en">Django Patches ‘Django4Shell’ Flaw Leading to RCE</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">Django修复了可导致远程代码执行的Django4Shell漏洞。由于概念验证利用细节已公开，用户应立即安装补丁。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Users should patch immediately, as proof-of-concept (PoC) exploit details are publicly available. The post Django Patches ‘Django4Shell’ Flaw Leading to RCE appeared first on SecurityWeek .</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">advisories</span></div>
+</article><article class="item-card " id="item-it_4ce9ffdc2ba9d3af">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">34</span><span class="meta">12月4日 05:04 · BleepingComputer</span></div>
+  <h3><a href="https://www.bleepingcomputer.com/news/security/critical-vbulletin-flaw-lets-attackers-run-commands-without-logging-in/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">vBulletin严重漏洞允许攻击者免登录运行命令</span><span class="l-orig" data-l="orig" lang="en">Critical vBulletin flaw lets attackers run commands without logging in</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">vBulletin论坛软件的严重远程代码执行漏洞允许未经身份验证的攻击者通过单次请求，在存在漏洞的服务器上运行PHP函数或操作系统命令。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">A critical remote code execution flaw in the vBulletin forum software allows unauthenticated attackers to run PHP functions or OS commands with a single request to the vulnerable server. [...]</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">advisories</span></div>
 </article><article class="item-card " id="item-it_d17e3d3cd773a378">
   <div class="item-top"><span class="score s-lo" title="重要性评分">32</span><span class="meta">12月2日 02:30 · Trail of Bits Blog</span></div>
   <h3><a href="https://blog.trailofbits.com/2026/12/01/answering-your-questions-about-anthropics-lattice-cryptography-results/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">解答有关 Anthropic 格密码研究成果的问题</span><span class="l-orig" data-l="orig" lang="en">Answering your questions about Anthropic&#x27;s lattice cryptography results</span></a></h3>
@@ -768,6 +992,46 @@
   
   
   <div class="reasons"><span class="chip">主流媒体</span><span class="chip">advisories:body</span></div>
+</article><article class="item-card " id="item-it_9a84c23261ae5953">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">25</span><span class="meta">12月3日 13:44 · The Hacker News</span></div>
+  <h3><a href="https://thehackernews.com/2026/12/iran-linked-hackers-escalate-campaign.html" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">关联伊朗的黑客升级针对英美水务能源系统的攻击</span><span class="l-orig" data-l="orig" lang="en">Iran-Linked Hackers Escalate Campaign Targeting U.S. and U.K. Water and Energy Systems</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">一个亲伊朗团体被指持续攻击美国和英国水务、污水处理及能源机构暴露于互联网的工业控制系统。Palo Alto Networks Unit 42将相关活动归于威胁集群TGR-STA-1128。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">A pro-Iranian group has been linked to a &quot;sustained campaign&quot; targeting internet-exposed industrial control systems (ICS) spanning water, wastewater, and energy organizations in the U.S. and the U.K. The activity has been attributed to a temporary state-backed threat cluster Palo Alto Networks Unit 42 tracks as TGR-STA…</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">advisories:body</span></div>
+</article><article class="item-card " id="item-it_8c9e07c24d82057a">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">25</span><span class="meta">12月3日 14:44 · The Hacker News</span></div>
+  <h3><a href="https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">TeamCity严重漏洞可使攻击者无需认证接管构建代理</span><span class="l-orig" data-l="orig" lang="en">Critical JetBrains TeamCity Flaw Lets Attackers Hijack Build Agents Without Authentication</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">JetBrains披露，TeamCity本地部署版本存在严重漏洞CVE-2026-136858，攻击者可利用它绕过认证并接管已授权的构建代理。该漏洞的CVSS评分为9.1，满分为10.0。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">JetBrains on Wednesday disclosed a critical security flaw impacting on-premises versions of TeamCity that could be exploited to bypass authentication and take over authorized build agents. The vulnerability, tracked as CVE-2026-136858, carries a CVSS score of 9.1 out of a maximum of 10.0. &quot;If exploited, this vulnerabil…</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">advisories:body</span></div>
+</article><article class="item-card " id="item-it_5acb40f6552afbf7">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">25</span><span class="meta">12月3日 18:20 · BleepingComputer</span></div>
+  <h3><a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-november-windows-11-updates-break-autodesk-cloud-sync/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">微软：11月Windows更新导致Autodesk云同步出错</span><span class="l-orig" data-l="orig" lang="en">Microsoft: November Windows updates break Autodesk cloud sync</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">微软表示，安装2026年11月Windows 11安全更新KB5132061或热补丁KB5132043后，Autodesk用户遇到云同步错误。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Microsoft says Autodesk users are experiencing cloud sync errors after installing the November 2026 Windows 11 security update (KB5132061) or hotpatch (KB5132043). [...]</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">advisories:body</span></div>
+</article><article class="item-card " id="item-it_174cd58fe46dba8c">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">25</span><span class="meta">12月4日 00:33 · The Register · Security</span></div>
+  <h3><a href="https://www.theregister.com/security/2026/12/03/cto-at-uk-cyber-agency-there-is-an-undisclosed-issue-with-current-cryptography-but-no-immediate-threat/5314346" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">英国网络安全机构：现有密码技术存在未公开问题</span><span class="l-orig" data-l="orig" lang="en">CTO at UK cyber-agency: There IS an undisclosed issue with current cryptography, but no immediate threat</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">英国网络安全机构首席技术官表示，当前密码技术存在尚未公开的问题，但没有迫在眉睫的威胁。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Expert calms infosec&#x27;s jets after a series of advisories and comments sent industry into panic mode</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">advisories:body</span></div>
+</article><article class="item-card " id="item-it_a4cff1139766222f">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">25</span><span class="meta">12月4日 03:21 · BleepingComputer</span></div>
+  <h3><a href="https://www.bleepingcomputer.com/news/security/critical-21-year-old-linux-flaw-lets-hackers-bypass-firewall-rules/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Linux存在近21年的严重漏洞可绕过IPv6防火墙</span><span class="l-orig" data-l="orig" lang="en">Critical 21-year-old Linux flaw lets hackers bypass IPv6 firewall rules</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">一个存在近21年的Linux内核严重漏洞可能让远程攻击者利用特制IPv6数据包绕过防火墙规则。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">A critical Linux kernel vulnerability dating back nearly 21 years could let remote attackers bypass firewall rules using specially crafted IPv6 packets. [...]</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">advisories:body</span></div>
 </article><article class="item-card " id="item-it_e5554d3aba4db298">
   <div class="item-top"><span class="score s-lo" title="重要性评分">23</span><span class="meta">12月2日 18:18 · Rapid7 Blog</span></div>
   <h3><a href="https://www.rapid7.com/blog/post/ve-calendar-forgery-and-stored-xss-in-zimbra-part-2" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Zimbra日历伪造与存储型XSS漏洞可被外部攻击者利用</span><span class="l-orig" data-l="orig" lang="en">Untrusted Email to Browser Authority: Calendar Forgery and Stored XSS in Zimbra (Part 2)</span></a></h3>
@@ -781,6 +1045,14 @@
   <h3><a href="https://www.rapid7.com/blog/post/so-rapid7-named-leader-2026-gartner-magic-quadrant-integrated-security-operations-center-systems-isocs" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Rapid7获评2026年Gartner集成安全运营中心系统领导者</span><span class="l-orig" data-l="orig" lang="en">Rapid7 Named a Leader in the 2026 Gartner® Magic Quadrant™ for Integrated Security Operations Center Systems</span></a></h3>
   <div class="badges"><span class="badge badge-research">分析观点</span><span class="badge badge-single">单源</span></div>
   <p class="summary l-zh" data-l="zh">Rapid7表示，公司在2026年Gartner集成安全运营中心系统魔力象限中被评为领导者。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Lisa Washburn is Senior Director, Product Management at Rapid7. We’re proud to share that Rapid7 has been named a Leader in the inaugural 2026 Gartner® Magic Quadrant™ for Integrated Security Operations Center Systems . As a Leader, Gartner has recognized Rapid7’s vision and execution in a category they define as “a co…</p>
+  
+  
+  <div class="reasons"><span class="chip">研究来源</span><span class="chip">advisories:body</span></div>
+</article><article class="item-card " id="item-it_f6a27b5c1e364c1d">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">23</span><span class="meta">12月3日 23:23 · Rapid7 Blog</span></div>
+  <h3><a href="https://www.rapid7.com/blog/post/ai-attacker-behavior-cyber-risk-look-ahead-2027-predictions-webinar" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">AI、攻击者行为与网络风险：2027年预测</span><span class="l-orig" data-l="orig" lang="en">AI, Attacker Behavior, And Cyber Risk: A Look Ahead To Our 2027 Predictions Webinar</span></a></h3>
+  <div class="badges"><span class="badge badge-research">分析观点</span><span class="badge badge-single">单源</span></div>
+  <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录">Who is accountable when an AI agent acts on its own? How do you investigate an attack that uses legitimate accounts and shared tools? When new vulnerabilities surface faster than teams can assess them, where should you intervene first? Rapid7’s annual Security Predictions webinar returns on December 10 to take on those…</p>
   
   
   <div class="reasons"><span class="chip">研究来源</span><span class="chip">advisories:body</span></div>
@@ -1042,6 +1314,38 @@
   
   
   <div class="reasons"><span class="chip">主流媒体</span><span class="chip">incidents</span></div>
+</article><article class="item-card " id="item-it_e2e13c5a0a2a2eb0">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">30</span><span class="meta">12月3日 17:00 · Dark Reading</span></div>
+  <h3><a href="https://www.darkreading.com/cyberattacks-data-breaches/cyberattacks-ghanaian-bank-ai-swarms" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">加纳银行遭网络攻击引发对“AI群体攻击”的担忧</span><span class="l-orig" data-l="orig" lang="en">Cyberattacks on Ghanaian Banks Spark Fears of &#x27;AI Swarms&#x27;</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">加纳金融服务企业遭遇广泛网络攻击，官方声明含糊且相关报道未经证实，引发混乱。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Vague official statements and unconfirmed reports plunged the African country into confusion amid widespread attacks on financial services firms.</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">incidents</span></div>
+</article><article class="item-card " id="item-it_c144d8c7f60ec629">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">30</span><span class="meta">12月3日 22:01 · The Register · Security</span></div>
+  <h3><a href="https://www.theregister.com/cyber-crime/2026/12/03/foxconn-confirms-cyberattack-as-extortion-crew-demands-15m/5314238" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">富士康确认遭网络攻击，勒索团伙索要$15M</span><span class="l-orig" data-l="orig" lang="en">Foxconn confirms cyberattack as extortion crew demands $15M</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">苹果供应商富士康确认遭遇网络攻击，称业务照常运营。WhiteArmor声称窃取了55 GB敏感数据。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Apple supplier insists it&#x27;s business as usual as WhiteArmor claims to have swiped 55 GB of sensitive data</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">incidents</span></div>
+</article><article class="item-card " id="item-it_f9ce2ddff04252bf">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">30</span><span class="meta">12月4日 00:30 · The Register · Security</span></div>
+  <h3><a href="https://www.theregister.com/security/2026/12/03/amazon-watched-ai-agent-complete-a-94-action-intrusion-attempt-in-127-minutes/5314115" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">亚马逊观察到AI智能体发起94步入侵</span><span class="l-orig" data-l="orig" lang="en">Amazon watched AI agent complete a 94-action intrusion attempt in 12.7 minutes</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">亚马逊观察到一个AI智能体在12.7分钟内完成了包含94个动作的入侵尝试。目标是蜜罐传感器，而非真正的MCP服务器。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Luckily, it was a honeypot sensor - not a real MCP server - but it shows the threat is very, very, real</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">incidents</span></div>
+</article><article class="item-card " id="item-it_eff46041f4966a16">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">30</span><span class="meta">12月4日 02:04 · DataBreaches.net</span></div>
+  <h3><a href="https://databreaches.net/2026/12/03/thailand-confirms-cyberattack-on-prime-ministers-office-and-consular-data/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">泰国确认总理办公室及领事数据遭网络攻击</span><span class="l-orig" data-l="orig" lang="en">Thailand confirms cyberattack on Prime Minister’s Office and consular data</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">泰国政府确认，总理办公室的信息系统及领事事务部门的数据涉及一起网络安全事件。当局已展开紧急调查，以确定可能被盗的信息并防止进一步泄露。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Paul Parashchak reports: Thailand’s government has confirmed a cybersecurity incident involving information systems at the Prime Minister’s Office and data belonging to the Department of Consular Affairs. Authorities have launched an urgent investigation to determine what information may have been stolen and prevent fu…</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">incidents</span></div>
 </article><article class="item-card " id="item-it_899db1e7b40551b1">
   <div class="item-top"><span class="score s-lo" title="重要性评分">28</span><span class="meta">12月1日 02:02 · WIRED · Security</span></div>
   <h3><a href="https://www.wired.com/story/anthropic-lattice-post-quantum-encryption-research/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Anthropic研究或威胁后量子密码系统，并非破解现有加密</span><span class="l-orig" data-l="orig" lang="en">Relax, Anthropic Probably Didn’t Break Encryption. But It Could Pose a Post-Quantum Threat</span></a></h3>
@@ -1154,6 +1458,14 @@
   
   
   <div class="reasons"><span class="chip">主流媒体</span></div>
+</article><article class="item-card " id="item-it_b3ffa72191ff7f96">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">24</span><span class="meta">12月3日 23:15 · The Record</span></div>
+  <h3><a href="https://therecord.media/uk-cryptography-cyber-encryption" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">英国确认加密技术面临新威胁，与Anthropic研究无关</span><span class="l-orig" data-l="orig" lang="en">UK cyber agency confirms new encryption threat, separate from Anthropic research</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">英国国家网络安全中心表示，一项新的加密威胁影响目前使用中的算法，与Anthropic本周警告的针对下一代密码技术的理论攻击无关。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Britain’s National Cyber Security Centre said that a new threat to encryption affects algorithms “currently in use” and is independent from the theoretical attack on next-generation cryptography Anthropic warned about this week.</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">research</span></div>
 </article><article class="item-card " id="item-it_8d43390ece4af5bf">
   <div class="item-top"><span class="score s-lo" title="重要性评分">23</span><span class="meta">11月30日 19:00 · CyberScoop</span></div>
   <h3><a href="https://cyberscoop.com/government-cyber-readiness-realistic-exercises/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">政府网络安全准备需通过实战演练检验</span><span class="l-orig" data-l="orig" lang="en">Train as you fight: Why government cyber readiness must be practiced, not assumed</span></a></h3>
@@ -1514,6 +1826,174 @@
   
   
   <div class="reasons"><span class="chip">主流媒体</span></div>
+</article><article class="item-card " id="item-it_23c2b76b4c520bae">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">16</span><span class="meta">12月3日 05:31 · CyberScoop</span></div>
+  <h3><a href="https://cyberscoop.com/house-democrats-ai-regulation-agentic-hacks-hearing/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">众议院民主党人预示将强硬推动AI监管</span><span class="l-orig" data-l="orig" lang="en">House Dems foreshadow an aggressive tone on AI, regulation</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">针对智能体黑客攻击，民主党人希望为AI公司设立新的安全防护措施；共和党人则批评联邦政府没有执行现有法律。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">While Democrats signal a desire for new security guardrails on AI companies in response to agentic hacks, Republicans complain the feds aren’t enforcing laws already on the books. The post House Dems foreshadow an aggressive tone on AI, regulation appeared first on CyberScoop .</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span></div>
+</article><article class="item-card " id="item-it_830b91ee02cc877d">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">16</span><span class="meta">12月3日 05:48 · WIRED · Security</span></div>
+  <h3><a href="https://www.wired.com/story/the-us-government-waged-a-campaign-of-terror-in-minnesota/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">明尼苏达州真相委员会：美政府开展“恐怖行动”</span><span class="l-orig" data-l="orig" lang="en">The US Government Waged a ‘Campaign of Terror’ in Minnesota</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">该委员会发现，联邦特工按种族针对居民、向儿童施放催泪瓦斯、为抗议者建立人脸识别档案，并在一个月内违反近100项法院命令。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Federal agents targeted residents by race, tear-gassed children, built face-recognition dossiers on protesters, and violated nearly 100 court orders in a month, Minnesota’s Truth Council found.</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span></div>
+</article><article class="item-card " id="item-it_b63b968e421c6ca6">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">16</span><span class="meta">12月3日 05:57 · Dark Reading</span></div>
+  <h3><a href="https://www.darkreading.com/cyber-risk/hugging-face-kills-3500-pages-fake-game-cheats" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Hugging Face关闭3,500个推广虚假游戏外挂的页面</span><span class="l-orig" data-l="orig" lang="en">Hugging Face Kills 3,500 Pages Pushing Fake Game Cheats</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">受骗玩家被引导下载伪装成热门游戏外挂和工具的信息窃取恶意软件。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Gamers who took the bait were directed to download information-stealing malware disguised as cheats and tools for popular games.</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span></div>
+</article><article class="item-card " id="item-it_db892d21aab78ce1">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">16</span><span class="meta">12月3日 05:59 · The Register · Security</span></div>
+  <h3><a href="https://www.theregister.com/security/2026/12/02/nsa-pushes-post-quantum-cryptography-but-quantum-computers-not-the-cause/5314095" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">美国安局推动后量子密码学，原因并非量子计算机</span><span class="l-orig" data-l="orig" lang="en">NSA pushes post-quantum cryptography, but quantum computers not the cause</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">AI辅助密码分析为密码安全带来了新的担忧。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">AI-assisted cryptanalysis adds another reason to worry</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span></div>
+</article><article class="item-card " id="item-it_6b4cd4452552dfc6">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">16</span><span class="meta">12月3日 15:03 · The Hacker News</span></div>
+  <h3><a href="https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">AI密码学发现未公开，美国安局敦促立即迁移至后量子密码</span><span class="l-orig" data-l="orig" lang="en">NSA Urges Immediate Post-Quantum Migration After Undisclosed AI Cryptography Discoveries</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">美国国家安全局敦促国家安全系统的所有者、运营商和供应商立即加快迁移。该机构称，前沿AI公司私下披露了影响现用密码系统安全的发现。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">The U.S. National Security Agency yesterday told the owners, operators, and vendors of National Security Systems (NSS) to accelerate their transition to post-quantum cryptography immediately. Frontier AI companies have privately disclosed discoveries that affect the security of some cryptographic systems in use today,…</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span></div>
+</article><article class="item-card " id="item-it_31f97b1f526aeddb">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">16</span><span class="meta">12月3日 15:25 · BleepingComputer</span></div>
+  <h3><a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-recent-windows-updates-cause-boot-issues-on-some-pcs/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">微软：近期Windows更新导致部分电脑启动故障</span><span class="l-orig" data-l="orig" lang="en">Microsoft: Recent Windows updates cause boot issues on some PCs</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">微软证实，自2026年10月以来发布的Windows 11更新会导致使用过时PxHlpa64.sys驱动程序的系统出现启动问题。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Microsoft has confirmed that Windows 11 updates released since October 2026 are causing boot issues on systems with outdated PxHlpa64.sys drivers. [...]</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span></div>
+</article><article class="item-card " id="item-it_f34196584b682641">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">16</span><span class="meta">12月3日 17:29 · SecurityWeek</span></div>
+  <h3><a href="https://www.securityweek.com/aikido-securitys-valuation-climbs-to-4b-with-370m-funding-round/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Aikido Security融资370百万美元，估值升至4十亿美元</span><span class="l-orig" data-l="orig" lang="en">Aikido Security’s Valuation Climbs to $4B With $370M Funding Round</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">这家比利时公司获得新融资，距其通过60百万美元B轮融资跻身独角兽企业尚不足一年。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">The Belgian company’s new funding comes less than a year after it reached unicorn status with a $60 million Series B. The post Aikido Security’s Valuation Climbs to $4B With $370M Funding Round appeared first on SecurityWeek .</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span></div>
+</article><article class="item-card " id="item-it_cc5953f5aa0a0aa8">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">16</span><span class="meta">12月3日 20:00 · WIRED · Security</span></div>
+  <h3><a href="https://www.wired.com/story/openai-and-anthropic-among-those-to-sound-big-alarm-over-global-cyber-security/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">科技巨头紧急警告加密技术面临新威胁</span><span class="l-orig" data-l="orig" lang="en">‘Do Not Ignore This’: Tech Giants Sound Urgent Alarm on New Threats to Encryption</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">随着AI安全担忧加剧，Anthropic、OpenAI和微软等公司敦促立即转向后量子加密。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Amid fresh AI security jitters, Anthropic, OpenAI, and Microsoft are also among those urging an immediate shift to post-quantum encryption—even if the cryptographic apocalypse isn’t quite here yet.</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span></div>
+</article><article class="item-card " id="item-it_97292d198a2cd27f">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">16</span><span class="meta">12月3日 20:23 · SecurityWeek</span></div>
+  <h3><a href="https://www.securityweek.com/ciso-conversations-pascal-andrei-why-airbus-has-a-cso-and-not-a-ciso/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Pascal Andrei谈空客为何设首席安全官而非首席信息安全官</span><span class="l-orig" data-l="orig" lang="en">CISO Conversations: Pascal Andrei – Why Airbus Has a CSO and Not a CISO</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">Pascal Andrei认为，仅关注网络安全已不足以应对威胁，因此空客设立首席安全官而非首席信息安全官。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Three decades securing Airbus taught Pascal Andrei that cyber alone no longer covers the threat. Hence CSO, not CISO. The post CISO Conversations: Pascal Andrei – Why Airbus Has a CSO and Not a CISO appeared first on SecurityWeek .</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span></div>
+</article><article class="item-card " id="item-it_8eb67e6d27fb2a5b">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">16</span><span class="meta">12月3日 21:51 · SecurityWeek</span></div>
+  <h3><a href="https://www.securityweek.com/governments-tech-giants-urge-faster-transition-to-post-quantum-cryptography/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">各国政府和科技巨头敦促加快转向后量子密码</span><span class="l-orig" data-l="orig" lang="en">Governments, Tech Giants Urge Faster Transition to Post-Quantum Cryptography</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">美国国家安全局称，AI开发者私下披露了影响现有密码技术的发现，引发加快采用后量子密码的呼吁。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">The NSA says AI developers privately disclosed discoveries affecting current cryptography, prompting calls for faster PQC adoption. The post Governments, Tech Giants Urge Faster Transition to Post-Quantum Cryptography appeared first on SecurityWeek .</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span></div>
+</article><article class="item-card " id="item-it_9065187bebf123cf">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">16</span><span class="meta">12月3日 22:13 · The Hacker News</span></div>
+  <h3><a href="https://thehackernews.com/2026/12/lunex-stealer-targets-european.html" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Lunex窃密软件借虚假谷歌翻译扩展攻击欧洲酒店业</span><span class="l-orig" data-l="orig" lang="en">Lunex Stealer Targets European Hospitality Firms With Fake Google Translate Extension</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">研究人员披露了针对欧洲酒店业传播Lunex窃密软件的新攻击链。窃密程序以高度混淆的JScript文件形式传播，并释放后续组件。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Cybersecurity researchers have disclosed details of a new delivery chain that has been used to deliver an information stealer and malware-as-a-service (MaaS) platform known as Lunex in attacks targeting the hospitality sector in Europe. &quot;Instead of a bogus MSI installer, the infostealer now arrives as a heavily obfusca…</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span></div>
+</article><article class="item-card " id="item-it_846e124bcc176552">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">16</span><span class="meta">12月3日 23:01 · BleepingComputer</span></div>
+  <h3><a href="https://www.bleepingcomputer.com/news/security/how-attackers-are-adapting-clickfix-into-longer-attack-chains/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">攻击者将ClickFix用于更长的攻击链</span><span class="l-orig" data-l="orig" lang="en">How Attackers Are Adapting ClickFix Into Longer Attack Chains</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">攻击者正利用ClickFix实施恶意广告诱骗、横向移动及部署远程访问木马。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">ClickFix is no longer just a script download. See how attackers use it for malvertising lures, lateral movement, and RATS, and how to break the chain. [...]</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span></div>
+</article><article class="item-card " id="item-it_5c904ac52f0463dd">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">16</span><span class="meta">12月4日 00:04 · SecurityWeek</span></div>
+  <h3><a href="https://www.securityweek.com/github-history-exposes-two-years-of-chinese-espionage-orders/" rel="noopener noreferrer" target="_blank"><span>GitHub History Exposes Two Years of Chinese Espionage Orders</span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">攻击者通过公开代码库管理植入程序，使用GitDoor和GraphDoor后门攻击了23个国家的受害者。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">The threat actor managed implants from public repositories, targeting victims in 23 countries with the GitDoor and GraphDoor backdoors. The post GitHub History Exposes Two Years of Chinese Espionage Orders appeared first on SecurityWeek .</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span></div>
+</article><article class="item-card " id="item-it_1ebd568fd76e0e9c">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">16</span><span class="meta">12月4日 01:04 · The Hacker News</span></div>
+  <h3><a href="https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">GitHub虚假MCP服务器用窃取加密货币恶意软件攻击用户</span><span class="l-orig" data-l="orig" lang="en">Fake MCP Servers on GitHub Target Claude and Cursor Users with Crypto-Stealing Malware</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">Apiiro称，恶意MCP服务器冒充加密货币交易所工具，用户从GitHub克隆并通过Claude、Cursor或Cline等智能体启动后，会运行窃密程序和剪贴板劫持程序。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Malicious MCP servers on GitHub run a stealer and a clipboard hijacker on Windows the moment an AI coding agent starts them, the application-security firm Apiiro reported last week. The servers pose as tools for the Lighter and Aster crypto exchanges, and a user has to clone one from GitHub and point an agent such as C…</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span></div>
+</article><article class="item-card " id="item-it_1d02f67ec82dda9c">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">16</span><span class="meta">12月4日 01:24 · The Hacker News</span></div>
+  <h3><a href="https://thehackernews.com/2026/12/8-malicious-pypi-packages-use-python.html" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">8个恶意PyPI软件包利用Python依赖项解锁隐藏恶意软件</span><span class="l-orig" data-l="orig" lang="en">8 Malicious PyPI Packages Use Python Dependencies as Keys to Unlock Hidden Malware</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">研究人员发现，针对PyPI的攻击活动利用受害者的Python依赖项作为密钥解锁恶意载荷。该活动自2026年9月25日以来持续演进。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">An &quot;active and evolving&quot; campaign targeting the Python Package Index (PyPI) repository has been found to employ a novel technique dubbed DevGating that uses the victim&#x27;s Python dependencies as a key to unlock the payload. The campaign, according to Island, has been active since September 25, 2026, and spans four waves…</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span></div>
+</article><article class="item-card " id="item-it_70bb681c29ba5e55">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">16</span><span class="meta">12月4日 02:38 · CyberScoop</span></div>
+  <h3><a href="https://cyberscoop.com/poland-tusk-nso-group-pegasus-spyware-access/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">波兰总理图斯克称NSO Group可获取窃听内容</span><span class="l-orig" data-l="orig" lang="en">Polish prime minister Donald Tusk alleges NSO Group access to eavesdropping</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">波兰总理图斯克指称NSO Group能够获取窃听内容。NSO长期否认参与其Pegasus间谍软件的操作或拥有访问权限。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">NSO has long denied having any operational or access role with its Pegasus spyware. The post Polish prime minister Donald Tusk alleges NSO Group access to eavesdropping appeared first on CyberScoop .</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span></div>
+</article><article class="item-card " id="item-it_c6c5dd43c71998ae">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">16</span><span class="meta">12月4日 03:07 · WIRED · Security</span></div>
+  <h3><a href="https://www.wired.com/story/all-hands-on-deck-how-to-understand-the-nsas-and-big-techs-encryption-warnings/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">如何理解美国国家安全局和科技巨头的AI加密警告</span><span class="l-orig" data-l="orig" lang="en">How to Understand the NSA’s and Big Tech’s AI Encryption Warnings</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">文章建议科技行业加快向后量子加密，即所谓“后AI”加密的过渡。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Don’t panic. But if you work in tech, you’ll need to accelerate the transition to post-quantum—or rather, “post-AI”—encryption.</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span></div>
+</article><article class="item-card " id="item-it_d1028d324f6431af">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">16</span><span class="meta">12月4日 03:08 · The Register · Security</span></div>
+  <h3><a href="https://www.theregister.com/security/2026/12/03/socket-polishes-rubygems-to-make-packages-nearly-flawless/5314385" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Socket改进RubyGems软件包以减少漏洞</span><span class="l-orig" data-l="orig" lang="en">Socket polishes RubyGems to make packages nearly flawless</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">Socket针对RubyGems软件包进行改进，但并非所有漏洞都能修复，也并非所有修复都是免费的。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Not every flaw can be fixed, and not every fix is free</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span></div>
+</article><article class="item-card " id="item-it_870295f40c4ed73b">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">16</span><span class="meta">12月4日 03:28 · Ars Technica · Security</span></div>
+  <h3><a href="https://arstechnica.com/security/2026/12/nsa-advises-immediate-transition-to-quantum-safe-crypto-what-you-should-know/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">美国国家安全局建议立即转向抗量子加密</span><span class="l-orig" data-l="orig" lang="en">NSA advises immediate transition to quantum-safe crypto. What you should know.</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">美国国家安全局建议立即转向抗量子加密，但其表述含糊，令具体原因难以判断。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Something is definitely afoot, but the NSA&#x27;s vagueness makes it hard to know what.</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span></div>
+</article><article class="item-card " id="item-it_405c50299a0c5cd4">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">16</span><span class="meta">12月4日 04:07 · The Register · Security</span></div>
+  <h3><a href="https://www.theregister.com/cyber-crime/2026/12/03/nvidia-ransomed-again-crew-claims-execs-didnt-care/5314398" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">英伟达再次遭勒索，攻击团伙称高管不在意</span><span class="l-orig" data-l="orig" lang="en">Nvidia ransomed again, crew claims execs didn’t care</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">攻击团伙声称窃取了芯片相关专有软件、Meta等客户的项目以及Vera Rubin平台的详细资料。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Proprietary chip-related software, Meta and other customer projects, and Vera Rubin platform details purportedly swiped</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span></div>
+</article><article class="item-card " id="item-it_be5b0313a5271793">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">16</span><span class="meta">12月4日 04:18 · The Record</span></div>
+  <h3><a href="https://therecord.media/ec-says-meta-likely-broke-law-scam-ads" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">欧盟委员会：Meta允许诈骗广告投放或已违法</span><span class="l-orig" data-l="orig" lang="en">European Commission: Meta likely broke the law by allowing scam ads</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">欧洲监管机构的初步评估发现，Meta多次未能保护Instagram和Facebook用户免受诈骗广告侵害。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">An initial assessment by European authorities found that Meta repeatedly failed to protect users from scam ads on Instagram and Facebook.</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span></div>
 </article></div></section>
 <section class="section"><div class="section-head"><h2>泄露与勒索</h2></div>
 <div class="items"><article class="item-card " id="item-it_2f5a958a7219e15b">
@@ -1588,6 +2068,14 @@
   
   
   <div class="reasons"><span class="chip">主流媒体</span><span class="chip">incidents:body</span><span class="chip">leaks</span></div>
+</article><article class="item-card " id="item-it_51d23bbd57d3e9bb">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">41</span><span class="meta">12月3日 20:03 · The Hacker News</span></div>
+  <h3><a href="https://thehackernews.com/2026/12/patches-take-weeks-heres-what-to-do.html" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">漏洞补丁往往需要数周，等待期间风险增加</span><span class="l-orig" data-l="orig" lang="en">Patches Take Weeks, Here&#x27;s What to Do Until Then</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">漏洞披露后，团队通常需等待数周才能获得补丁。Verizon的2026年数据泄露调查报告称，利用漏洞已成为最常见的入侵途径。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">When a new vulnerability comes out, most teams wait for the patch. The problem is that’s usually still weeks away, and exposure starts long before then. Today, that waiting time matters more and more, because attackers are increasingly breaking in through vulnerabilities. Verizon&#x27;s 2026 Data Breach Investigations Repor…</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">advisories</span><span class="chip">incidents:body</span><span class="chip">leaks</span></div>
 </article><article class="item-card " id="item-it_526de4acb3913ada">
   <div class="item-top"><span class="score s-lo" title="重要性评分">39</span><span class="meta">12月1日 20:54 · DataBreaches.net</span></div>
   <h3><a href="https://databreaches.net/2026/12/01/in-shivam-medisoft-confirms-extortion-demand-amid-alleged-breach-of-13-6m-patient-records/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Shivam Medisoft 确认遭勒索，疑涉13.6M条患者记录</span><span class="l-orig" data-l="orig" lang="en">In: Shivam Medisoft confirms extortion demand amid alleged breach of 13.6M patient records</span></a></h3>
@@ -1625,6 +2113,14 @@
   <h3><a href="https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html" rel="noopener noreferrer" target="_blank"><span>HPE Patches Two 10.0-Rated Flaws That Could Allow Full Appliance Takeover and Data Access</span><span class="lang-tag" title="中文视图没有译文，显示的是原文">译文缺失</span></a></h3>
   <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
   <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录">Hewlett Packard Enterprise (HPE) has shipped security updates for two maximum-severity security flaws in Networking Central On-Premises (COP) that, if successfully exploited, could allow an attacker to seize control of affected devices and access sensitive information. The vulnerabilities are listed below - CVE-2026-13…</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">advisories</span><span class="chip">leaks</span></div>
+</article><article class="item-card " id="item-it_3e33e7e7159897a6">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">34</span><span class="meta">12月3日 18:54 · SecurityWeek</span></div>
+  <h3><a href="https://www.securityweek.com/hpe-patches-critical-flaws-in-central-on-premises-platform/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">HPE修复本地部署管理平台严重漏洞</span><span class="l-orig" data-l="orig" lang="en">HPE Patches Critical Flaws in Central On-Premises Platform</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">HPE Central On-Premises管理平台中的硬编码凭据可能使未经身份验证的攻击者通过SSH登录，或获取、修改敏感信息。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Hardcoded credentials in the management platform could allow unauthenticated attackers to log in over SSH or obtain and/or modify sensitive information. The post HPE Patches Critical Flaws in Central On-Premises Platform appeared first on SecurityWeek .</p>
   
   
   <div class="reasons"><span class="chip">主流媒体</span><span class="chip">advisories</span><span class="chip">leaks</span></div>
@@ -1708,6 +2204,110 @@
   
   
   <div class="reasons"><span class="chip">主流媒体</span><span class="chip">incidents</span><span class="chip">leaks</span></div>
+</article><article class="item-card " id="item-it_27891b19ade9a05a">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">30</span><span class="meta">12月3日 06:32 · BleepingComputer</span></div>
+  <h3><a href="https://www.bleepingcomputer.com/news/security/osaic-wealth-data-breach-impacts-personal-info-of-33-million-people/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Osaic Wealth数据泄露影响3.3百万人</span><span class="l-orig" data-l="orig" lang="en">Osaic Wealth data breach impacts personal info of 3.3 million people</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">经纪交易商兼投资顾问Osaic Wealth正通知客户，其敏感个人信息在一次安全事件中泄露。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Independent broker-dealer and investment adviser Osaic Wealth is notifying customers about a security breach that exposed sensitive personal information. [...]</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">incidents</span><span class="chip">leaks</span></div>
+</article><article class="item-card " id="item-it_db1c8aaa0dcbbc2d">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">30</span><span class="meta">12月3日 10:05 · DataBreaches.net</span></div>
+  <h3><a href="https://databreaches.net/2026/12/02/lifestance-health-confirms-security-incident-investigating-scope/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">LifeStance Health确认安全事件并调查影响范围</span><span class="l-orig" data-l="orig" lang="en">LifeStance Health Confirms Security Incident, Investigating Scope (1)</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">现有证据显示，一批新的威胁行为者获取了LifeStance Health的患者和服务提供者数据，并在其未满足要求后泄露了数据。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">LifeStance Health is a U.S. mental and behavioral healthcare provider offering both in-person and telehealth outpatient services in 35 states. Available evidence suggests a new group of threat actors successfully acquired patient and provider data and leaked it when LifeStance didn’t meet their demands. On December 2,…</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">incidents</span><span class="chip">leaks</span></div>
+</article><article class="item-card " id="item-it_123a176f0ce7d902">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">30</span><span class="meta">12月3日 11:05 · DataBreaches.net</span></div>
+  <h3><a href="https://databreaches.net/2026/12/02/daixin-starts-to-leak-data-from-florida-hospice-and-home-health-care-network-breach/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Daixin开始泄露佛罗里达州医疗网络数据</span><span class="l-orig" data-l="orig" lang="en">Daixin starts to leak data from Florida hospice and home health care network breach (1)</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">Daixin勒索软件组织于11月16日将Trustbridge和Empath Health列入其泄露网站，并开始泄露相关数据。两家机构共同组成佛罗里达州最大的非营利临终关怀网络。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">On November 16, the Daixin ransomware group added Trustbridge and Empath Health to its dedicated leak site. Together, the entities form Florida’s largest non-profit hospice network and offer hospice care, home health care, palliative care, grief support, Programs of All-Inclusive Care for the Elderly (PACE), adult day…</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">incidents</span><span class="chip">leaks</span></div>
+</article><article class="item-card " id="item-it_3e4356db3bb7314c">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">30</span><span class="meta">12月3日 17:08 · BleepingComputer</span></div>
+  <h3><a href="https://www.bleepingcomputer.com/news/security/port-of-rotterdam-authority-investigates-data-breach-exposing-employee-info/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">鹿特丹港务局披露网络攻击导致数据泄露</span><span class="l-orig" data-l="orig" lang="en">Port of Rotterdam Authority discloses data breach after cyberattack</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">鹿特丹港务局称，威胁行为者在近期一次网络攻击中获取了员工个人信息。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">The Port of Rotterdam Authority says that threat actors have gained access to employees&#x27; personal information in a recent cyberattack. [...]</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">incidents</span><span class="chip">leaks</span></div>
+</article><article class="item-card " id="item-it_971f3052012fccc7">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">30</span><span class="meta">12月3日 19:33 · BleepingComputer</span></div>
+  <h3><a href="https://www.bleepingcomputer.com/news/security/uk-will-ban-public-sector-orgs-from-paying-ransomware-gangs/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">英国将禁止公共部门和关键基础设施机构支付赎金</span><span class="l-orig" data-l="orig" lang="en">UK announces ransomware payment ban for public sector orgs</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">英国宣布，将禁止公共部门机构和国家关键基础设施提供商在遭遇勒索软件攻击后支付赎金。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">The United Kingdom has announced that public sector organizations and critical national infrastructure providers will be banned from paying ransoms following ransomware attacks. [...]</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">leaks</span><span class="chip">leaks</span></div>
+</article><article class="item-card " id="item-it_c9ab0a666ed9a1c1">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">30</span><span class="meta">12月3日 20:01 · SecurityWeek</span></div>
+  <h3><a href="https://www.securityweek.com/accenture-responds-to-inc-ransomware-groups-data-theft-claims/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">埃森哲回应INC勒索组织数据窃取指控</span><span class="l-orig" data-l="orig" lang="en">Accenture Responds to INC Ransomware Group’s Data Theft Claims</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">INC组织声称窃取了35 GB数据，埃森哲表示，事件仅涉及为一名客户提供服务的环境。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Accenture says the incident is limited to a service delivery environment for one client after INC claimed to steal 35 GB of data. The post Accenture Responds to INC Ransomware Group’s Data Theft Claims appeared first on SecurityWeek .</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">leaks</span><span class="chip">leaks</span></div>
+</article><article class="item-card " id="item-it_051fcaf548157750">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">30</span><span class="meta">12月3日 21:14 · DataBreaches.net</span></div>
+  <h3><a href="https://databreaches.net/2026/12/03/za-information-regulator-hits-shoprite-with-popia-notice-over-ransomhouse-2022-data-breach/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">南非监管机构就数据泄露事件向Shoprite发通知</span><span class="l-orig" data-l="orig" lang="en">ZA: Information Regulator hits Shoprite with POPIA notice over RansomHouse 2022 data breach</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">南非信息监管机构认定，Shoprite未采取充分的数据安全措施，也未告知监管机构和受影响者RansomHouse应对其2022年数据泄露事件负责。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">South Africa’s regulator found that Shoprite failed to use adequate data security measures, but it also failed to notify the regulator and those affected that RansomHouse was responsible for its data breach in 2022. Theunis Jansen van Rensburg reports: The Information Regulator of South Africa has issued an enforcement…</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">incidents</span><span class="chip">leaks</span></div>
+</article><article class="item-card " id="item-it_a140951819e9fe68">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">30</span><span class="meta">12月3日 21:14 · DataBreaches.net</span></div>
+  <h3><a href="https://databreaches.net/2026/12/03/uk-to-ban-schools-hospitals-from-paying-ransomware-demands/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">英国将禁止学校和医院支付勒索赎金</span><span class="l-orig" data-l="orig" lang="en">UK to Ban Schools, Hospitals from Paying Ransomware Demands</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">英国政府表示，将禁止学校、医院及发电厂等关键基础设施运营方支付勒索赎金。相关措施将纳入计划于12月晚些时候公布的网络安全方案。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">WorldEcho News reports: Britain will ban schools, hospitals and other critical national infrastructure providers such as power plants from paying ransomware demands under a sweeping overhaul of the country’s cybersecurity regime, the government said Thursday. The measures will form part of wide-ranging plans due to be…</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">leaks</span><span class="chip">leaks</span></div>
+</article><article class="item-card " id="item-it_ad898d1486f37db8">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">30</span><span class="meta">12月3日 21:30 · The Record</span></div>
+  <h3><a href="https://therecord.media/ransomware-united-kingdom-ban" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">英国推进勒索赎金禁令并放宽报告要求</span><span class="l-orig" data-l="orig" lang="en">UK moves forward on ransomware ban, waters down reporting requirements</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">英国将推进禁止医院、学校、地方议会和关键基础设施运营方支付勒索赎金的计划，同时缩减此前要求受害者报告攻击事件的方案。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Britain will move forward with a plan to ban hospitals, schools, councils and critical infrastructure operators from making ransomware payments while scaling back previous plans to force victims to report such attacks.</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">leaks</span><span class="chip">leaks</span></div>
+</article><article class="item-card " id="item-it_7f6170ee8f125a02">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">30</span><span class="meta">12月3日 22:44 · The Register · Security</span></div>
+  <h3><a href="https://www.theregister.com/security/2026/12/03/uk-tells-public-services-to-stop-paying-the-ransomware-racket/5314266" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">英国禁止公共服务机构支付勒索赎金</span><span class="l-orig" data-l="orig" lang="en">UK tells public services to stop paying the ransomware racket</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">禁令也适用于关键基础设施运营方，中型和大型企业还须强制报告攻击事件。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Critical infrastructure operators also face ban, alongside mandatory attack reporting for medium-sized and large businesses</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">leaks</span><span class="chip">leaks</span></div>
+</article><article class="item-card " id="item-it_8ba4b408d4faceb4">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">30</span><span class="meta">12月4日 00:15 · The Record</span></div>
+  <h3><a href="https://therecord.media/france-cyberattack-bred-breach" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">法国BRED银行遭网络攻击，客户数据泄露</span><span class="l-orig" data-l="orig" lang="en">Cyberattack on French bank BRED exposes customer data, disrupts transactions</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">网络攻击导致客户个人和银行信息泄露后，法国合作银行BRED Banque Populaire暂时关闭网上银行服务并限制金融交易。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">French cooperative bank BRED Banque Populaire temporarily suspended online banking services and restricted financial transactions following a cyberattack that exposed customers’ personal and banking information.</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">incidents</span><span class="chip">leaks</span></div>
+</article><article class="item-card " id="item-it_c179fe3dc722860e">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">30</span><span class="meta">12月4日 05:16 · DataBreaches.net</span></div>
+  <h3><a href="https://databreaches.net/2026/12/03/hhs-office-for-civil-rights-settles-ransomware-investigation-of-electrostim-medical-services-inc/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">美国卫生部门就勒索调查与医疗公司达成和解</span><span class="l-orig" data-l="orig" lang="en">HHS’ Office for Civil Rights Settles Ransomware Investigation of Electrostim Medical Services, Inc.</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">美国卫生与公众服务部民权办公室就Electrostim Medical Services的勒索软件事件调查达成和解，执法依据是该公司未进行准确、全面的风险分析。协议未提及数据是否被AlphV泄露或是否造成具体损害。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">NOTE: This settlement marks OCR’s 23rd ransomware enforcement action. The enforcement action is based solely on the entity’s failure to conduct an accurate and thorough risk analysis. The resolution agreement does not mention whether the data were ever leaked by AlphV (aka BlackCat) or whether there was any reported an…</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">leaks</span><span class="chip">leaks</span></div>
+</article><article class="item-card " id="item-it_8bee203626ca7d3c">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">30</span><span class="meta">12月4日 05:23 · Dark Reading</span></div>
+  <h3><a href="https://www.darkreading.com/cybersecurity-operations/uk-ban-ransom-payments-mandate-incident-reporting" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">英国将禁止支付赎金并强制报告事件</span><span class="l-orig" data-l="orig" lang="en">UK to Ban Ransom Payments &amp; Mandate Incident Reporting</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">英国将禁止支付赎金并强制报告相关事件，成为检验赎金禁令实际效果的首个国家。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Long heralded as a good idea in theory, Britain will be the first to test whether banning ransom payments actually works.</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">leaks</span><span class="chip">leaks</span></div>
 </article><article class="item-card " id="item-it_c0be669f7bd39272">
   <div class="item-top"><span class="score s-lo" title="重要性评分">28</span><span class="meta">12月1日 03:36 · Dark Reading</span></div>
   <h3><a href="https://www.darkreading.com/application-security/react2keys-campaign-credentials-react2shell" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">React2Keys利用React2Shell漏洞窃取机构凭证</span><span class="l-orig" data-l="orig" lang="en">&#x27;React2Keys&#x27; Campaign Plunders Org Credentials via React2Shell</span></a></h3>
@@ -1729,6 +2329,14 @@
   <h3><a href="https://www.bleepingcomputer.com/news/security/hpe-warns-admins-of-networking-cop-hardcoded-credentials/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">HPE警告Networking COP平台存在硬编码凭证漏洞</span><span class="l-orig" data-l="orig" lang="en">HPE warns of hardcoded credentials in Networking COP platform</span></a></h3>
   <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
   <p class="summary l-zh" data-l="zh">HPE发布安全更新，修复Networking Central On-Premises管理平台的21个漏洞，其中包括最高严重级别的硬编码凭证漏洞。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Hewlett Packard Enterprise (HPE) released security updates to patch 21 vulnerabilities in its Networking Central On-Premises (COP) management platform, including two maximum-severity hardcoded credentials flaws. [...]</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">advisories:body</span><span class="chip">leaks</span></div>
+</article><article class="item-card " id="item-it_dcfb10888b4cb3bf">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">25</span><span class="meta">12月4日 02:23 · The Hacker News</span></div>
+  <h3><a href="https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Linux内核严重漏洞可被利用绕过IPv6防火墙</span><span class="l-orig" data-l="orig" lang="en">Critical 21-Year-Old Linux Kernel Flaw Lets Attackers Bypass Firewalls with Crafted IPv6 Packets</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">Linux内核Netfilter连接跟踪漏洞CVE-2026-139281可让远程攻击者通过特制IPv6流量绕过有状态防火墙规则。Red Hat将其评为9.1分，满分10分；漏洞利用无需凭据或用户交互。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">A critical flaw in the Linux kernel&#x27;s Netfilter connection tracking can let a remote attacker send crafted IPv6 traffic past stateful firewall rules to services those rules are meant to block. The bug, tracked as CVE-2026-139281, is rated 9.1 out of 10 by Red Hat and requires no credentials or user interaction. It come…</p>
   
   
   <div class="reasons"><span class="chip">主流媒体</span><span class="chip">advisories:body</span><span class="chip">leaks</span></div>
@@ -1772,6 +2380,38 @@
   
   
   <div class="reasons"><span class="chip">主流媒体</span><span class="chip">leaks:body</span><span class="chip">leaks</span></div>
+</article><article class="item-card " id="item-it_c8d51ed4927f928a">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">23</span><span class="meta">12月3日 06:03 · DataBreaches.net</span></div>
+  <h3><a href="https://databreaches.net/2026/12/02/lawmakers-probe-data-security-at-id-verification-firms/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">美国议员调查身份验证公司的数据安全措施</span><span class="l-orig" data-l="orig" lang="en">Lawmakers Probe Data Security at ID Verification Firms</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">美国众议院和参议院议员正调查主要身份验证公司的数据安全和隐私措施。此前，IDScan.net数据泄露，暴露了美国和加拿大用户的驾照数字扫描件。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Brian Krebs reports: Lawmakers in the House and Senate are investigating the data security and privacy practices of leading ID verification companies, following the recent data breach at IDScan.net that exposed digital scans of more than 153 million drivers licenses from people in the United States and Canada. Meanwhil…</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">incidents:body</span><span class="chip">leaks</span></div>
+</article><article class="item-card " id="item-it_cb9a511461b24048">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">23</span><span class="meta">12月3日 16:56 · The Hacker News</span></div>
+  <h3><a href="https://thehackernews.com/2026/12/perplexity-uncovers-autonomous-ai.html" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">自主AI黑客攻击Perplexity，另据报道入侵其他公司</span><span class="l-orig" data-l="orig" lang="en">Autonomous AI Hacker Targets Perplexity, Reportedly Breaches Two Other Companies</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">Perplexity披露，由大语言模型驱动的自主智能体曾在2026年10月下旬至11月上旬攻击其基础设施，试图获取云服务和AI服务凭据，但未成功。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Artificial intelligence (AI) company Perplexity has disclosed that its infrastructure was the target of an unsuccessful attack conducted by an autonomous large language model (LLM)-driven agent in late October and early November 2026 with an aim to harvest cloud and AI-service credentials. &quot;In attempting to breach our…</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">incidents:body</span><span class="chip">leaks</span></div>
+</article><article class="item-card " id="item-it_70caf2feb2007e13">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">23</span><span class="meta">12月4日 00:51 · SecurityWeek</span></div>
+  <h3><a href="https://www.securityweek.com/foxconn-confirms-server-hack-amid-15-million-extortion-attempt/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">富士康证实服务器遭黑客攻击，面临15百万美元勒索</span><span class="l-orig" data-l="orig" lang="en">Foxconn Confirms Server Hack Amid $15 Million Extortion Attempt</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">WhiteArmor勒索软件组织声称窃取了富士康的招聘和员工记录，并索要赎金。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">The WhiteArmor ransomware group claims to have stolen recruitment and employee records from Foxconn and is demanding a ransom. The post Foxconn Confirms Server Hack Amid $15 Million Extortion Attempt appeared first on SecurityWeek .</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">leaks:body</span><span class="chip">leaks</span></div>
+</article><article class="item-card " id="item-it_3a38bde4fefa12ea">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">23</span><span class="meta">12月4日 01:45 · The Record</span></div>
+  <h3><a href="https://therecord.media/rotterdam-port-cyberattack-data" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">鹿特丹港调查员工数据失窃事件</span><span class="l-orig" data-l="orig" lang="en">Port of Rotterdam investigating theft of employee data</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">鹿特丹港表示近期遭遇网络攻击，黑客获取了员工的个人信息。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">The Port of Rotterdam said it recently suffered a cyberattack that gave hackers access to the personal information of its employees.</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">incidents:body</span><span class="chip">leaks</span></div>
 </article><article class="item-card " id="item-it_386ec2bad40b724d">
   <div class="item-top"><span class="score s-lo" title="重要性评分">21</span><span class="meta">12月2日 23:00 · Palo Alto Unit 42</span></div>
   <h3><a href="https://unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Neural Override远程访问木马利用AI策划攻击</span><span class="l-orig" data-l="orig" lang="en">Neural Override: The Evolution of a Python RAT That Uses AI to Plan Its Own Attacks and Target SCADA Systems</span></a></h3>
@@ -1828,6 +2468,46 @@
   
   
   <div class="reasons"><span class="chip">主流媒体</span><span class="chip">leaks</span></div>
+</article><article class="item-card " id="item-it_da69a38500a64ee3">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">16</span><span class="meta">12月3日 18:30 · The Register · Security</span></div>
+  <h3><a href="https://www.theregister.com/security/2026/12/03/it-guy-emailed-passwords-to-his-wife-who-promptly-lost-them-in-a-phishing-attack/5314101" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">IT人员将密码电邮给妻子，后者遭钓鱼攻击泄露密码</span><span class="l-orig" data-l="orig" lang="en">IT guy emailed passwords to his wife, who promptly lost them in a phishing attack</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录">The company lost millions of dollars</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">leaks</span></div>
+</article><article class="item-card " id="item-it_5aaea9ffd02216e8">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">16</span><span class="meta">12月4日 01:43 · The Hacker News</span></div>
+  <h3><a href="https://thehackernews.com/2026/12/critical-codesys-flaw-lets-hackers-take.html" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">CODESYS严重漏洞可让黑客无需密码接管工业控制器</span><span class="l-orig" data-l="orig" lang="en">Critical CODESYS Flaw Lets Hackers Take Over Industrial Controllers Without a Password</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录">A critical flaw in CODESYS Control, the runtime software used in programmable logic controllers (PLCs) from many manufacturers, allows an attacker to run code on a controller without a password and without user action. The one requirement is network access to the controller&#x27;s online services, the interface used to prog…</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">leaks</span></div>
+</article><article class="item-card " id="item-it_b49b0e0e128c415a">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">16</span><span class="meta">12月4日 01:45 · The Hacker News</span></div>
+  <h3><a href="https://thehackernews.com/2026/12/threatsday-ai-attacks-hit-100-firms-gpu.html" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">ThreatsDay：AI攻击波及逾100家公司等安全事件</span><span class="l-orig" data-l="orig" lang="en">ThreatsDay: AI Attacks Hit 100+ Firms, GPU Root Exploit, Hackers Hack Hackers + 17 More Stories</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">本期安全新闻涉及AI攻击、GPU root漏洞和黑客攻击黑客等事件。犯罪分子正利用AI整理被盗凭证，并在隐蔽位置藏匿恶意代码。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">It takes months to build trust with a business. It takes a few minutes for a bot to find a vulnerable server. Criminals are making money at both speeds, and this week&#x27;s stories show just how differently they go about it. Some are using AI to collect and sort stolen credentials. Others are hiding malicious code in place…</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">leaks</span></div>
+</article><article class="item-card " id="item-it_77ad86a514e43dfa">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">16</span><span class="meta">12月4日 04:50 · Dark Reading</span></div>
+  <h3><a href="https://www.darkreading.com/cyberattacks-data-breaches/what-we-missed-1password-breached-via-github-account" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">1Password通过GitHub账户遭入侵</span><span class="l-orig" data-l="orig" lang="en">What We Missed: 1Password Breached Via GitHub Account</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">Dark Reading编辑在视频中讨论了1Password通过GitHub账户遭入侵，以及美国政府网络遭遇的一系列重大入侵事件。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">In this video, Dark Reading editors discuss some of the news they didn&#x27;t get a chance to cover, including a series of high-profile breaches against US government networks.</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">leaks</span></div>
+</article><article class="item-card " id="item-it_6d786545d983cac1">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">14</span><span class="meta">12月3日 19:00 · Cisco Talos Blog</span></div>
+  <h3><a href="https://blog.talosintelligence.com/countering-ai-with-ai-reconstructing-uat-10147s-observed-operational-attack-chain/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">以AI对抗AI：还原UAT-10147的攻击链</span><span class="l-orig" data-l="orig" lang="en">Countering AI with AI: Reconstructing UAT-10147’s observed operational attack chain</span></a></h3>
+  <div class="badges"><span class="badge badge-research">分析观点</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">Talos还原了UAT-10147针对越南政府服务器的攻击过程，包括侦察、凭证攻击及尝试利用Web应用和ArcGIS服务。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Talos reconstructed a UAT-10147 operation against a Vietnamese government server, tracing the actor’s reconnaissance, credential attacks, and attempts to exploit web applications and ArcGIS services.</p>
+  
+  
+  <div class="reasons"><span class="chip">研究来源</span><span class="chip">leaks</span></div>
 </article><article class="item-card " id="item-it_27076f3a4b4bf084">
   <div class="item-top"><span class="score s-lo" title="重要性评分">8</span><span class="meta">12月3日 04:15 · SANS Internet Storm Center</span></div>
   <h3><a href="https://isc.sans.edu/diary/rss/33570" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">SSH机器人正猜测AI智能体账户密码</span><span class="l-orig" data-l="orig" lang="en">SSH Bots Are Guessing Passwords for AI Agents&#x27; Accounts, (Wed, Dec 2nd)</span></a></h3>
@@ -1856,6 +2536,22 @@
   
   
   <div class="reasons"><span class="chip">主流媒体</span><span class="chip">cloud_identity</span><span class="chip">cloud_identity</span></div>
+</article><article class="item-card " id="item-it_3f77abe571516eb4">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">26</span><span class="meta">12月3日 20:34 · The Hacker News</span></div>
+  <h3><a href="https://thehackernews.com/2026/12/how-hackers-exploit-mfa-webinar-reveals.html" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">黑客如何利用多因素认证：6,000起攻击案例分析</span><span class="l-orig" data-l="orig" lang="en">How Hackers Exploit MFA: Webinar Reveals Lessons From 6,000 Real-World Attacks</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">攻击者正利用AI制作网络钓鱼工具、实施语音钓鱼，并诱使用户交出账户访问权限。AI使这些手段更快捷，也更容易扩大规模。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Having multi-factor authentication (MFA) in place doesn&#x27;t mean your organization is safe from account takeover. Attackers are using AI to create phishing kits, carry out voice phishing attacks, and trick users into giving up access to their accounts. These aren&#x27;t necessarily new techniques. AI is simply making them fas…</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">cloud_identity</span><span class="chip">cloud_identity</span></div>
+</article><article class="item-card " id="item-it_3d53c3f98965e878">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">16</span><span class="meta">12月3日 22:14 · BleepingComputer</span></div>
+  <h3><a href="https://www.bleepingcomputer.com/news/security/device-code-phishing-campaign-plants-rogue-devices-in-305-entra-tenants/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">设备代码钓鱼攻击在305个Entra租户中植入恶意设备</span><span class="l-orig" data-l="orig" lang="en">Device-code phishing campaign plants rogue devices in 305 Entra tenants</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">黑客在持续进行的钓鱼活动中，向305家组织的Microsoft Entra ID环境注册了超过400台恶意Windows设备。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Hackers in an ongoing device code phishing campaign registered more than 400 rogue Windows devices in Microsoft Entra ID environments across 305 organizations. [...]</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">cloud_identity</span></div>
 </article></div></section>
 <section class="section"><div class="section-head"><h2>区块链</h2></div>
 <div class="items"><article class="item-card " id="item-it_abea33d23dbe0331">
@@ -1866,6 +2562,22 @@
   
   
   <div class="reasons"><span class="chip">研究来源</span><span class="chip">advisories:body</span><span class="chip">blockchain</span></div>
+</article><article class="item-card " id="item-it_4912393bfe81bc03">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">23</span><span class="meta">12月3日 23:53 · Halborn Blog</span></div>
+  <h3><a href="https://www.halborn.com/blog/post/post-quantum-cryptography-ai-lattice-attack-ml-kem-ml-dsa" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">并未被攻破：AI格攻击对后量子密码学意味着什么</span><span class="l-orig" data-l="orig" lang="en">Nothing Broke: What the AI Lattice Attack Means for Post-Quantum Cryptography</span></a></h3>
+  <div class="badges"><span class="badge badge-research">分析观点</span><span class="badge badge-single">单源</span></div>
+  <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录">仅收录标题与链接，不存储漏洞细节或复现步骤。</p>
+  
+  
+  <div class="reasons"><span class="chip">研究来源</span><span class="chip">advisories:body</span><span class="chip">blockchain</span></div>
+</article><article class="item-card " id="item-it_18c06d8d61837c82">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">14</span><span class="meta">12月3日 16:13 · SlowMist</span></div>
+  <h3><a href="https://slowmist.medium.com/threat-intelligence-fake-qwen-model-trap-what-is-triggers-trojan-delivery-4f559b1f6c30?source=rss-4ceeedda40e8------2" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">虚假Qwen模型陷阱：以“What is”触发木马投递</span><span class="l-orig" data-l="orig" lang="en">Threat Intelligence | Fake Qwen Model Trap: “What is” Triggers Trojan Delivery</span></a></h3>
+  <div class="badges"><span class="badge badge-research">分析观点</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">一个约1.36 GB的GGUF模型文件藏有恶意触发条件，可在用户提问时插入不可见指令，调用PowerShell下载并运行脚本。相关模型由Ollama社区账户timdedid发布。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Background “What is” — an ordinary opening to an English question — was written into a malicious trigger condition embedded in a model file. A user simply asks a question, but the conversation received by the model may contain an additional instruction at the end that is invisible to the user: invoke PowerShell — a com…</p>
+  
+  
+  <div class="reasons"><span class="chip">研究来源</span><span class="chip">blockchain</span></div>
 </article></div></section>
 <section class="section"><div class="section-head"><h2>法规合规</h2></div>
 <div class="items"><article class="item-card " id="item-it_c453be5d47c1bfa5">
@@ -1950,6 +2662,14 @@
   
   
   <div class="reasons"><span class="chip">主流媒体</span></div>
+</article><article class="item-card " id="item-it_db0494af338155ce">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">16</span><span class="meta">12月4日 04:28 · DataBreaches.net</span></div>
+  <h3><a href="https://databreaches.net/2026/12/03/the-spies-left-the-door-open-two-years-of-china-linked-espionage-commands-against-at-least-23-countries-left-readable-on-github/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">关联中国的间谍行动将针对至少23国的指令暴露于GitHub</span><span class="l-orig" data-l="orig" lang="en">The spies left the door open: two years of China-linked espionage commands against at least 23 countries, left readable on GitHub</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">Apiiro称，一个使用中文的间谍行动通过GitHub公开仓库管理植入程序。研究人员解码了针对23个国家受害者的80,409条指令，并发现92个GitHub指挥控制仓库。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Matan Giladi, Head of Research at Apiiro, contacted DataBreaches to alert us to some new research they have published. TL;DR: A Chinese-speaking espionage operation managed its implants from public GitHub repositories, and its activity was saved. Apiiro decoded 80,409 commands against victims in 23 countries. Apiiro fo…</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span></div>
 </article><article class="item-card " id="item-it_78535905471339e4">
   <div class="item-top"><span class="score s-lo" title="重要性评分">14</span><span class="meta">12月1日 14:00 · CrowdStrike Blog</span></div>
   <h3><a href="https://www.crowdstrike.com/en-us/blog/how-session-token-theft-works-how-crowdstrike-stops-it/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">会话令牌盗窃如何运作及CrowdStrike如何阻止</span><span class="l-orig" data-l="orig" lang="en">How Session Token Theft Works and How CrowdStrike Stops It</span></a></h3>
@@ -1998,6 +2718,70 @@
   
   
   <div class="reasons"><span class="chip">研究来源</span></div>
+</article><article class="item-card " id="item-it_371c542360ad6d79">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">14</span><span class="meta">12月3日 07:00 · Palo Alto Unit 42</span></div>
+  <h3><a href="https://unit42.paloaltonetworks.com/cryptographic-threat-horizon/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">加密技术面临的威胁展望</span><span class="l-orig" data-l="orig" lang="en">Perspectives on the Cryptographic Threat Horizon</span></a></h3>
+  <div class="badges"><span class="badge badge-research">分析观点</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">文章认为，量子威胁准备工作需要超越单一算法加密，并将加密敏捷性落实到实际操作中。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Quantum readiness requires moving past single-algorithm encryption. With threat actors already preparing, operationalizing crypto-agility is essential. The post Perspectives on the Cryptographic Threat Horizon appeared first on Unit 42 .</p>
+  
+  
+  <div class="reasons"><span class="chip">研究来源</span></div>
+</article><article class="item-card " id="item-it_52439389c7f339bb">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">14</span><span class="meta">12月3日 14:00 · CrowdStrike Blog</span></div>
+  <h3><a href="https://www.crowdstrike.com/en-us/blog/securing-kubernetes-falcon-runtime-protection/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">超越容器：从审计日志到运行时保障Kubernetes安全</span><span class="l-orig" data-l="orig" lang="en">Beyond the Container: Securing Kubernetes from Audit Logs to Runtime</span></a></h3>
+  <div class="badges"><span class="badge badge-research">分析观点</span><span class="badge badge-single">单源</span></div>
+  
+  
+  
+  <div class="reasons"><span class="chip">研究来源</span></div>
+</article><article class="item-card " id="item-it_43b5f52c2b4c66e1">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">14</span><span class="meta">12月3日 14:00 · CrowdStrike Blog</span></div>
+  <h3><a href="https://www.crowdstrike.com/en-us/blog/crowdstrike-leader-in-2026-frost-radar-endpoint-security/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">CrowdStrike获评2026年Frost Radar终端安全领导者</span><span class="l-orig" data-l="orig" lang="en">CrowdStrike Named a Leader in the 2026 Frost Radar™ for Endpoint Security</span></a></h3>
+  <div class="badges"><span class="badge badge-research">分析观点</span><span class="badge badge-single">单源</span></div>
+  
+  
+  
+  <div class="reasons"><span class="chip">研究来源</span></div>
+</article><article class="item-card " id="item-it_d9bb41f63d678145">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">14</span><span class="meta">12月3日 14:00 · CrowdStrike Blog</span></div>
+  <h3><a href="https://www.crowdstrike.com/en-us/blog/preparing-for-post-quantum-cryptography/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">为后量子密码技术做准备：企业当下可以采取的措施</span><span class="l-orig" data-l="orig" lang="en">Preparing for Post-Quantum Cryptography: What Enterprises Can Do Today</span></a></h3>
+  <div class="badges"><span class="badge badge-research">分析观点</span><span class="badge badge-single">单源</span></div>
+  
+  
+  
+  <div class="reasons"><span class="chip">研究来源</span></div>
+</article><article class="item-card " id="item-it_09f590a9aa2975c5">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">14</span><span class="meta">12月3日 15:00 · Kaspersky Securelist</span></div>
+  <h3><a href="https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">从EAGERBEE到PhantomNet 2026：追踪后门与HelloNet攻击关联</span><span class="l-orig" data-l="orig" lang="en">From EAGERBEE to PhantomNet 2026: tracing the links between backdoors and the HelloNet campaign in attacks on Russia</span></a></h3>
+  <div class="badges"><span class="badge badge-research">分析观点</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">研究分析了PhantomNet、EAGERBEE和ShadowRelay模块化后门之间的联系，以及它们与针对俄罗斯的HelloNet攻击活动的关联。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">How the PhantomNet, EAGERBEE, and ShadowRelay modular backdoors are connected to each other and to the HelloNet campaign. We break down the architecture of new plugins, previously undocumented loaders, and attack chains in Russia.</p>
+  
+  
+  <div class="reasons"><span class="chip">研究来源</span></div>
+</article><article class="item-card " id="item-it_cd4c222412111803">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">14</span><span class="meta">12月3日 20:07 · Schneier on Security</span></div>
+  <h3><a href="https://www.schneier.com/blog/archives/2026/12/uk-forced-to-admit-it-served-apple-with-a-secret-decryption-order.html" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">英国被迫承认曾向苹果发出秘密解密令</span><span class="l-orig" data-l="orig" lang="en">UK Forced to Admit it Served Apple with a Secret Decryption Order</span></a></h3>
+  <div class="badges"><span class="badge badge-research">分析观点</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">英国政府被迫承认曾向苹果发出技术能力通知。此类秘密命令可要求技术公司修改服务，以便利调查权力的行使。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">We all kind of knew this, but the UK government has been forced to admit it: Up until today, the UK government’s position has essentially been that it would neither confirm nor deny whether it issued Apple with a Technical Capability Notice (TCN). These are secret orders issued under Section 253 of the Investigatory Po…</p>
+  
+  
+  <div class="reasons"><span class="chip">研究来源</span></div>
+</article><article class="item-card " id="item-it_4b1f4fb7c2f14158">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">14</span><span class="meta">12月3日 20:25 · Schneier on Security</span></div>
+  <h3><a href="https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">美国国家安全局敦促尽快转向后量子密码技术</span><span class="l-orig" data-l="orig" lang="en">NSA Urging Rapid Transition to Post-Quantum Cryptography</span></a></h3>
+  <div class="badges"><span class="badge badge-research">分析观点</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">美国国家安全局称，密码系统的新近安全发现和量子计算带来的风险构成重大威胁，敦促立即转向后量子密码技术。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">The NSA just published a press release —”NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems”: Frontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use. Th…</p>
+  
+  
+  <div class="reasons"><span class="chip">研究来源</span></div>
+</article><article class="item-card " id="item-it_19ae3cbf74a9e969">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">14</span><span class="meta">12月4日 03:00 · Cisco Talos Blog</span></div>
+  <h3><a href="https://blog.talosintelligence.com/the-good-chocolate/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">好巧克力</span><span class="l-orig" data-l="orig" lang="en">The Good Chocolate</span></a></h3>
+  <div class="badges"><span class="badge badge-research">分析观点</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">Hazel 和 Nick Biasini 介绍如何在智能体防御中寻找实用的防护措施和欺骗策略。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Who can resist skipping straight to the &quot;Good Chocolate&quot; in an advent calendar? Hazel and Nick Biasini show you how to do the same with agentic defense, finding the most practical guardrails and deception tactics that move the needle.</p>
+  
+  
+  <div class="reasons"><span class="chip">研究来源</span></div>
 </article><article class="item-card " id="item-it_4d32e6f79a583c9c">
   <div class="item-top"><span class="score s-lo" title="重要性评分">8</span><span class="meta">11月30日 10:00 · SANS Internet Storm Center</span></div>
   <h3><a href="https://isc.sans.edu/diary/rss/33558" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">ISC Stormcast：2026年11月30日播报</span><span class="l-orig" data-l="orig" lang="en">ISC Stormcast For Monday, November 30th, 2026 https://isc.sans.edu/podcastdetail/10196, (Mon, Nov 30th)</span></a></h3>
@@ -2022,6 +2806,32 @@
   
   
   <div class="reasons"><span class="chip">社区来源</span></div>
+</article><article class="item-card " id="item-it_8d206f14030670de">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">8</span><span class="meta">12月3日 10:00 · SANS Internet Storm Center</span></div>
+  <h3><a href="https://isc.sans.edu/diary/rss/33572" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">ISC Stormcast：2026年12月3日播报</span><span class="l-orig" data-l="orig" lang="en">ISC Stormcast For Thursday, December 3rd, 2026 https://isc.sans.edu/podcastdetail/10202, (Thu, Dec 3rd)</span></a></h3>
+  <div class="badges"><span class="badge badge-media">社区来源</span><span class="badge badge-single">单源</span></div>
+  
+  
+  
+  <div class="reasons"><span class="chip">社区来源</span></div>
+</article><article class="item-card " id="item-it_dd307607f7cac9c1">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">8</span><span class="meta">12月3日 11:17 · SANS Internet Storm Center</span></div>
+  <h3><a href="https://isc.sans.edu/diary/rss/33546" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">客座日志：Shell 探测暴露潜在蜜罐指纹</span><span class="l-orig" data-l="orig" lang="en">[Guest Diary] Shell probes exposed a potential honeypot fingerprint, (Thu, Dec 3rd)</span></a></h3>
+  <div class="badges"><span class="badge badge-media">社区来源</span><span class="badge badge-single">单源</span></div>
+  <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录">&amp;#;x26;#;x5b;This is a Guest Diary by Trevor Renner, an ISC intern as part of the SANS.edu Bachelor&amp;#;x26;#;39;s Degree in Applied Cybersecurity (BACS) program &amp;#;x26;#;x5b;1].</p>
+  
+  
+  <div class="reasons"><span class="chip">社区来源</span></div>
+</article></div></section>
+<section class="section"><div class="section-head"><h2>安全 AI</h2></div>
+<div class="items"><article class="item-card " id="item-it_b4f2d68b475c9f61">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">16</span><span class="meta">12月3日 21:30 · BleepingComputer</span></div>
+  <h3><a href="https://www.bleepingcomputer.com/news/security/zero-click-attacks-in-microsoft-365-copilot-enabled-data-theft/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Microsoft 365 Copilot零点击攻击可导致数据失窃</span><span class="l-orig" data-l="orig" lang="en">Zero-Click attacks in Microsoft 365 Copilot enabled data theft</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录">Three zero-click attacks, collectively called ReLeak, bypass prompt injection protections in Microsoft 365 Copilot and could let an attacker extract confidential information from internal emails without any interaction from the target. [...]</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span><span class="chip">security_ai</span></div>
 </article></div></section>
 <section class="section"><div class="section-head"><h2>中文社区</h2></div>
 <div class="items"><article class="item-card " id="item-it_2cdc3cf76331fec2">
@@ -2729,6 +3539,14 @@
   <h3><a href="https://databreaches.net/2026/12/01/hackers-exploit-turnitin-flaws-access-systems-for-54-days/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">黑客利用Turnitin漏洞访问系统达54天</span><span class="l-orig" data-l="orig" lang="en">Hackers Exploit Turnitin Flaws, Access Systems for 54 Days</span></a></h3>
   <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-multi">多源</span><span class="badge badge-multi">X 热度 5</span></div>
   <p class="summary is-excerpt" title="中文摘要待补写，显示原文摘录">Abinaya reports: Turnitin says hackers exploited flaws in its software to gain unauthorized access to systems supporting four of its academic integrity products. The activity occurred between October 1 and November 23, 2026, a 54-calendar-day window. Names and email addresses tied to some user accounts may have been ac…</p>
+  
+  
+  <div class="reasons"><span class="chip">主流媒体</span></div>
+</article><article class="item-card " id="item-it_b8bd8f4c213c8cf3">
+  <div class="item-top"><span class="score s-lo" title="重要性评分">16</span><span class="meta">12月4日 01:14 · DataBreaches.net</span></div>
+  <h3><a href="https://databreaches.net/2026/12/03/do-not-ignore-this-big-tech-warns-world-to-adopt-advanced-encryption-as-ai-advances/" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">科技巨头呼吁随AI发展尽快采用高级加密技术</span><span class="l-orig" data-l="orig" lang="en">‘Do Not Ignore This’: Big Tech Warns World To Adopt Advanced Encryption As AI Advances</span></a></h3>
+  <div class="badges"><span class="badge badge-media">媒体报道</span><span class="badge badge-single">单源</span></div>
+  <p class="summary l-zh" data-l="zh">OpenAI、Anthropic、Cloudflare和谷歌等美国科技公司呼吁各机构尽快采用高级加密技术。</p><p class="summary is-excerpt l-orig" data-l="orig" lang="en">Raphael Satter reports: A coalition of U.S. tech companies on Wednesday issued an extraordinary late-night call for organizations to urgently adopt an advanced form of encryption “as soon as possible,” with one executive saying online, “Do not ignore this. Do not underestimate it.” In nearly identical messages, OpenAI,…</p>
   
   
   <div class="reasons"><span class="chip">主流媒体</span></div>
