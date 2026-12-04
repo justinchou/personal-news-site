@@ -2204,7 +2204,9 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
     const table = document.querySelector("[data-bf-metrics]");
     const COLORS = { brk: "#c0392b", spx_tr: "#3d6fc9", ndx_tr: "#1a7f4e" };
     const ORDER = ["brk", "spx_tr", "ndx_tr"];
-    const state = { year: data.defaultYear, mode: "lump", isLog: false };
+    // Merge when overlap covers ≥ half of the shorter peak→trough window.
+    const DD_MERGE_THRESHOLD = 0.5;
+    const state = { year: data.defaultYear, mode: "lump", isLog: false, focusGroup: null };
     const yearFrac = (a, b) => {
       const d0 = new Date(a + "T00:00:00Z"), d1 = new Date(b + "T00:00:00Z");
       return (d1 - d0) / 86400000 / 365.25;
@@ -2359,10 +2361,74 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
       if (Math.abs(v) >= 1000) return v.toLocaleString("en-US", { maximumFractionDigits: 1 });
       return v.toFixed(1);
     };
+    const shortName = (sid, zh) => {
+      if (sid === "brk") return "伯克希尔";
+      if (sid === "spx_tr") return "标普500";
+      if (sid === "ndx_tr") return "纳指100";
+      return zh || sid;
+    };
+    const dayMs = 86400000;
+    const toT = (d) => new Date(d + "T00:00:00Z").getTime();
+    const drawdownOverlapRatio = (peakA, troughA, peakB, troughB) => {
+      if (!peakA || !troughA || !peakB || !troughB) return 0;
+      const a0 = toT(peakA), a1 = toT(troughA), b0 = toT(peakB), b1 = toT(troughB);
+      if (a1 < a0 || b1 < b0) return 0;
+      const left = Math.max(a0, b0), right = Math.min(a1, b1);
+      if (right < left) return 0;
+      const inter = (right - left) / dayMs;
+      const lenA = (a1 - a0) / dayMs, lenB = (b1 - b0) / dayMs;
+      const shorter = Math.min(lenA, lenB);
+      if (shorter <= 0) return inter >= 0 ? 1 : 0;
+      return inter / shorter;
+    };
+    const mergeDrawdownWindows = (windows, threshold) => {
+      const items = windows.filter((w) => w.peak && w.trough);
+      const n = items.length;
+      if (!n) return [];
+      const parent = items.map((_, i) => i);
+      const find = (i) => { while (parent[i] !== i) { parent[i] = parent[parent[i]]; i = parent[i]; } return i; };
+      const unite = (i, j) => { const ri = find(i), rj = find(j); if (ri !== rj) parent[rj] = ri; };
+      for (let i = 0; i < n; i++) {
+        for (let j = i + 1; j < n; j++) {
+          if (drawdownOverlapRatio(items[i].peak, items[i].trough, items[j].peak, items[j].trough) >= threshold) {
+            unite(i, j);
+          }
+        }
+      }
+      const groups = {};
+      items.forEach((w, i) => {
+        const r = find(i);
+        if (!groups[r]) groups[r] = [];
+        groups[r].push(w);
+      });
+      return Object.keys(groups).map((k) => {
+        const members = groups[k];
+        return {
+          start: members.reduce((m, w) => (w.peak < m ? w.peak : m), members[0].peak),
+          end: members.reduce((m, w) => (w.trough > m ? w.trough : m), members[0].trough),
+          members: members
+        };
+      }).sort((a, b) => (a.start < b.start ? -1 : 1));
+    };
     const pointOn = (path, date) => {
       if (!path || !date) return null;
       for (let i = 0; i < path.length; i++) if (path[i][0] === date) return path[i];
       return null;
+    };
+    const pathD = (pts, x, y) => pts.map((p, i) => (i ? "L" : "M") + x(toT(p[0])).toFixed(1) + "," + y(p[1]).toFixed(1)).join("");
+    const splitDrawdown = (path, peak, trough) => {
+      if (!path.length || !peak || !trough) return { before: path, mid: [], after: [] };
+      let i0 = -1, i1 = -1;
+      for (let i = 0; i < path.length; i++) {
+        if (path[i][0] === peak) i0 = i;
+        if (path[i][0] === trough) i1 = i;
+      }
+      if (i0 < 0 || i1 < 0 || i1 < i0) return { before: path, mid: [], after: [] };
+      return {
+        before: path.slice(0, i0 + 1),
+        mid: path.slice(i0, i1 + 1),
+        after: path.slice(i1)
+      };
     };
     const setYear = (y) => {
       state.year = +y;
@@ -2419,6 +2485,32 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
         lateNote.hidden = !bits.length;
       }
     };
+    const showTipAt = (clientX, clientY, html) => {
+      if (!tip) return;
+      tip.hidden = false;
+      tip.innerHTML = html;
+      const box = canvas.getBoundingClientRect();
+      tip.style.left = Math.min(clientX - box.left + 12, box.width - 200) + "px";
+      tip.style.top = Math.min(clientY - box.top + 12, box.height - 90) + "px";
+    };
+    const hideTip = () => { if (tip) tip.hidden = true; };
+    const setFocus = (groupId) => {
+      state.focusGroup = groupId;
+      if (!canvas) return;
+      canvas.querySelectorAll("[data-bf-dd-group]").forEach((el) => {
+        const gid = el.getAttribute("data-bf-dd-group");
+        const dim = groupId != null && gid !== String(groupId);
+        el.classList.toggle("is-dim", dim);
+      });
+      canvas.querySelectorAll("path.bf-line").forEach((el) => {
+        el.classList.toggle("is-dim", groupId != null);
+      });
+    };
+    const clearFocus = () => {
+      state.focusGroup = null;
+      if (!canvas) return;
+      canvas.querySelectorAll(".is-dim").forEach((el) => el.classList.remove("is-dim"));
+    };
     const draw = () => {
       const result = compute();
       renderTable(result);
@@ -2427,7 +2519,7 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
         legend.innerHTML = ORDER.map((sid) => {
           const rec = data.series[sid] || {};
           return '<span class="bf-key"><i style="background:' + COLORS[sid] + '"></i>' + (rec.zh || sid) + "</span>";
-        }).join("") + '<span class="bf-key bf-dd-key"><i style="background:var(--ink-2)"></i>最大回撤段</span>';
+        }).join("") + '<span class="bf-key bf-dd-key"><i></i>最大回撤（加粗段）</span>';
       }
       if (!canvas) return;
       const lines = [];
@@ -2439,7 +2531,7 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
       });
       if (!lines.length) { canvas.innerHTML = "<p class='note'>所选起始年没有可画的数据</p>"; return; }
       const all = lines.flatMap((l) => l.p);
-      const W = canvas.clientWidth || 800, H = 400, L = 56, R = 16, T = 18, B = 36;
+      const W = canvas.clientWidth || 800, H = 440, L = 56, R = 16, T = 16, B = 88;
       const isLog = !!state.isLog;
       const pos = all.filter((p) => p[1] > 0);
       if (isLog && !pos.length) { canvas.innerHTML = "<p class='note'>对数坐标需要正的净值</p>"; return; }
@@ -2449,10 +2541,12 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
       let lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
       if (lo === hi) { lo -= 1; hi += 1; }
       const pad = (hi - lo) * 0.06; lo -= pad; hi += pad;
-      const times = all.map((p) => new Date(p[0] + "T00:00:00Z").getTime());
+      const times = all.map((p) => toT(p[0]));
       const tx0 = Math.min.apply(null, times), tx1 = Math.max(tx0 + 1, Math.max.apply(null, times));
       const x = (t) => L + (t - tx0) / (tx1 - tx0) * (W - L - R);
       const y = (v) => T + (hi - tf(v)) / (hi - lo) * (H - T - B);
+      const axisY = H - B + 14;
+      const bracketY = H - 36;
       const fmtAxis = (v) => {
         const raw = isLog ? inv(v) : v;
         return Math.abs(raw) >= 1000 ? raw.toLocaleString("en-US", { maximumFractionDigits: 0 }) : raw.toFixed(0);
@@ -2467,87 +2561,125 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
       for (let yr = y0; yr <= y1; yr += step) {
         const t = Date.UTC(yr, 0, 1);
         if (t < tx0 || t > tx1) continue;
-        g += '<text x="' + x(t) + '" y="' + (H - 8) + '" text-anchor="middle">' + yr + "</text>"
+        g += '<text x="' + x(t) + '" y="' + axisY + '" text-anchor="middle">' + yr + "</text>"
           + '<line class="vx" x1="' + x(t) + '" x2="' + x(t) + '" y1="' + T + '" y2="' + (H - B) + '"/>';
       }
-      // Max-drawdown bands and markers — dates must match table mdd.peak / mdd.trough.
-      let ddSvg = "";
-      const labelSlots = [];
-      lines.forEach((l, idx) => {
+
+      const windows = [];
+      lines.forEach((l) => {
         const dd = l.mdd;
-        if (!dd || !(dd.depth < 0) || !dd.peak || !dd.trough) return;
-        const peakPt = pointOn(l.p, dd.peak);
-        const troughPt = pointOn(l.p, dd.trough);
-        if (!peakPt || !troughPt) return;
-        const x1 = x(new Date(dd.peak + "T00:00:00Z").getTime());
-        const x2 = x(new Date(dd.trough + "T00:00:00Z").getTime());
-        const left = Math.min(x1, x2), right = Math.max(x1, x2);
-        const width = Math.max(1.5, right - left);
-        const color = COLORS[l.id];
-        ddSvg += '<rect class="bf-dd-band" data-bf-dd="' + l.id + '" data-bf-dd-peak="' + dd.peak + '" data-bf-dd-trough="' + dd.trough + '" data-bf-dd-depth="' + dd.depth + '"'
-          + ' x="' + left.toFixed(1) + '" y="' + T + '" width="' + width.toFixed(1) + '" height="' + (H - T - B) + '" fill="' + color + '"/>';
-        ddSvg += '<line class="bf-dd-mark" data-bf-dd-peak-line="' + l.id + '" x1="' + x1.toFixed(1) + '" x2="' + x1.toFixed(1) + '" y1="' + T + '" y2="' + (H - B) + '" stroke="' + color + '" stroke-dasharray="3 3" opacity="0.55"/>';
-        ddSvg += '<line class="bf-dd-mark" data-bf-dd-trough-line="' + l.id + '" x1="' + x2.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y1="' + T + '" y2="' + (H - B) + '" stroke="' + color + '" stroke-dasharray="3 3" opacity="0.55"/>';
-        ddSvg += '<circle data-bf-dd-peak-dot="' + l.id + '" cx="' + x1.toFixed(1) + '" cy="' + y(peakPt[1]).toFixed(1) + '" r="3.5" fill="' + color + '" stroke="#fff" stroke-width="1"/>';
-        ddSvg += '<circle data-bf-dd-trough-dot="' + l.id + '" cx="' + x2.toFixed(1) + '" cy="' + y(troughPt[1]).toFixed(1) + '" r="3.5" fill="' + color + '" stroke="#fff" stroke-width="1"/>';
-        const label = pct(dd.depth);
-        let lx = Math.min(right - 4, Math.max(left + 4, (left + right) / 2));
-        let ly = Math.min(H - B - 6, Math.max(T + 12, y(troughPt[1]) - 10 - idx * 12));
-        // Nudge away from other labels if too close horizontally.
-        labelSlots.forEach((s) => {
-          if (Math.abs(s.x - lx) < 42 && Math.abs(s.y - ly) < 12) ly = Math.min(H - B - 6, s.y + 12);
-        });
-        labelSlots.push({ x: lx, y: ly });
-        ddSvg += '<text class="bf-dd-label" data-bf-dd-label="' + l.id + '" x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" fill="' + color + '" text-anchor="middle">' + label + "</text>";
+        if (dd && dd.depth < 0 && dd.peak && dd.trough && pointOn(l.p, dd.peak) && pointOn(l.p, dd.trough)) {
+          windows.push({ id: l.id, zh: l.zh, peak: dd.peak, trough: dd.trough, depth: dd.depth });
+        }
       });
-      const paths = lines.map((l) => {
-        const d = l.p.map((p, i) => (i ? "L" : "M") + x(new Date(p[0] + "T00:00:00Z").getTime()).toFixed(1) + "," + y(p[1]).toFixed(1)).join("");
-        return '<path class="bf-line" stroke="' + COLORS[l.id] + '" d="' + d + '"/>';
-      }).join("");
+      const groups = mergeDrawdownWindows(windows, DD_MERGE_THRESHOLD);
+      const groupOf = {};
+      groups.forEach((g0, gi) => g0.members.forEach((m) => { groupOf[m.id] = gi; }));
+
+      // Base paths (outside drawdown) + highlighted peak→trough segments. No full-height bands.
+      let pathSvg = "";
+      let ddSvg = "";
+      lines.forEach((l) => {
+        const dd = l.mdd;
+        const color = COLORS[l.id];
+        const parts = (dd && dd.depth < 0) ? splitDrawdown(l.p, dd.peak, dd.trough) : { before: l.p, mid: [], after: [] };
+        if (parts.before.length > 1) {
+          pathSvg += '<path class="bf-line" stroke="' + color + '" d="' + pathD(parts.before, x, y) + '"/>';
+        }
+        if (parts.after.length > 1) {
+          pathSvg += '<path class="bf-line" stroke="' + color + '" d="' + pathD(parts.after, x, y) + '"/>';
+        }
+        if (parts.mid.length > 1) {
+          const gi = groupOf[l.id];
+          const peakPt = parts.mid[0], troughPt = parts.mid[parts.mid.length - 1];
+          ddSvg += '<path class="bf-dd-seg" data-bf-dd-seg="' + l.id + '" data-bf-dd-group="' + gi + '"'
+            + ' data-bf-dd-peak="' + dd.peak + '" data-bf-dd-trough="' + dd.trough + '" data-bf-dd-depth="' + dd.depth + '"'
+            + ' stroke="' + color + '" d="' + pathD(parts.mid, x, y) + '"/>';
+          ddSvg += '<circle class="bf-dd-dot" data-bf-dd-peak-dot="' + l.id + '" data-bf-dd-group="' + gi + '"'
+            + ' cx="' + x(toT(peakPt[0])).toFixed(1) + '" cy="' + y(peakPt[1]).toFixed(1) + '" r="3.6" fill="' + color + '" stroke="#fff" stroke-width="1"/>';
+          ddSvg += '<circle class="bf-dd-dot" data-bf-dd-trough-dot="' + l.id + '" data-bf-dd-group="' + gi + '"'
+            + ' cx="' + x(toT(troughPt[0])).toFixed(1) + '" cy="' + y(troughPt[1]).toFixed(1) + '" r="3.6" fill="' + color + '" stroke="#fff" stroke-width="1"/>';
+        } else if (!parts.mid.length) {
+          pathSvg += '<path class="bf-line" stroke="' + color + '" d="' + pathD(l.p, x, y) + '"/>';
+        }
+      });
+
+      // Time brackets under the plot (amplitudes live here, not on the curve).
+      let bracketSvg = "";
+      groups.forEach((g0, gi) => {
+        const x1 = x(toT(g0.start)), x2 = x(toT(g0.end));
+        const left = Math.min(x1, x2), right = Math.max(x1, x2);
+        const mid = (left + right) / 2;
+        const label = g0.members.map((m) => shortName(m.id, m.zh) + " " + pct(m.depth)).join(" · ");
+        const stroke = g0.members.length === 1 ? COLORS[g0.members[0].id] : "var(--ink-2)";
+        bracketSvg += '<g class="bf-dd-bracket-group" data-bf-dd-bracket="' + gi + '" data-bf-dd-group="' + gi + '"'
+          + ' data-bf-dd-start="' + g0.start + '" data-bf-dd-end="' + g0.end + '">'
+          + '<line class="bf-dd-bracket" data-bf-dd-group="' + gi + '" x1="' + left.toFixed(1) + '" x2="' + right.toFixed(1) + '" y1="' + bracketY + '" y2="' + bracketY + '" stroke="' + stroke + '"/>'
+          + '<line class="bf-dd-bracket" data-bf-dd-group="' + gi + '" x1="' + left.toFixed(1) + '" x2="' + left.toFixed(1) + '" y1="' + (bracketY - 5) + '" y2="' + (bracketY + 5) + '" stroke="' + stroke + '"/>'
+          + '<line class="bf-dd-bracket" data-bf-dd-group="' + gi + '" x1="' + right.toFixed(1) + '" x2="' + right.toFixed(1) + '" y1="' + (bracketY - 5) + '" y2="' + (bracketY + 5) + '" stroke="' + stroke + '"/>'
+          + '<text class="bf-dd-bracket-label" data-bf-dd-group="' + gi + '" data-bf-dd-bracket-label="' + gi + '" x="' + mid.toFixed(1) + '" y="' + (bracketY + 16) + '" text-anchor="middle" fill="' + stroke + '">' + label + "</text>"
+          + '<rect class="bf-dd-bracket-hit" data-bf-dd-group="' + gi + '" x="' + (left - 4).toFixed(1) + '" y="' + (bracketY - 10) + '" width="' + Math.max(8, right - left + 8).toFixed(1) + '" height="28"/>'
+          + "</g>";
+      });
+
       canvas.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" width="100%" height="' + H + '"><g class="grid">' + g + "</g>"
-        + '<g class="bf-dd">' + ddSvg + "</g>" + paths
+        + pathSvg + ddSvg + bracketSvg
         + '<g class="hover" visibility="hidden"><line y1="' + T + '" y2="' + (H - B) + '"/></g>'
         + '<rect class="hit" x="' + L + '" y="' + T + '" width="' + (W - L - R) + '" height="' + (H - T - B) + '" fill="transparent"/></svg>';
+
       const svg = canvas.querySelector("svg");
       const hov = svg.querySelector(".hover");
       const hit = svg.querySelector(".hit");
-      const showTip = (ev) => {
+      const tipForGroup = (gi) => {
+        const g0 = groups[gi];
+        if (!g0) return "";
+        return "<b>最大回撤 " + g0.start + " → " + g0.end + "</b>"
+          + g0.members.map((m) => '<div class="dv-tip-row"><span>' + m.zh + "</span><span>" + pct(m.depth) + "</span></div>"
+            + '<div class="meta">' + m.peak + " → " + m.trough + "</div>").join("");
+      };
+      canvas.querySelectorAll("[data-bf-dd-seg], .bf-dd-bracket-hit").forEach((el) => {
+        el.addEventListener("mousemove", (ev) => {
+          const gi = el.getAttribute("data-bf-dd-group");
+          setFocus(gi);
+          showTipAt(ev.clientX, ev.clientY, tipForGroup(+gi));
+        });
+        el.addEventListener("mouseleave", () => { clearFocus(); hideTip(); });
+      });
+      const showPriceTip = (ev) => {
         const r = svg.getBoundingClientRect();
         const t = tx0 + ((ev.clientX - r.left) * W / r.width - L) / (W - L - R) * (tx1 - tx0);
         const bits = lines.map((l) => {
           let b = l.p[0];
           for (let i = 0; i < l.p.length; i++) {
-            const ti = new Date(l.p[i][0] + "T00:00:00Z").getTime();
-            const tb = new Date(b[0] + "T00:00:00Z").getTime();
+            const ti = toT(l.p[i][0]), tb = toT(b[0]);
             if (Math.abs(ti - t) < Math.abs(tb - t)) b = l.p[i];
           }
-          return { zh: l.zh, d: b[0], v: b[1] };
+          return { zh: l.zh, d: b[0], v: b[1], id: l.id, mdd: l.mdd };
         });
         const dateLabel = bits[0] ? bits[0].d : "";
         const cx = x(t);
         hov.setAttribute("visibility", "visible");
         hov.querySelector("line").setAttribute("x1", cx);
         hov.querySelector("line").setAttribute("x2", cx);
-        if (tip) {
-          tip.hidden = false;
-          tip.innerHTML = "<b>" + dateLabel + "</b>" + bits.map((b) =>
+        // If cursor date falls inside a series drawdown, mention that series' MDD.
+        const extras = [];
+        bits.forEach((b) => {
+          if (b.mdd && b.mdd.depth < 0 && b.mdd.peak && b.mdd.trough && dateLabel >= b.mdd.peak && dateLabel <= b.mdd.trough) {
+            extras.push('<div class="meta">' + shortName(b.id, b.zh) + " 回撤 " + pct(b.mdd.depth) + "（" + b.mdd.peak + " → " + b.mdd.trough + "）</div>");
+          }
+        });
+        showTipAt(ev.clientX, ev.clientY,
+          "<b>" + dateLabel + "</b>" + bits.map((b) =>
             '<div class="dv-tip-row"><span>' + b.zh + "</span><span>" + fmtNum(b.v) + "</span></div>"
-          ).join("");
-          const box = canvas.getBoundingClientRect();
-          const left = ev.clientX - box.left + 12;
-          const top = ev.clientY - box.top + 12;
-          tip.style.left = Math.min(left, box.width - 180) + "px";
-          tip.style.top = Math.min(top, box.height - 80) + "px";
-        }
+          ).join("") + extras.join(""));
       };
-      hit.addEventListener("mousemove", showTip);
+      hit.addEventListener("mousemove", showPriceTip);
       hit.addEventListener("mouseleave", () => {
         hov.setAttribute("visibility", "hidden");
-        if (tip) tip.hidden = true;
+        hideTip();
       });
     };
     if (yearSel) {
-      // Range slider: update immediately while dragging.
       const onYear = () => { setYear(yearSel.value); draw(); };
       yearSel.addEventListener("input", onYear);
       yearSel.addEventListener("change", onYear);
