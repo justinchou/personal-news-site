@@ -2350,6 +2350,19 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
         mdd: maxDrawdown(path)
       } };
     };
+    const dcaPrincipalPath = (points, amount) => {
+      // Step series of cumulative contributions (same month-first calendar as dcaPath).
+      if (!points || !points.length) return [];
+      const contrib = {};
+      monthlyDates(points).forEach((d) => { contrib[d] = true; });
+      let invested = 0;
+      const path = [];
+      points.forEach(([d, px]) => {
+        if (contrib[d] && px > 0) invested += amount;
+        path.push([d, invested]);
+      });
+      return path;
+    };
     const alignOnDates = (primary, other) => {
       const map = {};
       other.forEach(([d, v]) => { map[d] = v; });
@@ -2707,6 +2720,9 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
         if (state.showTbill && !state.excess && data.series.tbill) {
           keys.push('<span class="bf-key bf-tbill-key"><i></i>' + (data.series.tbill.zh || "美国国债") + "</span>");
         }
+        if (state.mode === "dca" && !state.excess) {
+          keys.push('<span class="bf-key bf-principal-key"><i></i>定投本金</span>');
+        }
         keys.push('<span class="bf-key bf-dd-key"><i></i>焦点回撤色带</span>');
         legend.innerHTML = keys.join("");
         legend.querySelectorAll("[data-bf-focus]").forEach((btn) => {
@@ -2725,8 +2741,21 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
       if (state.showTbill && !state.excess && result.tbill && result.tbill.path && result.tbill.path.length) {
         tbillLine = { id: "tbill", zh: (data.series.tbill || {}).zh || "美国国债", p: result.tbill.path, mdd: null };
       }
+      let principalLine = null;
+      if (state.mode === "dca" && !state.excess) {
+        // Same contribution calendar as dcaPath; prefer BRK window, else first equity with points.
+        const amount = data.amount || 100;
+        let refPts = null;
+        for (let i = 0; i < EQUITY.length; i++) {
+          const sid = EQUITY[i];
+          const sl = sliceWindow(((data.series[sid] || {}).points) || [], state.startDate, state.endDate, (data.series[sid] || {}).start || null);
+          if (sl.points && sl.points.length) { refPts = sl.points; break; }
+        }
+        const pp = dcaPrincipalPath(refPts || [], amount);
+        if (pp.length) principalLine = { id: "principal", zh: "定投本金", p: pp, mdd: null };
+      }
       if (!lines.length) { canvas.innerHTML = "<p class='note'>所选起始年没有可画的数据</p>"; return; }
-      const all = lines.flatMap((l) => l.p).concat(tbillLine ? tbillLine.p : []);
+      const all = lines.flatMap((l) => l.p).concat(tbillLine ? tbillLine.p : []).concat(principalLine ? principalLine.p : []);
       const windows = [];
       lines.forEach((l) => {
         const dd = l.mdd;
@@ -2814,6 +2843,10 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
       let ddSvg = "";
       if (tbillLine) {
         pathSvg += '<path class="bf-line bf-tbill-line" stroke="' + COLORS.tbill + '" d="' + pathD(tbillLine.p, x, y) + '"/>';
+      }
+      if (principalLine) {
+        // Neutral dash-dot; not focusable (no data-bf-line / pointer events).
+        pathSvg += '<path class="bf-line bf-principal-line" stroke="#6e7380" d="' + pathD(principalLine.p, x, y) + '"/>';
       }
       const splitAtOfficial = (path, ots) => {
         if (!ots || !path.length) return { early: [], late: path };
@@ -2936,7 +2969,7 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
       };
       const showPriceTip = (ev) => {
         const t = clientToTime(ev.clientX);
-        const series = lines.concat(tbillLine ? [tbillLine] : []);
+        const series = lines.concat(tbillLine ? [tbillLine] : []).concat(principalLine ? [principalLine] : []);
         const bits = series.map((l) => {
           const b = nearestPoint(l.p, t);
           return { zh: l.zh, d: b[0], v: b[1], id: l.id, mdd: l.mdd };

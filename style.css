@@ -1703,6 +1703,8 @@ html.js #x-feed .x-fold.is-long:not(.is-open) .x-text {
 .bf-chart-box path.bf-line{fill:none;stroke-width:1.9;cursor:pointer}
 .bf-chart-box path.bf-line.is-focus-line{stroke-width:2.15}
 .bf-chart-box path.bf-tbill-line{stroke-width:1.5;stroke-dasharray:5 4;opacity:.75;cursor:default}
+.bf-chart-box path.bf-principal-line{stroke-width:1.35;stroke-dasharray:1.5 3.5;opacity:.9;cursor:default;pointer-events:none}
+.bf-principal-key i{background:#6e7380;border-radius:0;height:2px;width:14px;background-image:repeating-linear-gradient(90deg,#6e7380 0 2px,transparent 2px 5px);background-color:transparent;border-bottom:1.5px dotted #6e7380}
 .bf-chart-box path.bf-dd-seg{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;cursor:pointer}
 .bf-chart-box path.bf-dd-seg.is-focus-seg{stroke-width:3.4;opacity:1}
 .bf-chart-box path.bf-dd-seg.is-dim{opacity:.28}
