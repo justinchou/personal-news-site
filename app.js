@@ -2202,11 +2202,16 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
     const note = document.querySelector("[data-bf-mode-note]");
     const lateNote = document.querySelector("[data-bf-late-note]");
     const table = document.querySelector("[data-bf-metrics]");
-    const COLORS = { brk: "#c0392b", spx_tr: "#3d6fc9", ndx_tr: "#1a7f4e" };
-    const ORDER = ["brk", "spx_tr", "ndx_tr"];
-    // Merge when overlap covers ≥ half of the shorter peak→trough window.
+    const caption = document.querySelector("[data-bf-metrics-caption]");
+    const COLORS = { brk: "#c0392b", spx_tr: "#3d6fc9", ndx_tr: "#1a7f4e", tbill: "#8a8f98" };
+    const EQUITY = ["brk", "spx_tr", "ndx_tr"];
+    const ORDER = ["brk", "spx_tr", "ndx_tr", "tbill"];
     const DD_MERGE_THRESHOLD = 0.5;
-    const state = { year: data.defaultYear, mode: "lump", isLog: false, focusGroup: null };
+    const DTB3_N = 91, DTB3_YEAR = 360;
+    const state = {
+      year: data.defaultYear, mode: "lump", isLog: false,
+      showTbill: true, excess: false, focusId: null, focusPinned: false
+    };
     const yearFrac = (a, b) => {
       const d0 = new Date(a + "T00:00:00Z"), d1 = new Date(b + "T00:00:00Z");
       return (d1 - d0) / 86400000 / 365.25;
@@ -2328,19 +2333,103 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
         mdd: maxDrawdown(path)
       } };
     };
+    const alignOnDates = (primary, other) => {
+      const map = {};
+      other.forEach(([d, v]) => { map[d] = v; });
+      const a = [], b = [];
+      primary.forEach(([d, v]) => {
+        if (map[d] != null) { a.push([d, v]); b.push([d, map[d]]); }
+      });
+      return [a, b];
+    };
+    const geometricExcess = (asset, tbill, base) => {
+      const ab = alignOnDates(asset, tbill);
+      const a = ab[0], b = ab[1];
+      if (a.length < 2 || a[0][1] <= 0 || b[0][1] <= 0) return [];
+      const a0 = a[0][1], b0 = b[0][1];
+      return a.map(([d, v], i) => [d, base * (v / a0) / (b[i][1] / b0)]);
+    };
+    const dcaWealthOnDates = (points, amount, contrib) => {
+      let shares = 0;
+      return points.map(([d, px]) => {
+        if (contrib[d] && px > 0) shares += amount / px;
+        return [d, shares * px];
+      });
+    };
+    const excessLump = (asset, tbill, amount) => {
+      const path = geometricExcess(asset, tbill, amount);
+      if (path.length < 2) return { path: [], metrics: null };
+      const start = path[0], end = path[path.length - 1];
+      const cagr = annualized(start[1], end[1], start[0], end[0]);
+      const irr = xirr([[start[0], -amount], [end[0], end[1]]]);
+      return { path: path, metrics: {
+        mode: "lump", start: start[0], end: end[0], contributed: amount, ended: end[1],
+        total_return: end[1] / amount - 1, cagr: cagr, irr: irr,
+        irr_equals_cagr: cagr != null && irr != null && Math.abs(cagr - irr) < 1e-8,
+        mdd: maxDrawdown(path), excess: true, benchmark: "tbill"
+      } };
+    };
+    const excessDca = (asset, tbill, amount) => {
+      const ab = alignOnDates(asset, tbill);
+      const a = ab[0], b = ab[1];
+      if (a.length < 2) return { path: [], metrics: null };
+      const contrib = {};
+      monthlyDates(a).forEach((d) => { contrib[d] = true; });
+      const aw = dcaWealthOnDates(a, amount, contrib);
+      const bw = dcaWealthOnDates(b, amount, contrib);
+      let path = aw.map(([d, av], i) => {
+        const bv = bw[i][1];
+        return [d, bv > 0 ? av / bv * amount : 0];
+      });
+      while (path.length && path[0][1] === 0) path = path.slice(1);
+      if (!path.length) return { path: [], metrics: null };
+      const invested = amount * Object.keys(contrib).length;
+      const assetEnd = aw[aw.length - 1][1], tbillEnd = bw[bw.length - 1][1];
+      if (tbillEnd <= 0) return { path: [], metrics: null };
+      const flows = [];
+      a.forEach(([d, px]) => { if (contrib[d] && px > 0) flows.push([d, -amount]); });
+      const terminal = invested * (assetEnd / tbillEnd);
+      flows.push([path[path.length - 1][0], terminal]);
+      return { path: path, metrics: {
+        mode: "dca", start: path[0][0], end: path[path.length - 1][0], contributed: invested,
+        ended: path[path.length - 1][1], total_return: assetEnd / tbillEnd - 1, cagr: null,
+        irr: xirr(flows), irr_equals_cagr: false, n_contributions: Object.keys(contrib).length,
+        mdd: maxDrawdown(path), excess: true, benchmark: "tbill"
+      } };
+    };
     const compute = () => {
       const amount = data.amount || 100;
       const out = {};
+      const sliced = {};
       ORDER.forEach((sid) => {
         const rec = data.series[sid];
         if (!rec) return;
-        const sliced = sliceYear(rec.points || [], state.year);
-        const built = state.mode === "dca" ? dcaPath(sliced.points, amount) : lumpPath(sliced.points, amount);
-        if (built.metrics) {
-          built.metrics.late_start = sliced.late;
-          built.metrics.native_start = sliced.points.length ? sliced.points[0][0] : null;
+        sliced[sid] = sliceYear(rec.points || [], state.year);
+      });
+      const tbPts = (sliced.tbill && sliced.tbill.points) || [];
+      ORDER.forEach((sid) => {
+        const sl = sliced[sid];
+        if (!sl) return;
+        let built;
+        if (state.excess && sid === "tbill") {
+          // Flat baseline at 100 — hidden in draw, metrics skipped.
+          const base = normalize(sl.points, amount);
+          built = { path: base.map(([d]) => [d, amount]), metrics: {
+            mode: state.mode, start: base[0] && base[0][0], end: base.length && base[base.length - 1][0],
+            contributed: amount, ended: amount, total_return: 0, cagr: 0, irr: 0,
+            irr_equals_cagr: true, mdd: { depth: 0, peak: null, trough: null, recovery: null, recovered: true, days_to_recovery: null, days_underwater: 0 },
+            excess: true, benchmark: "tbill"
+          } };
+        } else if (state.excess && EQUITY.indexOf(sid) >= 0) {
+          built = state.mode === "dca" ? excessDca(sl.points, tbPts, amount) : excessLump(sl.points, tbPts, amount);
+        } else {
+          built = state.mode === "dca" ? dcaPath(sl.points, amount) : lumpPath(sl.points, amount);
         }
-        out[sid] = { path: built.path, metrics: built.metrics, late_start: sliced.late };
+        if (built.metrics) {
+          built.metrics.late_start = sl.late;
+          built.metrics.native_start = sl.points.length ? sl.points[0][0] : null;
+        }
+        out[sid] = { path: built.path, metrics: built.metrics, late_start: sl.late };
       });
       return out;
     };
@@ -2365,6 +2454,7 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
       if (sid === "brk") return "伯克希尔";
       if (sid === "spx_tr") return "标普500";
       if (sid === "ndx_tr") return "纳指100";
+      if (sid === "tbill") return "美债3M";
       return zh || sid;
     };
     const dayMs = 86400000;
@@ -2390,9 +2480,7 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
       const unite = (i, j) => { const ri = find(i), rj = find(j); if (ri !== rj) parent[rj] = ri; };
       for (let i = 0; i < n; i++) {
         for (let j = i + 1; j < n; j++) {
-          if (drawdownOverlapRatio(items[i].peak, items[i].trough, items[j].peak, items[j].trough) >= threshold) {
-            unite(i, j);
-          }
+          if (drawdownOverlapRatio(items[i].peak, items[i].trough, items[j].peak, items[j].trough) >= threshold) unite(i, j);
         }
       }
       const groups = {};
@@ -2424,11 +2512,15 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
         if (path[i][0] === trough) i1 = i;
       }
       if (i0 < 0 || i1 < 0 || i1 < i0) return { before: path, mid: [], after: [] };
-      return {
-        before: path.slice(0, i0 + 1),
-        mid: path.slice(i0, i1 + 1),
-        after: path.slice(i1)
-      };
+      return { before: path.slice(0, i0 + 1), mid: path.slice(i0, i1 + 1), after: path.slice(i1) };
+    };
+    const deepestFocus = (result) => {
+      let best = null, bestDepth = 0;
+      EQUITY.forEach((sid) => {
+        const mdd = ((result[sid] || {}).metrics || {}).mdd;
+        if (mdd && mdd.depth < bestDepth) { bestDepth = mdd.depth; best = sid; }
+      });
+      return best;
     };
     const setYear = (y) => {
       state.year = +y;
@@ -2440,11 +2532,19 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
     };
     const renderTable = (result) => {
       if (!table) return;
+      if (caption) {
+        caption.textContent = state.excess
+          ? "指标按相对 3 个月美债的几何超额序列重算：最大回撤是相对国债从高点落后了多少，不是资产自身价格回撤。"
+          : "";
+        caption.hidden = !state.excess;
+      }
       ORDER.forEach((sid) => {
         const rec = result[sid] || {};
         const m = rec.metrics || {};
         const tr = table.querySelector('[data-bf-row="' + sid + '"]');
         if (!tr) return;
+        const showTbillRow = sid === "tbill" && state.showTbill && !state.excess && m && m.start;
+        if (sid === "tbill") tr.hidden = !showTbillRow;
         const late = rec.late_start;
         const start = m.native_start || m.start || "—";
         let startCell = start;
@@ -2458,16 +2558,26 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
         let recov = "—";
         if (dd.recovered && dd.recovery) recov = "已收复（" + dd.recovery + "，历时 " + fmtDays(dd.days_to_recovery) + "）";
         else if (dd.depth < 0) recov = "仍在水下，自峰值已持续 " + fmtDays(dd.days_underwater);
-        tr.innerHTML = "<th>" + (data.series[sid] || {}).zh + "</th><td>" + startCell + "</td>"
+        const zh = (data.series[sid] || {}).zh || sid;
+        tr.innerHTML = "<th>" + zh + "</th><td>" + startCell + "</td>"
           + '<td class="num">' + ret + '</td><td class="num">' + ann + "</td>"
-          + '<td class="num">' + depth + "</td><td data-bf-dd-span=\"" + sid + "\">" + span + "</td><td>" + recov + "</td>";
+          + '<td class="num">' + depth + '</td><td data-bf-dd-span="' + sid + '">' + span + "</td><td>" + recov + "</td>";
       });
       const headAnn = table.querySelector("thead th:nth-child(4)");
       if (headAnn) headAnn.textContent = state.mode === "dca" ? "XIRR" : "年化 / IRR";
+      const headRet = table.querySelector("thead th:nth-child(3)");
+      if (headRet) headRet.textContent = state.excess ? "超额累计" : "累计收益";
+      const headDd = table.querySelector("thead th:nth-child(5)");
+      if (headDd) headDd.textContent = state.excess ? "超额最大回撤" : "最大回撤";
     };
     const renderNotes = (result) => {
       if (note) {
-        if (state.mode === "dca") {
+        if (state.excess) {
+          note.textContent = (state.mode === "dca"
+            ? "超额·每月定投：同一套月现金流分别买入资产与 3 个月美债总回报，曲线是资产财富/国债财富；指标按该几何超额重算。"
+            : "超额·一次性：曲线是资产净值/国债净值（几何超额），不是累计百分比相减。指标按超额序列重算年化、回撤与 IRR。")
+            + " 国债自身超额为 0，已隐藏。";
+        } else if (state.mode === "dca") {
           note.textContent = "每月定投：每个月第一个官方收盘投入 " + (data.amount || 100) + " 美元，曲线是份额累积的财富。回报用多笔现金流的 XIRR；此时 XIRR 与一次性年化不是同一个数。";
         } else {
           note.textContent = "一次性买入时，年化收益（CAGR）与 IRR 是同一个数：期初投入一笔，期末收回一笔。下表按实际日历天数、以 365.25 日为一年计算。";
@@ -2475,7 +2585,7 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
       }
       if (lateNote) {
         const bits = [];
-        ORDER.forEach((sid) => {
+        EQUITY.forEach((sid) => {
           const rec = result[sid] || {};
           if (rec.late_start && rec.metrics && rec.metrics.native_start) {
             bits.push((data.series[sid] || {}).zh + " 自 " + rec.metrics.native_start + " 起接入（该序列此前无总回报数据）");
@@ -2494,44 +2604,48 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
       tip.style.top = Math.min(clientY - box.top + 12, box.height - 90) + "px";
     };
     const hideTip = () => { if (tip) tip.hidden = true; };
-    const setFocus = (groupId) => {
-      state.focusGroup = groupId;
-      if (!canvas) return;
-      canvas.querySelectorAll("[data-bf-dd-group]").forEach((el) => {
-        const gid = el.getAttribute("data-bf-dd-group");
-        const dim = groupId != null && gid !== String(groupId);
-        el.classList.toggle("is-dim", dim);
-      });
-      canvas.querySelectorAll("path.bf-line").forEach((el) => {
-        el.classList.toggle("is-dim", groupId != null);
-      });
-    };
-    const clearFocus = () => {
-      state.focusGroup = null;
-      if (!canvas) return;
-      canvas.querySelectorAll(".is-dim").forEach((el) => el.classList.remove("is-dim"));
+    const setFocus = (sid, pinned) => {
+      if (sid) state.focusId = sid;
+      if (pinned) state.focusPinned = true;
     };
     const draw = () => {
       const result = compute();
+      if (!state.focusPinned || EQUITY.indexOf(state.focusId) < 0 || !(result[state.focusId] || {}).metrics) {
+        state.focusId = deepestFocus(result);
+        state.focusPinned = false;
+      }
       renderTable(result);
       renderNotes(result);
       if (legend) {
-        legend.innerHTML = ORDER.map((sid) => {
+        const keys = EQUITY.map((sid) => {
           const rec = data.series[sid] || {};
-          return '<span class="bf-key"><i style="background:' + COLORS[sid] + '"></i>' + (rec.zh || sid) + "</span>";
-        }).join("") + '<span class="bf-key bf-dd-key"><i></i>最大回撤（加粗段）</span>';
+          const on = state.focusId === sid ? " is-focus" : "";
+          return '<button type="button" class="bf-key bf-legend-btn' + on + '" data-bf-focus="' + sid + '"><i style="background:' + COLORS[sid] + '"></i>' + (rec.zh || sid) + "</button>";
+        });
+        if (state.showTbill && !state.excess && data.series.tbill) {
+          keys.push('<span class="bf-key bf-tbill-key"><i></i>' + (data.series.tbill.zh || "美国国债") + "</span>");
+        }
+        keys.push('<span class="bf-key bf-dd-key"><i></i>焦点回撤色带</span>');
+        legend.innerHTML = keys.join("");
+        legend.querySelectorAll("[data-bf-focus]").forEach((btn) => {
+          btn.addEventListener("click", () => { setFocus(btn.getAttribute("data-bf-focus"), true); draw(); });
+        });
       }
       if (!canvas) return;
       const lines = [];
-      ORDER.forEach((sid) => {
+      EQUITY.forEach((sid) => {
         const rec = result[sid] || {};
         if (rec.path && rec.path.length) {
           lines.push({ id: sid, zh: (data.series[sid] || {}).zh || sid, p: rec.path, mdd: (rec.metrics || {}).mdd || null });
         }
       });
+      let tbillLine = null;
+      if (state.showTbill && !state.excess && result.tbill && result.tbill.path && result.tbill.path.length) {
+        tbillLine = { id: "tbill", zh: (data.series.tbill || {}).zh || "美国国债", p: result.tbill.path, mdd: null };
+      }
       if (!lines.length) { canvas.innerHTML = "<p class='note'>所选起始年没有可画的数据</p>"; return; }
-      const all = lines.flatMap((l) => l.p);
-      const W = canvas.clientWidth || 800, H = 440, L = 56, R = 16, T = 16, B = 88;
+      const all = lines.flatMap((l) => l.p).concat(tbillLine ? tbillLine.p : []);
+      const W = canvas.clientWidth || 800, H = 460, L = 56, R = 16, T = 16, B = 100;
       const isLog = !!state.isLog;
       const pos = all.filter((p) => p[1] > 0);
       if (isLog && !pos.length) { canvas.innerHTML = "<p class='note'>对数坐标需要正的净值</p>"; return; }
@@ -2546,7 +2660,8 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
       const x = (t) => L + (t - tx0) / (tx1 - tx0) * (W - L - R);
       const y = (v) => T + (hi - tf(v)) / (hi - lo) * (H - T - B);
       const axisY = H - B + 14;
-      const bracketY = H - 36;
+      const bracketY = H - 42;
+      const chipY = H - 22;
       const fmtAxis = (v) => {
         const raw = isLog ? inv(v) : v;
         return Math.abs(raw) >= 1000 ? raw.toLocaleString("en-US", { maximumFractionDigits: 0 }) : raw.toFixed(0);
@@ -2573,82 +2688,107 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
         }
       });
       const groups = mergeDrawdownWindows(windows, DD_MERGE_THRESHOLD);
-      const groupOf = {};
-      groups.forEach((g0, gi) => g0.members.forEach((m) => { groupOf[m.id] = gi; }));
+      const focus = state.focusId;
+      const focusLine = lines.find((l) => l.id === focus);
+      const focusDd = focusLine && focusLine.mdd;
 
-      // Base paths (outside drawdown) + highlighted peak→trough segments. No full-height bands.
+      // Focus band (only one) + opaque amplitude label.
+      let bandSvg = "";
+      if (focusDd && focusDd.depth < 0 && focusDd.peak && focusDd.trough) {
+        const x1 = x(toT(focusDd.peak)), x2 = x(toT(focusDd.trough));
+        const left = Math.min(x1, x2), right = Math.max(x1, x2);
+        const color = COLORS[focus];
+        bandSvg += '<rect class="bf-dd-focus-band" data-bf-dd-focus-band="' + focus + '" x="' + left.toFixed(1) + '" y="' + T + '" width="' + Math.max(1, right - left).toFixed(1) + '" height="' + (H - T - B) + '" fill="' + color + '"/>';
+        const troughPt = pointOn(focusLine.p, focusDd.trough) || focusLine.p[focusLine.p.length - 1];
+        const lx = Math.min(W - R - 8, Math.max(L + 8, x(toT(troughPt[0]))));
+        let ly = y(troughPt[1]) - 18;
+        if (ly < T + 14) ly = y(troughPt[1]) + 22;
+        const label = shortName(focus, focusLine.zh) + " " + pct(focusDd.depth);
+        const tw = Math.max(72, label.length * 7.2);
+        bandSvg += '<g class="bf-dd-focus-label" data-bf-dd-focus-label="' + focus + '">'
+          + '<rect x="' + (lx - tw / 2).toFixed(1) + '" y="' + (ly - 11).toFixed(1) + '" width="' + tw.toFixed(1) + '" height="18" rx="3" ry="3"/>'
+          + '<text x="' + lx.toFixed(1) + '" y="' + (ly + 2).toFixed(1) + '" text-anchor="middle">' + label + "</text></g>";
+      }
+
       let pathSvg = "";
       let ddSvg = "";
+      // T-bill under equity strokes
+      if (tbillLine) {
+        pathSvg += '<path class="bf-line bf-tbill-line" stroke="' + COLORS.tbill + '" d="' + pathD(tbillLine.p, x, y) + '"/>';
+      }
       lines.forEach((l) => {
         const dd = l.mdd;
         const color = COLORS[l.id];
+        const isFocus = l.id === focus;
         const parts = (dd && dd.depth < 0) ? splitDrawdown(l.p, dd.peak, dd.trough) : { before: l.p, mid: [], after: [] };
-        if (parts.before.length > 1) {
-          pathSvg += '<path class="bf-line" stroke="' + color + '" d="' + pathD(parts.before, x, y) + '"/>';
-        }
-        if (parts.after.length > 1) {
-          pathSvg += '<path class="bf-line" stroke="' + color + '" d="' + pathD(parts.after, x, y) + '"/>';
-        }
+        const lineCls = "bf-line" + (isFocus ? " is-focus-line" : "");
+        if (parts.before.length > 1) pathSvg += '<path class="' + lineCls + '" data-bf-line="' + l.id + '" stroke="' + color + '" d="' + pathD(parts.before, x, y) + '"/>';
+        if (parts.after.length > 1) pathSvg += '<path class="' + lineCls + '" data-bf-line="' + l.id + '" stroke="' + color + '" d="' + pathD(parts.after, x, y) + '"/>';
         if (parts.mid.length > 1) {
-          const gi = groupOf[l.id];
           const peakPt = parts.mid[0], troughPt = parts.mid[parts.mid.length - 1];
-          ddSvg += '<path class="bf-dd-seg" data-bf-dd-seg="' + l.id + '" data-bf-dd-group="' + gi + '"'
+          const segCls = "bf-dd-seg" + (isFocus ? " is-focus-seg" : " is-dim");
+          ddSvg += '<path class="' + segCls + '" data-bf-dd-seg="' + l.id + '" data-bf-focus-target="' + l.id + '"'
             + ' data-bf-dd-peak="' + dd.peak + '" data-bf-dd-trough="' + dd.trough + '" data-bf-dd-depth="' + dd.depth + '"'
             + ' stroke="' + color + '" d="' + pathD(parts.mid, x, y) + '"/>';
-          ddSvg += '<circle class="bf-dd-dot" data-bf-dd-peak-dot="' + l.id + '" data-bf-dd-group="' + gi + '"'
-            + ' cx="' + x(toT(peakPt[0])).toFixed(1) + '" cy="' + y(peakPt[1]).toFixed(1) + '" r="3.6" fill="' + color + '" stroke="#fff" stroke-width="1"/>';
-          ddSvg += '<circle class="bf-dd-dot" data-bf-dd-trough-dot="' + l.id + '" data-bf-dd-group="' + gi + '"'
-            + ' cx="' + x(toT(troughPt[0])).toFixed(1) + '" cy="' + y(troughPt[1]).toFixed(1) + '" r="3.6" fill="' + color + '" stroke="#fff" stroke-width="1"/>';
+          const dotCls = "bf-dd-dot" + (isFocus ? "" : " is-dim");
+          ddSvg += '<circle class="' + dotCls + '" data-bf-dd-peak-dot="' + l.id + '" cx="' + x(toT(peakPt[0])).toFixed(1) + '" cy="' + y(peakPt[1]).toFixed(1) + '" r="' + (isFocus ? 4.2 : 3) + '" fill="' + color + '" stroke="#fff" stroke-width="1"/>';
+          ddSvg += '<circle class="' + dotCls + '" data-bf-dd-trough-dot="' + l.id + '" cx="' + x(toT(troughPt[0])).toFixed(1) + '" cy="' + y(troughPt[1]).toFixed(1) + '" r="' + (isFocus ? 4.2 : 3) + '" fill="' + color + '" stroke="#fff" stroke-width="1"/>';
         } else if (!parts.mid.length) {
-          pathSvg += '<path class="bf-line" stroke="' + color + '" d="' + pathD(l.p, x, y) + '"/>';
+          pathSvg += '<path class="' + lineCls + '" data-bf-line="' + l.id + '" stroke="' + color + '" d="' + pathD(l.p, x, y) + '"/>';
         }
       });
 
-      // Time brackets under the plot (amplitudes live here, not on the curve).
+      // Helper brackets + focus chips for merged windows
       let bracketSvg = "";
       groups.forEach((g0, gi) => {
         const x1 = x(toT(g0.start)), x2 = x(toT(g0.end));
         const left = Math.min(x1, x2), right = Math.max(x1, x2);
         const mid = (left + right) / 2;
-        const label = g0.members.map((m) => shortName(m.id, m.zh) + " " + pct(m.depth)).join(" · ");
-        const stroke = g0.members.length === 1 ? COLORS[g0.members[0].id] : "var(--ink-2)";
-        bracketSvg += '<g class="bf-dd-bracket-group" data-bf-dd-bracket="' + gi + '" data-bf-dd-group="' + gi + '"'
-          + ' data-bf-dd-start="' + g0.start + '" data-bf-dd-end="' + g0.end + '">'
-          + '<line class="bf-dd-bracket" data-bf-dd-group="' + gi + '" x1="' + left.toFixed(1) + '" x2="' + right.toFixed(1) + '" y1="' + bracketY + '" y2="' + bracketY + '" stroke="' + stroke + '"/>'
-          + '<line class="bf-dd-bracket" data-bf-dd-group="' + gi + '" x1="' + left.toFixed(1) + '" x2="' + left.toFixed(1) + '" y1="' + (bracketY - 5) + '" y2="' + (bracketY + 5) + '" stroke="' + stroke + '"/>'
-          + '<line class="bf-dd-bracket" data-bf-dd-group="' + gi + '" x1="' + right.toFixed(1) + '" x2="' + right.toFixed(1) + '" y1="' + (bracketY - 5) + '" y2="' + (bracketY + 5) + '" stroke="' + stroke + '"/>'
-          + '<text class="bf-dd-bracket-label" data-bf-dd-group="' + gi + '" data-bf-dd-bracket-label="' + gi + '" x="' + mid.toFixed(1) + '" y="' + (bracketY + 16) + '" text-anchor="middle" fill="' + stroke + '">' + label + "</text>"
-          + '<rect class="bf-dd-bracket-hit" data-bf-dd-group="' + gi + '" x="' + (left - 4).toFixed(1) + '" y="' + (bracketY - 10) + '" width="' + Math.max(8, right - left + 8).toFixed(1) + '" height="28"/>'
-          + "</g>";
+        const stroke = g0.members.some((m) => m.id === focus) ? COLORS[focus] : "var(--ink-3)";
+        bracketSvg += '<g class="bf-dd-bracket-group" data-bf-dd-bracket="' + gi + '">'
+          + '<line class="bf-dd-bracket" x1="' + left.toFixed(1) + '" x2="' + right.toFixed(1) + '" y1="' + bracketY + '" y2="' + bracketY + '" stroke="' + stroke + '"/>'
+          + '<line class="bf-dd-bracket" x1="' + left.toFixed(1) + '" x2="' + left.toFixed(1) + '" y1="' + (bracketY - 4) + '" y2="' + (bracketY + 4) + '" stroke="' + stroke + '"/>'
+          + '<line class="bf-dd-bracket" x1="' + right.toFixed(1) + '" x2="' + right.toFixed(1) + '" y1="' + (bracketY - 4) + '" y2="' + (bracketY + 4) + '" stroke="' + stroke + '"/>';
+        // chips
+        const chipW = Math.max(64, (right - left) / Math.max(1, g0.members.length) - 4);
+        g0.members.forEach((m, mi) => {
+          const cx = left + (mi + 0.5) * (right - left) / g0.members.length;
+          const on = m.id === focus ? " is-active" : "";
+          const label = shortName(m.id, m.zh) + " " + pct(m.depth);
+          bracketSvg += '<g class="bf-dd-chip' + on + '" data-bf-focus-target="' + m.id + '" transform="translate(' + cx.toFixed(1) + "," + chipY + ')">'
+            + '<rect x="' + (-chipW / 2).toFixed(1) + '" y="-9" width="' + chipW.toFixed(1) + '" height="16" rx="3" ry="3" fill="' + COLORS[m.id] + '"/>'
+            + '<text y="2.5" text-anchor="middle">' + label + "</text></g>";
+        });
+        bracketSvg += "</g>";
       });
 
       canvas.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" width="100%" height="' + H + '"><g class="grid">' + g + "</g>"
-        + pathSvg + ddSvg + bracketSvg
+        + bandSvg + pathSvg + ddSvg + bracketSvg
         + '<g class="hover" visibility="hidden"><line y1="' + T + '" y2="' + (H - B) + '"/></g>'
         + '<rect class="hit" x="' + L + '" y="' + T + '" width="' + (W - L - R) + '" height="' + (H - T - B) + '" fill="transparent"/></svg>';
 
       const svg = canvas.querySelector("svg");
       const hov = svg.querySelector(".hover");
       const hit = svg.querySelector(".hit");
-      const tipForGroup = (gi) => {
-        const g0 = groups[gi];
-        if (!g0) return "";
-        return "<b>最大回撤 " + g0.start + " → " + g0.end + "</b>"
-          + g0.members.map((m) => '<div class="dv-tip-row"><span>' + m.zh + "</span><span>" + pct(m.depth) + "</span></div>"
-            + '<div class="meta">' + m.peak + " → " + m.trough + "</div>").join("");
-      };
-      canvas.querySelectorAll("[data-bf-dd-seg], .bf-dd-bracket-hit").forEach((el) => {
-        el.addEventListener("mousemove", (ev) => {
-          const gi = el.getAttribute("data-bf-dd-group");
-          setFocus(gi);
-          showTipAt(ev.clientX, ev.clientY, tipForGroup(+gi));
+      canvas.querySelectorAll("[data-bf-focus-target]").forEach((el) => {
+        el.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          setFocus(el.getAttribute("data-bf-focus-target"), true);
+          draw();
         });
-        el.addEventListener("mouseleave", () => { clearFocus(); hideTip(); });
+      });
+      canvas.querySelectorAll("[data-bf-line]").forEach((el) => {
+        el.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          setFocus(el.getAttribute("data-bf-line"), true);
+          draw();
+        });
       });
       const showPriceTip = (ev) => {
         const r = svg.getBoundingClientRect();
         const t = tx0 + ((ev.clientX - r.left) * W / r.width - L) / (W - L - R) * (tx1 - tx0);
-        const bits = lines.map((l) => {
+        const series = lines.concat(tbillLine ? [tbillLine] : []);
+        const bits = series.map((l) => {
           let b = l.p[0];
           for (let i = 0; i < l.p.length; i++) {
             const ti = toT(l.p[i][0]), tb = toT(b[0]);
@@ -2661,15 +2801,15 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
         hov.setAttribute("visibility", "visible");
         hov.querySelector("line").setAttribute("x1", cx);
         hov.querySelector("line").setAttribute("x2", cx);
-        // If cursor date falls inside a series drawdown, mention that series' MDD.
+        const head = state.excess ? "<b>" + dateLabel + " · 相对美债超额</b>" : "<b>" + dateLabel + "</b>";
         const extras = [];
         bits.forEach((b) => {
           if (b.mdd && b.mdd.depth < 0 && b.mdd.peak && b.mdd.trough && dateLabel >= b.mdd.peak && dateLabel <= b.mdd.trough) {
-            extras.push('<div class="meta">' + shortName(b.id, b.zh) + " 回撤 " + pct(b.mdd.depth) + "（" + b.mdd.peak + " → " + b.mdd.trough + "）</div>");
+            extras.push('<div class="meta">' + shortName(b.id, b.zh) + (state.excess ? " 超额回撤 " : " 回撤 ") + pct(b.mdd.depth) + "（" + b.mdd.peak + " → " + b.mdd.trough + "）</div>");
           }
         });
         showTipAt(ev.clientX, ev.clientY,
-          "<b>" + dateLabel + "</b>" + bits.map((b) =>
+          head + bits.map((b) =>
             '<div class="dv-tip-row"><span>' + b.zh + "</span><span>" + fmtNum(b.v) + "</span></div>"
           ).join("") + extras.join(""));
       };
@@ -2680,7 +2820,7 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
       });
     };
     if (yearSel) {
-      const onYear = () => { setYear(yearSel.value); draw(); };
+      const onYear = () => { state.focusPinned = false; setYear(yearSel.value); draw(); };
       yearSel.addEventListener("input", onYear);
       yearSel.addEventListener("change", onYear);
       setYear(yearSel.value || state.year);
@@ -2688,6 +2828,7 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
     document.querySelectorAll("[data-bf-mode]").forEach((b) => {
       b.addEventListener("click", () => {
         state.mode = b.getAttribute("data-bf-mode");
+        state.focusPinned = false;
         document.querySelectorAll("[data-bf-mode]").forEach((z) => z.setAttribute("aria-pressed", z === b ? "true" : "false"));
         draw();
       });
@@ -2696,6 +2837,21 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
       b.addEventListener("click", () => {
         state.isLog = b.getAttribute("data-bf-scale") === "log";
         document.querySelectorAll("[data-bf-scale]").forEach((z) => z.setAttribute("aria-pressed", z === b ? "true" : "false"));
+        draw();
+      });
+    });
+    document.querySelectorAll("[data-bf-tbill]").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.showTbill = b.getAttribute("data-bf-tbill") === "on";
+        document.querySelectorAll("[data-bf-tbill]").forEach((z) => z.setAttribute("aria-pressed", z === b ? "true" : "false"));
+        draw();
+      });
+    });
+    document.querySelectorAll("[data-bf-excess]").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.excess = b.getAttribute("data-bf-excess") === "on";
+        state.focusPinned = false;
+        document.querySelectorAll("[data-bf-excess]").forEach((z) => z.setAttribute("aria-pressed", z === b ? "true" : "false"));
         draw();
       });
     });

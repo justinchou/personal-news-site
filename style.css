@@ -1699,16 +1699,24 @@ html.js #x-feed .x-fold.is-long:not(.is-open) .x-text {
 .bf-chart-box .zero{stroke:var(--line);stroke-dasharray:3 3}
 .bf-chart-box .hover line{stroke:var(--ink-2);stroke-dasharray:3 3;stroke-width:1}
 .bf-chart-box .hit{cursor:crosshair}
-.bf-chart-box path.bf-line{fill:none;stroke-width:1.9}
-.bf-chart-box path.bf-dd-seg{fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
-.bf-chart-box path.bf-dd-seg.is-dim{opacity:.22}
-.bf-chart-box path.bf-line.is-dim{opacity:.28}
-.bf-chart-box .bf-dd-dot.is-dim{opacity:.25}
-.bf-chart-box .bf-dd-bracket{fill:none;stroke-width:1.6}
-.bf-chart-box .bf-dd-bracket.is-dim{opacity:.28}
-.bf-chart-box .bf-dd-bracket-hit{fill:transparent;cursor:crosshair}
-.bf-chart-box .bf-dd-bracket-label{font-size:10px;font-weight:600}
-.bf-chart-box .bf-dd-bracket-label.is-dim{opacity:.35}
+.bf-chart-box path.bf-line{fill:none;stroke-width:1.9;cursor:pointer}
+.bf-chart-box path.bf-line.is-focus-line{stroke-width:2.15}
+.bf-chart-box path.bf-tbill-line{stroke-width:1.5;stroke-dasharray:5 4;opacity:.75;cursor:default}
+.bf-chart-box path.bf-dd-seg{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;cursor:pointer}
+.bf-chart-box path.bf-dd-seg.is-focus-seg{stroke-width:3.4;opacity:1}
+.bf-chart-box path.bf-dd-seg.is-dim{opacity:.28}
+.bf-chart-box .bf-dd-dot.is-dim{opacity:.3}
+.bf-chart-box .bf-dd-focus-band{opacity:.22}
+.bf-chart-box .bf-dd-focus-label rect{fill:var(--panel, #1a1d24);stroke:rgba(255,255,255,.18);stroke-width:1;opacity:1}
+.bf-chart-box .bf-dd-focus-label text{fill:var(--ink, #f2f4f8);font-size:11px;font-weight:700;paint-order:normal}
+.bf-chart-box .bf-dd-bracket{fill:none;stroke-width:1.4;opacity:.7}
+.bf-chart-box .bf-dd-chip{cursor:pointer}
+.bf-chart-box .bf-dd-chip rect{opacity:.35}
+.bf-chart-box .bf-dd-chip.is-active rect{opacity:.92}
+.bf-chart-box .bf-dd-chip text{fill:#fff;font-size:9px;font-weight:700;pointer-events:none}
 .bf-key{display:inline-flex;align-items:center;gap:.35rem;font-size:.85rem;color:var(--ink-2)}
 .bf-key i{width:14px;height:3px;border-radius:2px;display:inline-block}
-.bf-key.bf-dd-key i{width:14px;height:3px;border-radius:2px;background:var(--ink-2)}
+.bf-key.bf-dd-key i{width:14px;height:10px;border-radius:2px;background:var(--accent,#3d6fc9);opacity:.35}
+.bf-key.bf-tbill-key i{width:14px;height:0;border-top:2px dashed #8a8f98;background:transparent}
+button.bf-legend-btn{appearance:none;border:1px solid transparent;background:transparent;padding:.15rem .4rem;border-radius:6px;cursor:pointer;font:inherit;color:inherit}
+button.bf-legend-btn.is-focus{border-color:var(--line);background:var(--panel-2, rgba(127,127,127,.12));font-weight:600}
