@@ -2363,6 +2363,37 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
       });
       return path;
     };
+    const principalOnDate = (path, date) => {
+      if (!path || !path.length || !date) return null;
+      let last = null;
+      for (let i = 0; i < path.length; i++) {
+        if (path[i][0] > date) break;
+        last = path[i][1];
+      }
+      return last;
+    };
+    const hoverReturnRate = (value, opts) => {
+      const o = opts || {};
+      if (o.id === "principal") return null;
+      if (value == null || !isFinite(value)) return null;
+      const excess = o.excess != null ? o.excess : state.excess;
+      const mode = o.mode != null ? o.mode : state.mode;
+      let r;
+      if (excess || mode !== "dca") r = value / 100 - 1;
+      else {
+        const p = o.principal;
+        if (!(p > 0) || !isFinite(p)) return null;
+        r = value / p - 1;
+      }
+      return isFinite(r) ? r : null;
+    };
+    const hoverReturnLabel = (excess) => ((excess != null ? excess : state.excess) ? "超额" : "回报率");
+    const pctSigned = (v, digits) => {
+      if (v == null || isNaN(v) || !isFinite(v)) return "—";
+      const n = (v * 100).toFixed(digits == null ? 1 : digits);
+      const sign = Number(n) > 0 ? "+" : "";
+      return sign + n + "%";
+    };
     const alignOnDates = (primary, other) => {
       const map = {};
       other.forEach(([d, v]) => { map[d] = v; });
@@ -2742,15 +2773,18 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
         tbillLine = { id: "tbill", zh: (data.series.tbill || {}).zh || "美国国债", p: result.tbill.path, mdd: null };
       }
       let principalLine = null;
+      const principalById = {};
       if (state.mode === "dca" && !state.excess) {
-        // Same contribution calendar as dcaPath; prefer BRK window, else first equity with points.
+        // Same contribution calendar as dcaPath; prefer first equity window for the drawn ladder.
         const amount = data.amount || 100;
         let refPts = null;
-        for (let i = 0; i < EQUITY.length; i++) {
-          const sid = EQUITY[i];
+        ORDER.forEach((sid) => {
           const sl = sliceWindow(((data.series[sid] || {}).points) || [], state.startDate, state.endDate, (data.series[sid] || {}).start || null);
-          if (sl.points && sl.points.length) { refPts = sl.points; break; }
-        }
+          if (sl.points && sl.points.length) {
+            principalById[sid] = dcaPrincipalPath(sl.points, amount);
+            if (!refPts && EQUITY.indexOf(sid) >= 0) refPts = sl.points;
+          }
+        });
         const pp = dcaPrincipalPath(refPts || [], amount);
         if (pp.length) principalLine = { id: "principal", zh: "定投本金", p: pp, mdd: null };
       }
@@ -2972,9 +3006,10 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
         const series = lines.concat(tbillLine ? [tbillLine] : []).concat(principalLine ? [principalLine] : []);
         const bits = series.map((l) => {
           const b = nearestPoint(l.p, t);
+          if (!b) return { zh: l.zh, d: null, v: null, id: l.id, mdd: l.mdd };
           return { zh: l.zh, d: b[0], v: b[1], id: l.id, mdd: l.mdd };
         });
-        const dateLabel = bits[0] ? bits[0].d : "";
+        const dateLabel = (bits.find((b) => b.id !== "principal" && b.d) || bits[0] || {}).d || "";
         const cx = x(t);
         hov.setAttribute("visibility", "visible");
         hov.querySelector("line").setAttribute("x1", cx);
@@ -2986,10 +3021,20 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
             extras.push('<div class="meta">' + shortName(b.id, b.zh) + (state.excess ? " 超额回撤 " : " 回撤 ") + pct(b.mdd.depth) + "（" + b.mdd.peak + " → " + b.mdd.trough + "）</div>");
           }
         });
+        const retLabel = hoverReturnLabel();
         showTipAt(ev.clientX, ev.clientY,
-          head + bits.map((b) =>
-            '<div class="dv-tip-row"><span>' + b.zh + "</span><span>" + fmtNum(b.v) + "</span></div>"
-          ).join("") + extras.join(""));
+          head + bits.map((b) => {
+            const val = fmtNum(b.v);
+            if (b.id === "principal") {
+              return '<div class="dv-tip-row"><span>' + b.zh + "</span><span>" + val + "</span></div>";
+            }
+            // Late start: no data on the hover date → no return (avoid NaN/inf).
+            const hasDay = b.d && dateLabel && b.d <= dateLabel;
+            const principal = (state.mode === "dca" && !state.excess) ? principalOnDate(principalById[b.id] || [], dateLabel) : 100;
+            const r = hasDay ? hoverReturnRate(b.v, { id: b.id, date: dateLabel, principal: principal, mode: state.mode, excess: state.excess }) : null;
+            const ret = r == null ? "" : " · " + retLabel + " " + pctSigned(r);
+            return '<div class="dv-tip-row"><span>' + b.zh + "</span><span>" + val + ret + "</span></div>";
+          }).join("") + extras.join(""));
       };
       hit.addEventListener("mousemove", showPriceTip);
       hit.addEventListener("mouseleave", () => {
