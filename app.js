@@ -2218,7 +2218,7 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
     const ORDER = ["brk", "spx_tr", "ndx_tr", "tbill"];
     const DD_MERGE_THRESHOLD = 0.5;
     const DTB3_N = 91, DTB3_YEAR = 360;
-    const histStart = data.historyStart || "1954-01-04";
+    const histStart = data.historyStart || "1970-01-02";
     const histEnd = data.historyEnd || data.alignedEnd || data.defaultEnd;
     const state = {
       startDate: data.defaultStart || (String(data.defaultYear || 1996) + "-01-02"),
@@ -2257,8 +2257,9 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
       for (let i = 0; i < points.length; i++) if (points[i][0].indexOf(pfx) === 0) return i;
       return -1;
     };
-    const sliceWindow = (points, startDate, endDate) => {
-      if (!points || !points.length) return { points: [], late: false };
+    const dayGap = (a, b) => (new Date(b + "T00:00:00Z") - new Date(a + "T00:00:00Z")) / 86400000;
+    const sliceWindow = (points, startDate, endDate, inherentStart) => {
+      if (!points || !points.length) return { points: [], late: false, inherentStart: inherentStart || null };
       const out = [];
       for (let i = 0; i < points.length; i++) {
         const d = points[i][0];
@@ -2266,9 +2267,13 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
         if (d > endDate) break;
         out.push(points[i]);
       }
-      if (!out.length) return { points: [], late: false };
-      const late = out[0][0] > startDate;
-      return { points: out, late: late };
+      if (!out.length) return { points: [], late: false, inherentStart: inherentStart || null };
+      const seriesStart = inherentStart || points[0][0];
+      // Late only when the series itself begins meaningfully after the window
+      // start (>7 calendar days). Weekend/holiday gaps do not count as 接入.
+      let late = false;
+      if (seriesStart && seriesStart > startDate && dayGap(startDate, seriesStart) > 7) late = true;
+      return { points: out, late: late, inherentStart: seriesStart || null };
     };
     const normalize = (points, base) => {
       if (!points.length || points[0][1] <= 0) return [];
@@ -2416,7 +2421,8 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
       ORDER.forEach((sid) => {
         const rec = data.series[sid];
         if (!rec) return;
-        sliced[sid] = sliceWindow(rec.points || [], state.startDate, state.endDate);
+        const inherent = rec.start || ((rec.points || [])[0] && (rec.points || [])[0][0]) || null;
+        sliced[sid] = sliceWindow(rec.points || [], state.startDate, state.endDate, inherent);
       });
       const tbPts = (sliced.tbill && sliced.tbill.points) || [];
       ORDER.forEach((sid) => {
@@ -2439,7 +2445,11 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
         }
         if (built.metrics) {
           built.metrics.late_start = sl.late;
-          built.metrics.native_start = sl.points.length ? sl.points[0][0] : null;
+          // Tag uses inherent series start (e.g. NDX 1985-10-01), not the first
+          // trading day of the current brush window.
+          built.metrics.native_start = sl.late
+            ? (sl.inherentStart || (sl.points.length ? sl.points[0][0] : null))
+            : (sl.points.length ? sl.points[0][0] : null);
         }
         out[sid] = { path: built.path, metrics: built.metrics, late_start: sl.late };
       });
@@ -2649,7 +2659,7 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
         EQUITY.forEach((sid) => {
           const rec = result[sid] || {};
           if (rec.late_start && rec.metrics && rec.metrics.native_start) {
-            bits.push((data.series[sid] || {}).zh + " 自 " + rec.metrics.native_start + " 起接入（该序列此前无总回报数据）");
+            bits.push((data.series[sid] || {}).zh + " 自 " + rec.metrics.native_start + " 起接入（该窗口起始日早于该序列有数据的首日）");
           }
         });
         lateNote.textContent = bits.join("。") + (bits.length ? "。" : "");
@@ -2879,10 +2889,19 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
           draw();
         });
       });
-      const clientToTime = (clientX) => {
+      const clientToSvgX = (clientX) => {
+        // Prefer CTM so CSS letterboxing / max-height cannot skew hover mapping.
+        if (svg.createSVGPoint && svg.getScreenCTM) {
+          const pt = svg.createSVGPoint();
+          pt.x = clientX; pt.y = 0;
+          const ctm = svg.getScreenCTM();
+          if (ctm) return pt.matrixTransform(ctm.inverse()).x;
+        }
         const r = svg.getBoundingClientRect();
-        // Map client X into SVG viewBox X, then into [tx0, tx1], clamped so endpoints are reachable.
-        const svgX = (clientX - r.left) * W / Math.max(1, r.width);
+        return (clientX - r.left) * W / Math.max(1, r.width);
+      };
+      const clientToTime = (clientX) => {
+        const svgX = clientToSvgX(clientX);
         const ratio = (svgX - plotLeft) / Math.max(1e-9, plotW);
         const clamped = Math.max(0, Math.min(1, ratio));
         return tx0 + clamped * (tx1 - tx0);
@@ -2937,8 +2956,17 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
       return { BW: BW, BH: BH, L: L, R: R, T: T, B: B, tx0: tx0, tx1: tx1, x: x };
     };
     const clientToBrushDate = (clientX, svg, g) => {
-      const r = svg.getBoundingClientRect();
-      const svgX = (clientX - r.left) * g.BW / Math.max(1, r.width);
+      let svgX;
+      if (svg && svg.createSVGPoint && svg.getScreenCTM) {
+        const pt = svg.createSVGPoint();
+        pt.x = clientX; pt.y = 0;
+        const ctm = svg.getScreenCTM();
+        if (ctm) svgX = pt.matrixTransform(ctm.inverse()).x;
+      }
+      if (svgX == null) {
+        const r = svg.getBoundingClientRect();
+        svgX = (clientX - r.left) * g.BW / Math.max(1, r.width);
+      }
       const ratio = Math.max(0, Math.min(1, (svgX - g.L) / Math.max(1e-9, g.BW - g.L - g.R)));
       const t = g.tx0 + ratio * (g.tx1 - g.tx0);
       return new Date(t).toISOString().slice(0, 10);
@@ -2966,7 +2994,8 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
       const seriesIds = EQUITY.concat(state.showTbill && !state.excess ? ["tbill"] : []);
       let paths = "";
       seriesIds.forEach((sid) => {
-        const pts = (data.series[sid] || {}).points || [];
+        const raw = (data.series[sid] || {}).points || [];
+        const pts = raw.filter((p) => p[0] >= histStart && p[0] <= histEnd);
         if (pts.length < 2) return;
         const base = pts[0][1];
         if (!(base > 0)) return;

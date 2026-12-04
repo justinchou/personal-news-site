@@ -1692,7 +1692,7 @@ html.js #x-feed .x-fold.is-long:not(.is-open) .x-text {
 .bf-seg-btn[aria-pressed="false"]{opacity:.85}
 .bf-chart-wrap{margin:.2rem 0 .8rem}
 .bf-chart-box{position:relative;width:100%}
-.bf-chart-box svg{display:block;width:100%;height:auto;max-height:420px}
+.bf-chart-box svg{display:block;width:100%;height:auto}
 .bf-chart-box .grid line{stroke:var(--line);stroke-width:1}
 .bf-chart-box .grid .vx{stroke:color-mix(in srgb,var(--line) 70%,transparent);stroke-dasharray:2 3}
 .bf-chart-box .grid text{fill:var(--ink-2);font-size:11px}
