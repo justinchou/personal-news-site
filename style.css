@@ -1707,11 +1707,20 @@ html.js #x-feed .x-fold.is-long:not(.is-open) .x-text {
 .bf-chart-box path.bf-dd-seg.is-dim{opacity:.28}
 .bf-chart-box .bf-dd-dot.is-dim{opacity:.3}
 .bf-chart-box .bf-dd-focus-band{opacity:.22;pointer-events:none}
-.bf-chart-box .bf-dd-header-bg{fill:var(--panel-2, rgba(127,127,127,.12));stroke:rgba(255,255,255,.08);stroke-width:1}
-.bf-chart-box .bf-dd-header text{font-size:12px;font-weight:700}
-.bf-chart-box .bf-dd-header-depth{fill:var(--ink, #f2f4f8)}
-.bf-chart-box .bf-dd-header-dur{fill:var(--ink-2, #c5CAD3)}
-.bf-chart-box .bf-dd-header-hint{fill:var(--ink-3, #8a8f98);font-size:11px;font-weight:600}
+.bf-chart-box .bf-dd-anno-bg{fill:var(--panel, #1a1d24);stroke:rgba(255,255,255,.2);stroke-width:1;opacity:.96}
+.bf-chart-box .bf-dd-anno-text{fill:var(--ink, #f2f4f8);font-size:11px;font-weight:700}
+.bf-chart-box path.bf-line-splice{opacity:.95}
+.bf-brush-wrap{margin-top:.55rem}
+.bf-brush-canvas{width:100%}
+.bf-brush-svg{display:block;touch-action:none;user-select:none}
+.bf-brush-track{fill:rgba(127,127,127,.08)}
+.bf-brush-line{fill:none;stroke-width:1;opacity:.35;pointer-events:none}
+.bf-brush-dim{fill:rgba(0,0,0,.35);pointer-events:none}
+.bf-brush-sel{fill:rgba(90,140,255,.18);stroke:rgba(90,140,255,.55);stroke-width:1;cursor:grab}
+.bf-brush-handle{fill:rgba(230,230,230,.9);cursor:ew-resize}
+.bf-brush-ticks text{font-size:10px;fill:var(--ink-3,#8a8f98)}
+.bf-range-readout{display:inline-flex;align-items:center;gap:.4rem;font-size:.9rem}
+.bf-range-readout strong{font-variant-numeric:tabular-nums}
 .bf-chart-box .bf-dd-bracket{fill:none;stroke-width:1.4;opacity:.85;pointer-events:none}
 .bf-chart-box .bf-dd-interval{cursor:pointer}
 .bf-chart-box .bf-dd-interval-hit{fill:transparent;cursor:pointer}

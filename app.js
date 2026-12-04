@@ -2197,19 +2197,33 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
     const canvas = wrap.querySelector("[data-bf-canvas]");
     const tip = wrap.querySelector("[data-bf-tip]") || document.querySelector("[data-bf-tip]");
     const legend = wrap.querySelector("[data-bf-legend]");
-    const yearSel = document.querySelector("[data-bf-year]");
-    const yearLabel = document.querySelector("[data-bf-year-label]");
+    const rangeStartEl = document.querySelector("[data-bf-range-start]");
+    const rangeEndEl = document.querySelector("[data-bf-range-end]");
+    const brushWrap = document.querySelector("[data-bf-brush]");
+    const brushCanvas = (brushWrap && brushWrap.querySelector("[data-bf-brush-canvas]")) || document.querySelector("[data-bf-brush-canvas]");
     const note = document.querySelector("[data-bf-mode-note]");
     const lateNote = document.querySelector("[data-bf-late-note]");
     const table = document.querySelector("[data-bf-metrics]");
     const caption = document.querySelector("[data-bf-metrics-caption]");
     const COLORS = { brk: "#c0392b", spx_tr: "#3d6fc9", ndx_tr: "#1a7f4e", tbill: "#8a8f98" };
+    const darken = (hex, factor) => {
+      const h = (hex || "#888").replace("#", "");
+      const n = parseInt(h.length === 3 ? h.split("").map((c) => c + c).join("") : h, 16);
+      const r = Math.round(((n >> 16) & 255) * factor);
+      const g = Math.round(((n >> 8) & 255) * factor);
+      const b = Math.round((n & 255) * factor);
+      return "rgb(" + r + "," + g + "," + b + ")";
+    };
     const EQUITY = ["brk", "spx_tr", "ndx_tr"];
     const ORDER = ["brk", "spx_tr", "ndx_tr", "tbill"];
     const DD_MERGE_THRESHOLD = 0.5;
     const DTB3_N = 91, DTB3_YEAR = 360;
+    const histStart = data.historyStart || "1954-01-04";
+    const histEnd = data.historyEnd || data.alignedEnd || data.defaultEnd;
     const state = {
-      year: data.defaultYear, mode: "lump", isLog: false,
+      startDate: data.defaultStart || (String(data.defaultYear || 1996) + "-01-02"),
+      endDate: data.defaultEnd || histEnd,
+      mode: "lump", isLog: false,
       showTbill: true, excess: false, focusId: null, focusPinned: false
     };
     const yearFrac = (a, b) => {
@@ -2243,20 +2257,18 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
       for (let i = 0; i < points.length; i++) if (points[i][0].indexOf(pfx) === 0) return i;
       return -1;
     };
-    const sliceYear = (points, year) => {
-      let i = firstInYear(points, year);
-      let late = false;
-      if (i < 0) {
-        for (let k = 0; k < points.length; k++) {
-          if (points[k][0].slice(0, 4) > String(year)) { i = k; late = true; break; }
-        }
-        if (i < 0) return { points: [], late: false };
-        return { points: points.slice(i), late: true };
+    const sliceWindow = (points, startDate, endDate) => {
+      if (!points || !points.length) return { points: [], late: false };
+      const out = [];
+      for (let i = 0; i < points.length; i++) {
+        const d = points[i][0];
+        if (d < startDate) continue;
+        if (d > endDate) break;
+        out.push(points[i]);
       }
-      const start = points[i][0];
-      const earlier = points.some((p) => p[0] < start);
-      if ((start.slice(5, 7) > "01" || start.slice(8, 10) > "15") && !earlier) late = true;
-      return { points: points.slice(i), late: late };
+      if (!out.length) return { points: [], late: false };
+      const late = out[0][0] > startDate;
+      return { points: out, late: late };
     };
     const normalize = (points, base) => {
       if (!points.length || points[0][1] <= 0) return [];
@@ -2404,7 +2416,7 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
       ORDER.forEach((sid) => {
         const rec = data.series[sid];
         if (!rec) return;
-        sliced[sid] = sliceYear(rec.points || [], state.year);
+        sliced[sid] = sliceWindow(rec.points || [], state.startDate, state.endDate);
       });
       const tbPts = (sliced.tbill && sliced.tbill.points) || [];
       ORDER.forEach((sid) => {
@@ -2557,13 +2569,27 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
       });
       return best;
     };
-    const setYear = (y) => {
-      state.year = +y;
-      if (yearSel) {
-        yearSel.value = String(state.year);
-        yearSel.setAttribute("aria-valuenow", String(state.year));
+    const setRange = (startDate, endDate, opts) => {
+      let a = startDate || state.startDate, b = endDate || state.endDate;
+      if (a > b) { const t = a; a = b; b = t; }
+      if (a < histStart) a = histStart;
+      if (b > histEnd) b = histEnd;
+      // Keep a minimum span of ~30 days when possible
+      if (toT(b) - toT(a) < 30 * 86400000) {
+        b = new Date(toT(a) + 30 * 86400000).toISOString().slice(0, 10);
+        if (b > histEnd) {
+          b = histEnd;
+          a = new Date(toT(b) - 30 * 86400000).toISOString().slice(0, 10);
+          if (a < histStart) a = histStart;
+        }
       }
-      if (yearLabel) yearLabel.textContent = String(state.year);
+      state.startDate = a;
+      state.endDate = b;
+      if (rangeStartEl) rangeStartEl.textContent = a;
+      if (rangeEndEl) rangeEndEl.textContent = b;
+      if (!(opts && opts.silent)) {
+        /* caller draws */
+      }
     };
     const renderTable = (result) => {
       if (!table) return;
@@ -2690,8 +2716,8 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
       const packed = assignIntervalRows(windows, 3);
       const rowCount = packed.rowCount;
       // Header row above plot (labels never sit on curves). Bottom: year axis + up to 3 interval rows.
-      const W = canvas.clientWidth || 800, H = 480 + Math.max(0, rowCount - 1) * 22;
-      const L = 56, R = 16, T = 40, B = 56 + rowCount * 22;
+      const W = canvas.clientWidth || 800, H = 470 + Math.max(0, rowCount - 1) * 22;
+      const L = 56, R = 16, T = 34, B = 56 + rowCount * 22;
       const isLog = !!state.isLog;
       const pos = all.filter((p) => p[1] > 0);
       if (isLog && !pos.length) { canvas.innerHTML = "<p class='note'>对数坐标需要正的净值</p>"; return; }
@@ -2730,21 +2756,23 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
       const focusLine = lines.find((l) => l.id === focus);
       const focusDd = focusLine && focusLine.mdd;
 
-      // Top header: who / max-DD% / duration — never on the curves.
+      // Compact annotation centered on the focus band (not full chart width).
       let headerSvg = "";
       if (focusDd && focusDd.depth < 0 && focusDd.peak && focusDd.trough) {
         const color = COLORS[focus];
         const who = shortName(focus, focusLine.zh);
         const dur = ddDuration(focusDd.peak, focusDd.trough);
-        headerSvg += '<g class="bf-dd-header" data-bf-dd-header="' + focus + '">'
-          + '<rect class="bf-dd-header-bg" x="' + plotLeft + '" y="4" width="' + plotW + '" height="28" rx="4" ry="4"/>'
-          + '<circle cx="' + (plotLeft + 14) + '" cy="18" r="4" fill="' + color + '"/>'
-          + '<text class="bf-dd-header-who" data-bf-dd-who="' + focus + '" x="' + (plotLeft + 24) + '" y="22" fill="' + color + '">' + who + "</text>"
-          + '<text class="bf-dd-header-depth" data-bf-dd-depth="' + focus + '" x="' + (plotLeft + plotW * 0.42) + '" y="22">' + pct(focusDd.depth) + "</text>"
-          + '<text class="bf-dd-header-dur" data-bf-dd-dur="' + focus + '" x="' + (plotLeft + plotW * 0.68) + '" y="22">历时 ' + dur + "</text>"
-          + '<text class="bf-dd-header-hint" x="' + (plotRight - 6) + '" y="22" text-anchor="end">最大回撤</text></g>';
-      } else {
-        headerSvg += '<g class="bf-dd-header" data-bf-dd-header=""><text class="bf-dd-header-hint" x="' + (plotLeft + 8) + '" y="22">无回撤焦点</text></g>';
+        const bx1 = x(toT(focusDd.peak)), bx2 = x(toT(focusDd.trough));
+        const bandMid = (Math.min(bx1, bx2) + Math.max(bx1, bx2)) / 2;
+        const label = who + "  " + pct(focusDd.depth) + "  ·  历时 " + dur;
+        const tw = Math.min(plotW - 8, Math.max(120, label.length * 7.1));
+        let lx = bandMid;
+        if (lx - tw / 2 < plotLeft + 2) lx = plotLeft + 2 + tw / 2;
+        if (lx + tw / 2 > plotRight - 2) lx = plotRight - 2 - tw / 2;
+        headerSvg += '<g class="bf-dd-anno" data-bf-dd-anno="' + focus + '">'
+          + '<rect class="bf-dd-anno-bg" x="' + (lx - tw / 2).toFixed(1) + '" y="6" width="' + tw.toFixed(1) + '" height="24" rx="4" ry="4"/>'
+          + '<circle cx="' + (lx - tw / 2 + 12).toFixed(1) + '" cy="18" r="3.5" fill="' + color + '"/>'
+          + '<text class="bf-dd-anno-text" data-bf-dd-who="' + focus + '" data-bf-dd-depth="' + focus + '" data-bf-dd-dur="' + focus + '" x="' + lx.toFixed(1) + '" y="21" text-anchor="middle">' + label + "</text></g>";
       }
 
       // Focus band only (no on-curve amplitude pill).
@@ -2761,25 +2789,49 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
       if (tbillLine) {
         pathSvg += '<path class="bf-line bf-tbill-line" stroke="' + COLORS.tbill + '" d="' + pathD(tbillLine.p, x, y) + '"/>';
       }
+      const splitAtOfficial = (path, ots) => {
+        if (!ots || !path.length) return { early: [], late: path };
+        let i = 0;
+        while (i < path.length && path[i][0] < ots) i++;
+        if (i <= 0) return { early: [], late: path };
+        if (i >= path.length) return { early: path, late: [] };
+        // overlap one point so the polyline connects
+        return { early: path.slice(0, i), late: path.slice(Math.max(0, i - 1)) };
+      };
+      const strokePath = (pts, sid, color, cls) => {
+        if (!pts || pts.length < 2) return "";
+        return '<path class="' + cls + '" data-bf-line="' + sid + '" stroke="' + color + '" d="' + pathD(pts, x, y) + '"/>';
+      };
       lines.forEach((l) => {
         const dd = l.mdd;
         const color = COLORS[l.id];
         const isFocus = l.id === focus;
-        const parts = (dd && dd.depth < 0) ? splitDrawdown(l.p, dd.peak, dd.trough) : { before: l.p, mid: [], after: [] };
+        const meta = data.series[l.id] || {};
+        const ots = meta.officialTrStart || null;
+        const dim = meta.hasPriceSplice && ots ? darken(color, 0.45) : color;
         const lineCls = "bf-line" + (isFocus ? " is-focus-line" : "");
-        if (parts.before.length > 1) pathSvg += '<path class="' + lineCls + '" data-bf-line="' + l.id + '" stroke="' + color + '" d="' + pathD(parts.before, x, y) + '"/>';
-        if (parts.after.length > 1) pathSvg += '<path class="' + lineCls + '" data-bf-line="' + l.id + '" stroke="' + color + '" d="' + pathD(parts.after, x, y) + '"/>';
+        const parts = (dd && dd.depth < 0) ? splitDrawdown(l.p, dd.peak, dd.trough) : { before: l.p, mid: [], after: [] };
+        const paintRun = (run, baseCls) => {
+          if (!run || run.length < 2) return;
+          const sp = splitAtOfficial(run, ots);
+          if (sp.early.length > 1) pathSvg += strokePath(sp.early, l.id, dim, baseCls + " bf-line-splice");
+          if (sp.late.length > 1) pathSvg += strokePath(sp.late, l.id, color, baseCls);
+        };
+        paintRun(parts.before, lineCls);
+        paintRun(parts.after, lineCls);
         if (parts.mid.length > 1) {
           const peakPt = parts.mid[0], troughPt = parts.mid[parts.mid.length - 1];
           const segCls = "bf-dd-seg" + (isFocus ? " is-focus-seg" : " is-dim");
+          // Drawdown highlight uses the live series color (official segment tone)
+          const midColor = (ots && peakPt[0] < ots && troughPt[0] < ots) ? dim : color;
           ddSvg += '<path class="' + segCls + '" data-bf-dd-seg="' + l.id + '" data-bf-focus-target="' + l.id + '"'
             + ' data-bf-dd-peak="' + dd.peak + '" data-bf-dd-trough="' + dd.trough + '" data-bf-dd-depth="' + dd.depth + '"'
-            + ' stroke="' + color + '" d="' + pathD(parts.mid, x, y) + '"/>';
+            + ' stroke="' + midColor + '" d="' + pathD(parts.mid, x, y) + '"/>';
           const dotCls = "bf-dd-dot" + (isFocus ? "" : " is-dim");
-          ddSvg += '<circle class="' + dotCls + '" data-bf-dd-peak-dot="' + l.id + '" cx="' + x(toT(peakPt[0])).toFixed(1) + '" cy="' + y(peakPt[1]).toFixed(1) + '" r="' + (isFocus ? 4.2 : 3) + '" fill="' + color + '" stroke="#fff" stroke-width="1"/>';
-          ddSvg += '<circle class="' + dotCls + '" data-bf-dd-trough-dot="' + l.id + '" cx="' + x(toT(troughPt[0])).toFixed(1) + '" cy="' + y(troughPt[1]).toFixed(1) + '" r="' + (isFocus ? 4.2 : 3) + '" fill="' + color + '" stroke="#fff" stroke-width="1"/>';
+          ddSvg += '<circle class="' + dotCls + '" data-bf-dd-peak-dot="' + l.id + '" cx="' + x(toT(peakPt[0])).toFixed(1) + '" cy="' + y(peakPt[1]).toFixed(1) + '" r="' + (isFocus ? 4.2 : 3) + '" fill="' + midColor + '" stroke="#fff" stroke-width="1"/>';
+          ddSvg += '<circle class="' + dotCls + '" data-bf-dd-trough-dot="' + l.id + '" cx="' + x(toT(troughPt[0])).toFixed(1) + '" cy="' + y(troughPt[1]).toFixed(1) + '" r="' + (isFocus ? 4.2 : 3) + '" fill="' + midColor + '" stroke="#fff" stroke-width="1"/>';
         } else if (!parts.mid.length) {
-          pathSvg += '<path class="' + lineCls + '" data-bf-line="' + l.id + '" stroke="' + color + '" d="' + pathD(l.p, x, y) + '"/>';
+          paintRun(l.p, lineCls);
         }
       });
 
@@ -2877,18 +2929,125 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
         hideTip();
       });
     };
-    if (yearSel) {
-      const onYear = () => { state.focusPinned = false; setYear(yearSel.value); draw(); };
-      yearSel.addEventListener("input", onYear);
-      yearSel.addEventListener("change", onYear);
-      setYear(yearSel.value || state.year);
-    }
+    let brushBound = false;
+    const brushGeom = () => {
+      const BW = brushCanvas.clientWidth || 800, BH = 64, L = 56, R = 16, T = 6, B = 18;
+      const tx0 = toT(histStart), tx1 = Math.max(tx0 + 1, toT(histEnd));
+      const x = (t) => L + (t - tx0) / (tx1 - tx0) * (BW - L - R);
+      return { BW: BW, BH: BH, L: L, R: R, T: T, B: B, tx0: tx0, tx1: tx1, x: x };
+    };
+    const clientToBrushDate = (clientX, svg, g) => {
+      const r = svg.getBoundingClientRect();
+      const svgX = (clientX - r.left) * g.BW / Math.max(1, r.width);
+      const ratio = Math.max(0, Math.min(1, (svgX - g.L) / Math.max(1e-9, g.BW - g.L - g.R)));
+      const t = g.tx0 + ratio * (g.tx1 - g.tx0);
+      return new Date(t).toISOString().slice(0, 10);
+    };
+    const updateBrushSelection = () => {
+      if (!brushCanvas) return;
+      const svg = brushCanvas.querySelector("svg");
+      if (!svg) return;
+      const g = brushGeom();
+      const selX1 = g.x(toT(state.startDate)), selX2 = g.x(toT(state.endDate));
+      const left = Math.min(selX1, selX2), right = Math.max(selX1, selX2);
+      const dims = svg.querySelectorAll(".bf-brush-dim");
+      if (dims[0]) { dims[0].setAttribute("x", g.L); dims[0].setAttribute("width", Math.max(0, left - g.L).toFixed(1)); }
+      if (dims[1]) { dims[1].setAttribute("x", right.toFixed(1)); dims[1].setAttribute("width", Math.max(0, (g.BW - g.R) - right).toFixed(1)); }
+      const sel = svg.querySelector("[data-bf-brush-sel]");
+      if (sel) { sel.setAttribute("x", left.toFixed(1)); sel.setAttribute("width", Math.max(2, right - left).toFixed(1)); }
+      const hs = svg.querySelector('[data-bf-brush-handle="start"]');
+      const he = svg.querySelector('[data-bf-brush-handle="end"]');
+      if (hs) hs.setAttribute("x", (left - 4).toFixed(1));
+      if (he) he.setAttribute("x", (right - 4).toFixed(1));
+    };
+    const drawBrush = () => {
+      if (!brushCanvas) return;
+      const g = brushGeom();
+      const seriesIds = EQUITY.concat(state.showTbill && !state.excess ? ["tbill"] : []);
+      let paths = "";
+      seriesIds.forEach((sid) => {
+        const pts = (data.series[sid] || {}).points || [];
+        if (pts.length < 2) return;
+        const base = pts[0][1];
+        if (!(base > 0)) return;
+        const norm = pts.map(([d, v]) => [d, v / base]);
+        const vals = norm.map((p) => p[1]);
+        let lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+        if (lo === hi) { lo -= 1; hi += 1; }
+        const y = (v) => g.T + (hi - v) / (hi - lo) * (g.BH - g.T - g.B);
+        const d = norm.map((p, i) => (i ? "L" : "M") + g.x(toT(p[0])).toFixed(1) + "," + y(p[1]).toFixed(1)).join("");
+        const col = sid === "tbill" ? COLORS.tbill : COLORS[sid];
+        paths += '<path class="bf-brush-line" stroke="' + col + '" d="' + d + '"/>';
+      });
+      const selX1 = g.x(toT(state.startDate)), selX2 = g.x(toT(state.endDate));
+      const left = Math.min(selX1, selX2), right = Math.max(selX1, selX2);
+      const y0 = new Date(g.tx0).getUTCFullYear(), y1 = new Date(g.tx1).getUTCFullYear();
+      const step = Math.max(1, Math.ceil((y1 - y0 + 1) / 8));
+      let ticks = "";
+      for (let yr = y0; yr <= y1; yr += step) {
+        const t = Date.UTC(yr, 0, 1);
+        if (t < g.tx0 || t > g.tx1) continue;
+        ticks += '<text x="' + g.x(t) + '" y="' + (g.BH - 4) + '" text-anchor="middle">' + yr + "</text>";
+      }
+      brushCanvas.innerHTML = '<svg viewBox="0 0 ' + g.BW + " " + g.BH + '" width="100%" height="' + g.BH + '" class="bf-brush-svg">'
+        + '<rect class="bf-brush-track" x="' + g.L + '" y="' + g.T + '" width="' + (g.BW - g.L - g.R) + '" height="' + (g.BH - g.T - g.B) + '"/>'
+        + paths
+        + '<rect class="bf-brush-dim" x="' + g.L + '" y="' + g.T + '" width="' + Math.max(0, left - g.L).toFixed(1) + '" height="' + (g.BH - g.T - g.B) + '"/>'
+        + '<rect class="bf-brush-dim" x="' + right.toFixed(1) + '" y="' + g.T + '" width="' + Math.max(0, (g.BW - g.R) - right).toFixed(1) + '" height="' + (g.BH - g.T - g.B) + '"/>'
+        + '<rect class="bf-brush-sel" data-bf-brush-sel="1" x="' + left.toFixed(1) + '" y="' + g.T + '" width="' + Math.max(2, right - left).toFixed(1) + '" height="' + (g.BH - g.T - g.B) + '"/>'
+        + '<rect class="bf-brush-handle" data-bf-brush-handle="start" x="' + (left - 4).toFixed(1) + '" y="' + (g.T - 2) + '" width="8" height="' + (g.BH - g.T - g.B + 4) + '" rx="2"/>'
+        + '<rect class="bf-brush-handle" data-bf-brush-handle="end" x="' + (right - 4).toFixed(1) + '" y="' + (g.T - 2) + '" width="8" height="' + (g.BH - g.T - g.B + 4) + '" rx="2"/>'
+        + '<g class="bf-brush-ticks">' + ticks + "</g></svg>";
+      if (!brushBound) {
+        brushBound = true;
+        let drag = null;
+        const onMove = (ev) => {
+          if (!drag) return;
+          const svg = brushCanvas.querySelector("svg");
+          if (!svg) return;
+          const gg = brushGeom();
+          const d = clientToBrushDate(ev.clientX, svg, gg);
+          if (drag.mode === "start") setRange(d, state.endDate, { silent: true });
+          else if (drag.mode === "end") setRange(state.startDate, d, { silent: true });
+          else if (drag.mode === "span") {
+            const delta = toT(d) - drag.originT;
+            let a = new Date(drag.start0 + delta).toISOString().slice(0, 10);
+            let b = new Date(drag.end0 + delta).toISOString().slice(0, 10);
+            const span = drag.end0 - drag.start0;
+            if (a < histStart) { a = histStart; b = new Date(toT(a) + span).toISOString().slice(0, 10); }
+            if (b > histEnd) { b = histEnd; a = new Date(toT(b) - span).toISOString().slice(0, 10); if (a < histStart) a = histStart; }
+            setRange(a, b, { silent: true });
+          }
+          state.focusPinned = false;
+          updateBrushSelection();
+          draw();
+        };
+        const onUp = () => { drag = null; window.removeEventListener("pointermove", onMove); window.removeEventListener("pointerup", onUp); };
+        brushCanvas.addEventListener("pointerdown", (ev) => {
+          const t = ev.target;
+          if (!t || !t.getAttribute) return;
+          const handle = t.getAttribute("data-bf-brush-handle");
+          const isSel = t.getAttribute("data-bf-brush-sel");
+          if (!handle && !isSel) return;
+          ev.preventDefault();
+          const svg = brushCanvas.querySelector("svg");
+          const gg = brushGeom();
+          if (handle) drag = { mode: handle };
+          else drag = { mode: "span", originT: toT(clientToBrushDate(ev.clientX, svg, gg)), start0: toT(state.startDate), end0: toT(state.endDate) };
+          window.addEventListener("pointermove", onMove);
+          window.addEventListener("pointerup", onUp);
+        });
+      }
+    };
+
+    setRange(state.startDate, state.endDate, { silent: true });
+    setRange(state.startDate, state.endDate, { silent: true });
     document.querySelectorAll("[data-bf-mode]").forEach((b) => {
       b.addEventListener("click", () => {
         state.mode = b.getAttribute("data-bf-mode");
         state.focusPinned = false;
         document.querySelectorAll("[data-bf-mode]").forEach((z) => z.setAttribute("aria-pressed", z === b ? "true" : "false"));
-        draw();
+        draw(); drawBrush();
       });
     });
     document.querySelectorAll("[data-bf-scale]").forEach((b) => {
@@ -2902,7 +3061,7 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
       b.addEventListener("click", () => {
         state.showTbill = b.getAttribute("data-bf-tbill") === "on";
         document.querySelectorAll("[data-bf-tbill]").forEach((z) => z.setAttribute("aria-pressed", z === b ? "true" : "false"));
-        draw();
+        draw(); drawBrush();
       });
     });
     document.querySelectorAll("[data-bf-excess]").forEach((b) => {
@@ -2910,12 +3069,13 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
         state.excess = b.getAttribute("data-bf-excess") === "on";
         state.focusPinned = false;
         document.querySelectorAll("[data-bf-excess]").forEach((z) => z.setAttribute("aria-pressed", z === b ? "true" : "false"));
-        draw();
+        draw(); drawBrush();
       });
     });
     draw();
+    drawBrush();
     let rt;
-    window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(draw, 150); });
+    window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { draw(); drawBrush(); }, 150); });
   }
   initBuffettChart();
 
