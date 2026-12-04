@@ -2187,6 +2187,344 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
     Array.prototype.forEach.call(document.querySelectorAll("#x-feed .masonry"), refreshWall);
   });
+
+  function initBuffettChart() {
+    const wrap = document.querySelector("[data-bf-chart]");
+    const dataEl = document.querySelector("[data-bf-data]");
+    if (!wrap || !dataEl) return;
+    let data;
+    try { data = JSON.parse(dataEl.textContent); } catch (e) { return; }
+    const canvas = wrap.querySelector("[data-bf-canvas]");
+    const tip = wrap.querySelector("[data-bf-tip]") || document.querySelector("[data-bf-tip]");
+    const legend = wrap.querySelector("[data-bf-legend]");
+    const yearSel = document.querySelector("[data-bf-year]");
+    const note = document.querySelector("[data-bf-mode-note]");
+    const lateNote = document.querySelector("[data-bf-late-note]");
+    const table = document.querySelector("[data-bf-metrics]");
+    const COLORS = { brk: "#c0392b", spx_tr: "#3d6fc9", ndx_tr: "#1a7f4e" };
+    const ORDER = ["brk", "spx_tr", "ndx_tr"];
+    const state = { year: data.defaultYear, mode: "lump", isLog: false };
+    const yearFrac = (a, b) => {
+      const d0 = new Date(a + "T00:00:00Z"), d1 = new Date(b + "T00:00:00Z");
+      return (d1 - d0) / 86400000 / 365.25;
+    };
+    const annualized = (v0, v1, d0, d1) => {
+      const t = yearFrac(d0, d1);
+      if (t <= 0 || v0 <= 0 || v1 <= 0) return null;
+      return Math.pow(v1 / v0, 1 / t) - 1;
+    };
+    const xirr = (flows) => {
+      if (!flows || flows.length < 2) return null;
+      const t0 = new Date(flows[0][0] + "T00:00:00Z");
+      const timed = flows.map(([d, a]) => [(new Date(d + "T00:00:00Z") - t0) / 86400000 / 365.25, a]);
+      const npv = (r) => timed.reduce((s, [t, a]) => s + a / Math.pow(1 + r, t), 0);
+      let lo = -0.99, hi = 10, flo, fhi;
+      try { flo = npv(lo); fhi = npv(hi); } catch (e) { return null; }
+      if (flo * fhi > 0) return null;
+      for (let i = 0; i < 200; i++) {
+        const mid = (lo + hi) / 2;
+        let fm;
+        try { fm = npv(mid); } catch (e) { return null; }
+        if (Math.abs(fm) < 1e-10) return mid;
+        if (flo * fm < 0) { hi = mid; fhi = fm; } else { lo = mid; flo = fm; }
+      }
+      return (lo + hi) / 2;
+    };
+    const firstInYear = (points, year) => {
+      const pfx = String(year) + "-";
+      for (let i = 0; i < points.length; i++) if (points[i][0].indexOf(pfx) === 0) return i;
+      return -1;
+    };
+    const sliceYear = (points, year) => {
+      let i = firstInYear(points, year);
+      let late = false;
+      if (i < 0) {
+        for (let k = 0; k < points.length; k++) {
+          if (points[k][0].slice(0, 4) > String(year)) { i = k; late = true; break; }
+        }
+        if (i < 0) return { points: [], late: false };
+        return { points: points.slice(i), late: true };
+      }
+      const start = points[i][0];
+      const earlier = points.some((p) => p[0] < start);
+      if ((start.slice(5, 7) > "01" || start.slice(8, 10) > "15") && !earlier) late = true;
+      return { points: points.slice(i), late: late };
+    };
+    const normalize = (points, base) => {
+      if (!points.length || points[0][1] <= 0) return [];
+      const scale = base / points[0][1];
+      return points.map(([d, v]) => [d, v * scale]);
+    };
+    const maxDrawdown = (points) => {
+      const empty = { depth: 0, peak: null, trough: null, recovery: null, recovered: true, days_to_recovery: null, days_underwater: 0 };
+      if (!points.length) return empty;
+      let peakV = points[0][1], peakD = points[0][0];
+      let bestDepth = 0, bestPeak = peakD, bestTrough = peakD, bestPeakV = peakV;
+      for (let i = 0; i < points.length; i++) {
+        const d = points[i][0], v = points[i][1];
+        if (v > peakV) { peakV = v; peakD = d; }
+        if (peakV > 0) {
+          const dd = v / peakV - 1;
+          if (dd < bestDepth) { bestDepth = dd; bestPeak = peakD; bestTrough = d; bestPeakV = peakV; }
+        }
+      }
+      let recovery = null;
+      if (bestDepth < 0) {
+        let after = false;
+        for (let i = 0; i < points.length; i++) {
+          const d = points[i][0], v = points[i][1];
+          if (d === bestTrough) { after = true; continue; }
+          if (after && v >= bestPeakV) { recovery = d; break; }
+        }
+      }
+      const recovered = recovery !== null || bestDepth >= 0;
+      const last = points[points.length - 1][0];
+      const days = (a, b) => (new Date(b + "T00:00:00Z") - new Date(a + "T00:00:00Z")) / 86400000;
+      let daysTo = null, under = 0;
+      if (bestDepth < 0) {
+        if (recovered) daysTo = days(bestPeak, recovery);
+        else under = days(bestPeak, last);
+      }
+      return { depth: bestDepth, peak: bestPeak, trough: bestTrough, recovery: recovery, recovered: recovered, days_to_recovery: daysTo, days_underwater: under };
+    };
+    const monthlyDates = (points) => {
+      const seen = {};
+      points.forEach(([d]) => { const ym = d.slice(0, 7); if (!seen[ym]) seen[ym] = d; });
+      return Object.keys(seen).sort().map((k) => seen[k]);
+    };
+    const lumpPath = (points, amount) => {
+      const path = normalize(points, amount);
+      if (!path.length) return { path: [], metrics: null };
+      const start = path[0], end = path[path.length - 1];
+      const cagr = annualized(start[1], end[1], start[0], end[0]);
+      const irr = xirr([[start[0], -amount], [end[0], end[1]]]);
+      return { path: path, metrics: {
+        mode: "lump", start: start[0], end: end[0], contributed: amount, ended: end[1],
+        total_return: end[1] / amount - 1, cagr: cagr, irr: irr,
+        irr_equals_cagr: cagr != null && irr != null && Math.abs(cagr - irr) < 1e-8,
+        mdd: maxDrawdown(path)
+      } };
+    };
+    const dcaPath = (points, amount) => {
+      if (!points.length) return { path: [], metrics: null };
+      const contrib = {};
+      monthlyDates(points).forEach((d) => { contrib[d] = true; });
+      let shares = 0, invested = 0;
+      const path = [], flows = [];
+      points.forEach(([d, px]) => {
+        if (contrib[d] && px > 0) { shares += amount / px; invested += amount; flows.push([d, -amount]); }
+        path.push([d, shares * px]);
+      });
+      if (!path.length || invested <= 0) return { path: [], metrics: null };
+      const end = path[path.length - 1];
+      flows.push([end[0], end[1]]);
+      return { path: path, metrics: {
+        mode: "dca", start: path[0][0], end: end[0], contributed: invested, ended: end[1],
+        total_return: end[1] / invested - 1, cagr: null, irr: xirr(flows),
+        irr_equals_cagr: false, n_contributions: Object.keys(contrib).length,
+        mdd: maxDrawdown(path)
+      } };
+    };
+    const compute = () => {
+      const amount = data.amount || 100;
+      const out = {};
+      ORDER.forEach((sid) => {
+        const rec = data.series[sid];
+        if (!rec) return;
+        const sliced = sliceYear(rec.points || [], state.year);
+        const built = state.mode === "dca" ? dcaPath(sliced.points, amount) : lumpPath(sliced.points, amount);
+        if (built.metrics) {
+          built.metrics.late_start = sliced.late;
+          built.metrics.native_start = sliced.points.length ? sliced.points[0][0] : null;
+        }
+        out[sid] = { path: built.path, metrics: built.metrics, late_start: sliced.late };
+      });
+      return out;
+    };
+    const pct = (v, digits) => {
+      if (v == null || isNaN(v)) return "—";
+      return (v * 100).toFixed(digits == null ? 1 : digits) + "%";
+    };
+    const fmtDays = (n) => {
+      if (n == null) return "—";
+      if (n < 31) return n + " 天";
+      const years = Math.floor(n / 365), rem = n % 365, months = Math.floor(rem / 30);
+      if (years && months) return years + " 年 " + months + " 个月";
+      if (years) return years + " 年";
+      return months ? months + " 个月" : n + " 天";
+    };
+    const fmtNum = (v) => {
+      if (v == null || isNaN(v)) return "—";
+      if (Math.abs(v) >= 1000) return v.toLocaleString("en-US", { maximumFractionDigits: 1 });
+      return v.toFixed(1);
+    };
+    const renderTable = (result) => {
+      if (!table) return;
+      ORDER.forEach((sid) => {
+        const rec = result[sid] || {};
+        const m = rec.metrics || {};
+        const tr = table.querySelector('[data-bf-row="' + sid + '"]');
+        if (!tr) return;
+        const late = rec.late_start;
+        const start = m.native_start || m.start || "—";
+        let startCell = start;
+        if (late && start && start !== "—") startCell += ' <span class="tag">自 ' + start + " 接入</span>";
+        const ret = pct(m.total_return);
+        const ann = state.mode === "dca" ? pct(m.irr) : pct(m.cagr != null ? m.cagr : m.irr);
+        const dd = m.mdd || {};
+        const depth = pct(dd.depth);
+        let span = "—";
+        if (dd.peak && dd.trough) span = dd.peak + " → " + dd.trough;
+        let recov = "—";
+        if (dd.recovered && dd.recovery) recov = "已收复（" + dd.recovery + "，历时 " + fmtDays(dd.days_to_recovery) + "）";
+        else if (dd.depth < 0) recov = "仍在水下，自峰值已持续 " + fmtDays(dd.days_underwater);
+        tr.innerHTML = "<th>" + (data.series[sid] || {}).zh + "</th><td>" + startCell + "</td>"
+          + '<td class="num">' + ret + '</td><td class="num">' + ann + "</td>"
+          + '<td class="num">' + depth + "</td><td>" + span + "</td><td>" + recov + "</td>";
+      });
+      const headAnn = table.querySelector("thead th:nth-child(4)");
+      if (headAnn) headAnn.textContent = state.mode === "dca" ? "XIRR" : "年化 / IRR";
+    };
+    const renderNotes = (result) => {
+      if (note) {
+        if (state.mode === "dca") {
+          note.textContent = "每月定投：每个月第一个官方收盘投入 " + (data.amount || 100) + " 美元，曲线是份额累积的财富。回报用多笔现金流的 XIRR；此时 XIRR 与一次性年化不是同一个数。";
+        } else {
+          note.textContent = "一次性买入时，年化收益（CAGR）与 IRR 是同一个数：期初投入一笔，期末收回一笔。下表按实际日历天数、以 365.25 日为一年计算。";
+        }
+      }
+      if (lateNote) {
+        const bits = [];
+        ORDER.forEach((sid) => {
+          const rec = result[sid] || {};
+          if (rec.late_start && rec.metrics && rec.metrics.native_start) {
+            bits.push((data.series[sid] || {}).zh + " 自 " + rec.metrics.native_start + " 起接入（该序列此前无总回报数据）");
+          }
+        });
+        lateNote.textContent = bits.join("。") + (bits.length ? "。" : "");
+        lateNote.hidden = !bits.length;
+      }
+    };
+    const draw = () => {
+      const result = compute();
+      renderTable(result);
+      renderNotes(result);
+      if (legend) {
+        legend.innerHTML = ORDER.map((sid) => {
+          const rec = data.series[sid] || {};
+          return '<span class="bf-key"><i style="background:' + COLORS[sid] + '"></i>' + (rec.zh || sid) + "</span>";
+        }).join("");
+      }
+      if (!canvas) return;
+      const lines = [];
+      ORDER.forEach((sid) => {
+        const rec = result[sid] || {};
+        if (rec.path && rec.path.length) lines.push({ id: sid, zh: (data.series[sid] || {}).zh || sid, p: rec.path });
+      });
+      if (!lines.length) { canvas.innerHTML = "<p class='note'>所选起始年没有可画的数据</p>"; return; }
+      const all = lines.flatMap((l) => l.p);
+      const W = canvas.clientWidth || 800, H = 380, L = 56, R = 16, T = 16, B = 30;
+      const isLog = !!state.isLog;
+      const pos = all.filter((p) => p[1] > 0);
+      if (isLog && !pos.length) { canvas.innerHTML = "<p class='note'>对数坐标需要正的净值</p>"; return; }
+      const tf = (v) => isLog ? Math.log10(v) : v;
+      const inv = (v) => isLog ? Math.pow(10, v) : v;
+      const vals = (isLog ? pos : all).map((p) => tf(p[1]));
+      let lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+      if (lo === hi) { lo -= 1; hi += 1; }
+      const pad = (hi - lo) * 0.06; lo -= pad; hi += pad;
+      const t0 = new Date(all[0][0] + "T00:00:00Z").getTime();
+      const t1 = Math.max(t0 + 1, new Date(all[all.length - 1][0] + "T00:00:00Z").getTime());
+      // Use min/max across lines
+      const times = all.map((p) => new Date(p[0] + "T00:00:00Z").getTime());
+      const tx0 = Math.min.apply(null, times), tx1 = Math.max(tx0 + 1, Math.max.apply(null, times));
+      const x = (t) => L + (t - tx0) / (tx1 - tx0) * (W - L - R);
+      const y = (v) => T + (hi - tf(v)) / (hi - lo) * (H - T - B);
+      const fmtAxis = (v) => {
+        const raw = isLog ? inv(v) : v;
+        return Math.abs(raw) >= 1000 ? raw.toLocaleString("en-US", { maximumFractionDigits: 0 }) : raw.toFixed(0);
+      };
+      let g = "";
+      for (let k = 0; k <= 4; k++) {
+        const v = lo + (hi - lo) * k / 4;
+        g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(inv(v)) + '" y2="' + y(inv(v)) + '"/>'
+          + '<text x="' + (L - 6) + '" y="' + (y(inv(v)) + 4) + '" text-anchor="end">' + fmtAxis(v) + "</text>";
+      }
+      const y0 = new Date(tx0).getUTCFullYear(), y1 = new Date(tx1).getUTCFullYear(), step = Math.max(1, Math.ceil((y1 - y0 + 1) / 8));
+      for (let yr = y0; yr <= y1; yr += step) {
+        const t = Date.UTC(yr, 0, 1);
+        if (t < tx0 || t > tx1) continue;
+        g += '<text x="' + x(t) + '" y="' + (H - 8) + '" text-anchor="middle">' + yr + "</text>"
+          + '<line class="vx" x1="' + x(t) + '" x2="' + x(t) + '" y1="' + T + '" y2="' + (H - B) + '"/>';
+      }
+      const paths = lines.map((l) => {
+        const d = l.p.map((p, i) => (i ? "L" : "M") + x(new Date(p[0] + "T00:00:00Z").getTime()).toFixed(1) + "," + y(p[1]).toFixed(1)).join("");
+        return '<path stroke="' + COLORS[l.id] + '" d="' + d + '"/>';
+      }).join("");
+      canvas.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" width="100%" height="' + H + '"><g class="grid">' + g + "</g>" + paths
+        + '<g class="hover" visibility="hidden"><line y1="' + T + '" y2="' + (H - B) + '"/></g>'
+        + '<rect class="hit" x="' + L + '" y="' + T + '" width="' + (W - L - R) + '" height="' + (H - T - B) + '" fill="transparent"/></svg>';
+      const svg = canvas.querySelector("svg");
+      const hov = svg.querySelector(".hover");
+      const hit = svg.querySelector(".hit");
+      const showTip = (ev) => {
+        const r = svg.getBoundingClientRect();
+        const t = tx0 + ((ev.clientX - r.left) * W / r.width - L) / (W - L - R) * (tx1 - tx0);
+        const bits = lines.map((l) => {
+          let b = l.p[0];
+          for (let i = 0; i < l.p.length; i++) {
+            const ti = new Date(l.p[i][0] + "T00:00:00Z").getTime();
+            const tb = new Date(b[0] + "T00:00:00Z").getTime();
+            if (Math.abs(ti - t) < Math.abs(tb - t)) b = l.p[i];
+          }
+          return { zh: l.zh, d: b[0], v: b[1] };
+        });
+        const dateLabel = bits[0] ? bits[0].d : "";
+        const cx = x(t);
+        hov.setAttribute("visibility", "visible");
+        hov.querySelector("line").setAttribute("x1", cx);
+        hov.querySelector("line").setAttribute("x2", cx);
+        if (tip) {
+          tip.hidden = false;
+          tip.innerHTML = "<b>" + dateLabel + "</b>" + bits.map((b) =>
+            '<div class="dv-tip-row"><span>' + b.zh + "</span><span>" + fmtNum(b.v) + "</span></div>"
+          ).join("");
+          const box = canvas.getBoundingClientRect();
+          const left = ev.clientX - box.left + 12;
+          const top = ev.clientY - box.top + 12;
+          tip.style.left = Math.min(left, box.width - 180) + "px";
+          tip.style.top = Math.min(top, box.height - 80) + "px";
+        }
+      };
+      hit.addEventListener("mousemove", showTip);
+      hit.addEventListener("mouseleave", () => {
+        hov.setAttribute("visibility", "hidden");
+        if (tip) tip.hidden = true;
+      });
+    };
+    if (yearSel) {
+      yearSel.addEventListener("change", () => { state.year = +yearSel.value; draw(); });
+    }
+    document.querySelectorAll("[data-bf-mode]").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.mode = b.getAttribute("data-bf-mode");
+        document.querySelectorAll("[data-bf-mode]").forEach((z) => z.setAttribute("aria-pressed", z === b ? "true" : "false"));
+        draw();
+      });
+    });
+    document.querySelectorAll("[data-bf-scale]").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.isLog = b.getAttribute("data-bf-scale") === "log";
+        document.querySelectorAll("[data-bf-scale]").forEach((z) => z.setAttribute("aria-pressed", z === b ? "true" : "false"));
+        draw();
+      });
+    });
+    draw();
+    let rt;
+    window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(draw, 150); });
+  }
+  initBuffettChart();
+
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })();
