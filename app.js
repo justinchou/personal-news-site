@@ -2666,6 +2666,17 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
         lateNote.hidden = !bits.length;
       }
     };
+    const yAxisTitle = () => {
+      // Units follow mode; log scale only changes tick spacing, not the unit.
+      if (state.excess) {
+        return state.mode === "dca"
+          ? "资产财富/国债财富（起始=100）"
+          : "相对国债净值（起始=100）";
+      }
+      return state.mode === "dca"
+        ? "累积财富（美元，每月再投 100）"
+        : "净值（起始日=100）";
+    };
     const showTipAt = (clientX, clientY, html) => {
       if (!tip) return;
       tip.hidden = false;
@@ -2727,7 +2738,8 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
       const rowCount = packed.rowCount;
       // Header row above plot (labels never sit on curves). Bottom: year axis + up to 3 interval rows.
       const W = canvas.clientWidth || 800, H = 470 + Math.max(0, rowCount - 1) * 22;
-      const L = 56, R = 16, T = 34, B = 56 + rowCount * 22;
+      // Slightly wider left margin so the vertical axis title clears tick labels.
+      const L = 72, R = 16, T = 34, B = 56 + rowCount * 22;
       const isLog = !!state.isLog;
       const pos = all.filter((p) => p[1] > 0);
       if (isLog && !pos.length) { canvas.innerHTML = "<p class='note'>对数坐标需要正的净值</p>"; return; }
@@ -2754,6 +2766,10 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
         g += '<line x1="' + plotLeft + '" x2="' + plotRight + '" y1="' + y(inv(v)) + '" y2="' + y(inv(v)) + '"/>'
           + '<text x="' + (plotLeft - 6) + '" y="' + (y(inv(v)) + 4) + '" text-anchor="end">' + fmtAxis(v) + "</text>";
       }
+      const axisTitle = yAxisTitle();
+      const titleX = 14;
+      const titleY = T + (H - T - B) / 2;
+      g += '<text class="bf-y-axis-title" data-bf-y-axis-title="1" transform="rotate(-90 ' + titleX + " " + titleY + ')" x="' + titleX + '" y="' + titleY + '" text-anchor="middle">' + axisTitle + "</text>";
       const y0 = new Date(tx0).getUTCFullYear(), y1 = new Date(tx1).getUTCFullYear(), step = Math.max(1, Math.ceil((y1 - y0 + 1) / 8));
       for (let yr = y0; yr <= y1; yr += step) {
         const t = Date.UTC(yr, 0, 1);
@@ -2950,7 +2966,7 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
     };
     let brushBound = false;
     const brushGeom = () => {
-      const BW = brushCanvas.clientWidth || 800, BH = 64, L = 56, R = 16, T = 6, B = 18;
+      const BW = brushCanvas.clientWidth || 800, BH = 64, L = 72, R = 16, T = 6, B = 18;
       const tx0 = toT(histStart), tx1 = Math.max(tx0 + 1, toT(histEnd));
       const x = (t) => L + (t - tx0) / (tx1 - tx0) * (BW - L - R);
       return { BW: BW, BH: BH, L: L, R: R, T: T, B: B, tx0: tx0, tx1: tx1, x: x };
