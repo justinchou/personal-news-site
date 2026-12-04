@@ -46,17 +46,17 @@
 <button type="button" class="bf-seg-btn" data-bf-mode="lump" aria-pressed="true">一次性买入</button>
 <button type="button" class="bf-seg-btn" data-bf-mode="dca" aria-pressed="false">每月定投</button>
 </div>
-<div class="bf-seg" role="group" aria-label="坐标">
-<button type="button" class="bf-seg-btn" data-bf-scale="linear" aria-pressed="true">线性坐标</button>
-<button type="button" class="bf-seg-btn" data-bf-scale="log" aria-pressed="false">对数坐标</button>
-</div>
-<div class="bf-seg" role="group" aria-label="美国国债">
-<button type="button" class="bf-seg-btn" data-bf-tbill="on" aria-pressed="true">显示美国国债</button>
-<button type="button" class="bf-seg-btn" data-bf-tbill="off" aria-pressed="false">隐藏美国国债</button>
+<div class="bf-seg" role="group" aria-label="国债">
+<button type="button" class="bf-seg-btn" data-bf-tbill="on" aria-pressed="true">显示国债</button>
+<button type="button" class="bf-seg-btn" data-bf-tbill="off" aria-pressed="false">隐藏国债</button>
 </div>
 <div class="bf-seg" role="group" aria-label="超额收益">
 <button type="button" class="bf-seg-btn" data-bf-excess="off" aria-pressed="true">总回报</button>
 <button type="button" class="bf-seg-btn" data-bf-excess="on" aria-pressed="false">超额收益</button>
+</div>
+<div class="bf-seg" role="group" aria-label="坐标">
+<button type="button" class="bf-seg-btn" data-bf-scale="linear" aria-pressed="true">线性坐标</button>
+<button type="button" class="bf-seg-btn" data-bf-scale="log" aria-pressed="false">对数坐标</button>
 </div>
 </div>
 <p class="note" data-bf-mode-note>一次性买入时，年化收益（CAGR）与 IRR 是同一个数：期初投入一笔，期末收回一笔。下表按实际日历天数、以 365.25 日为一年计算。</p>
@@ -82,7 +82,7 @@
 <p>现有指标页 /macro/indicators/spx、/macro/indicators/ndx 是 FRED 价格指数，不是总回报，本页不直接使用，以免把指数看矮。</p>
 <p><b>更早历史与口径拼接。</b>纳斯达克 100：FRED NASDAQXNDX 总回报自 <b>1999-03-04</b>；此前用 Yahoo <code>^NDX</code> 日频<strong>价格指数</strong>回报拼接（本站免费源约自 <b>1985-10-01</b>，不是 1985-01 指数发布日）。标普 500：Yahoo <code>^SP500TR</code> 总回报自 <b>1988-01-04</b>；此前用 Yahoo <code>^GSPC</code> 日频价格指数回报拼接（可至 1970）。图上拼接段用<strong>同一色相、更深/更暗</strong>描边，表示无股息再投资。若可见窗口跨过拼接日，累计收益、年化与回撤会混合两种口径——这是有意为之，请以下表与标注为准。伯克希尔免费官方日线自 <b>1980-03-17</b>，没有可靠免费日线可再往前补，故不拼接。3 个月美债 DTB3 再投总回报自 <b>1954-01-04</b>，口径不变、不调暗。</p>
 <p><b>时间刷。</b>主图下方的全历史缩略刷用于选择<strong>起始日与结束日</strong>（默认 1996 年起至最新官方收盘）；可拖两端手柄或拖动选区。这不是公司上市年或指数发布年选择器。</p>
-<p><b>一次性与定投。</b>一次性：该年首个官方收盘投入 100 美元（图上归一到 100）。每月定投：自该序列在窗口内的首月起，每个月第一个官方收盘投入 100 美元，曲线是份额累积的财富（左轴是这笔累积财富的美元数，不是起始 100 的倍数）；回报用多笔现金流的 XIRR，不再把 XIRR 写成与年化相同的数。左轴标题随一次性/定投与总回报/超额切换；对数坐标只改刻度间距，单位不变。</p>
+<p><b>一次性与定投。</b>一次性：该年首个官方收盘投入 100 美元（图上归一到 100）。每月定投：自该序列在窗口内的首月起，每个月第一个官方收盘投入 100 美元，曲线是份额累积的财富（左轴是这笔累积财富的美元数，不是起始 100 的倍数）；回报用多笔现金流的 XIRR，不再把 XIRR 写成与年化相同的数。左轴标题随一次性/定投与总回报/超额切换；对数坐标只改刻度间距，单位不变。定投且看总回报时，图上另画一条<strong>定投本金</strong>阶梯线（每月投入累计），与累积财富线的垂直差距即盈亏；一次性或超额模式下不画。</p>
 <p><b>美国国债（3 个月）。</b>序列来自 FRED <code>DTB3</code>（美联储 H.15：3-Month Treasury Bill Secondary Market Rate，Discount Basis）。这是贴现利率，不是直接可用的利息。转换：设贴现报价为 d%（小数 d=d%/100），期限 n=91 日、年基准 360，则 bill 价格 <code>price=1−d·n/360</code>，日回报 <code>(1/price)^(1/n)−1</code>；相邻观察日之间按日历天数用上一观察的日回报复利（利息再投）。与股票对齐到两边都有的最近一日（FRED 可能晚一天）。美元、不套汇；本页不算税。不用 10 年期国债。</p>
 <p><b>超额收益。</b>打开「超额收益」后，曲线改为几何超额：每天把 <code>(1+资产回报)/(1+国债回报)</code> 连乘，等价于资产净值/国债净值。严禁把两边的累计百分比直接相减。此时指标表按超额序列重算年化、回撤、IRR，并标明「相对 3 个月美债的超额」——最大回撤是相对国债从高点落后了多少。国债自身超额为 0，该线收成基线并隐藏。每月定投用同一套现金流买国债，再取资产财富/这份国债财富。</p>
 <p><b>局限。</b>过去的总回报不代表未来；官方收盘可能较夜盘或盘中报价滞后；Yahoo、FRED 若修订历史，下次刷新才会更新；未计买卖摩擦、跟踪误差和税费。数据由 <code>scripts/update_buffett.py</code> 生成，本页生成于 2026-12-05T01:29:36+08:00。</p>
