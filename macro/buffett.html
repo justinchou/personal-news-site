@@ -63,7 +63,7 @@
 <div class="bf-chart-wrap" data-bf-chart>
   <div class="cmp-legend" data-bf-legend></div>
   <div class="bf-chart-box"><div data-bf-canvas></div><div class="dv-chart-tip" data-bf-tip hidden></div></div>
-  <p class="meta" data-bf-dd-note>默认聚焦<strong>最大回撤最深</strong>的一条：只给它画清晰时间色带，并配一块不透明的幅度标签。其余序列只留较淡的加粗段与峰谷点。点图例、曲线或时间窗切换片可换焦点；重叠回撤（如 2008 伯克希尔与标普）色带只跟当前焦点。轴下括号作辅助。切换起始年或买入方式后会按最深回撤重选焦点并重绘。</p>
+  <p class="meta" data-bf-dd-note>默认聚焦<strong>最大回撤最深</strong>的一条：图顶标题行显示谁、最大回撤比例与历时（不压在曲线上）；图内只留焦点时间色带。其余序列较淡加粗段与峰谷点。轴下各回撤区间按重叠分到 2–3 行，各自可点、互不抢点。点图例、曲线或轴下区间可换焦点。切换起始年或买入方式后会按最深回撤重选焦点并重绘。</p>
 </div>
 <p class="meta" data-bf-metrics-caption></p><div class="table-wrap"><table class="table" data-bf-metrics><thead><tr><th>序列</th><th>起始日</th><th class="num">累计收益</th><th class="num">年化 / IRR</th><th class="num">最大回撤</th><th>回撤起止</th><th>收复前高</th></tr></thead><tbody><tr data-bf-row="brk"><th>伯克希尔</th><td>1996-01-02</td><td class="num">2647.5%</td><td class="num">11.3%</td><td class="num">-51.5%</td><td>2007-12-10 → 2009-03-05</td><td>已收复（2013-02-14，历时 5 年 2 个月）</td></tr><tr data-bf-row="spx_tr"><th>标普 500 总回报</th><td>1996-01-02</td><td class="num">1983.6%</td><td class="num">10.3%</td><td class="num">-55.3%</td><td>2007-10-09 → 2009-03-09</td><td>已收复（2012-04-02，历时 4 年 5 个月）</td></tr><tr data-bf-row="ndx_tr"><th>纳斯达克 100 总回报</th><td>1999-03-04 <span class="tag">自 1999-03-04 接入</span></td><td class="num">1632.0%</td><td class="num">10.8%</td><td class="num">-82.9%</td><td>2000-03-27 → 2002-10-07</td><td>已收复（2014-11-26，历时 14 年 8 个月）</td></tr><tr data-bf-row="tbill" hidden><th>美国国债（3个月）</th><td>1996-01-02</td><td class="num">108.4%</td><td class="num">2.4%</td><td class="num">-0.0%</td><td>2020-03-25 → 2020-03-27</td><td>已收复（2020-03-30，历时 5 天）</td></tr></tbody></table></div>
 <p class="note" data-bf-late-note></p>
@@ -78,6 +78,7 @@
 <p>伯克希尔连续序列使用 A 股官方收盘：A 股未拆股，1967 年后公司层面基本不再派现，价格回报即可视为总回报。B 股于 1996 年 5 月 9 日上市，与 A 股是同一权益的不同面额（2010 年 B 股 50 拆 1 后，B 股为 A 股的 1/1500）。更早的年份只用 A 股。</p>
 <p>现有指标页 /macro/indicators/spx、/macro/indicators/ndx 是 FRED 价格指数，不是总回报，本页不直接使用，以免把指数看矮。</p>
 <p>纳斯达克 100 总回报的 FRED 序列始于 1999 年 3 月 4 日（指数本身 1985 年发布，但本站采用的免费总回报源自此日起）。若选择更早的起始年，该线从有数据之日起接入，并在图上和表中标明。标普 500 总回报日线自 1988 年 1 月 4 日起；伯克希尔 A 股日线自 1980 年 3 月 17 日起。</p>
+<p><b>起始年滑块为何从 1980 起。</b>以上日期是本站免费日频<strong>总回报</strong>（或伯克希尔官方收盘）序列的起点，不是公司上市年或指数发布年；没有把更早的价格指数拼进总回报。3 个月美债 DTB3 贴现序列可追溯至 1954-01-04，但滑块下限取 1980，是因为伯克希尔这条可免费取得的日线从那时起。</p>
 <p><b>一次性与定投。</b>一次性：该年首个官方收盘投入 100 美元（图上归一到 100）。每月定投：自该序列在窗口内的首月起，每个月第一个官方收盘投入 100 美元，曲线是份额累积的财富；回报用多笔现金流的 XIRR，不再把 XIRR 写成与年化相同的数。</p>
 <p><b>美国国债（3 个月）。</b>序列来自 FRED <code>DTB3</code>（美联储 H.15：3-Month Treasury Bill Secondary Market Rate，Discount Basis）。这是贴现利率，不是直接可用的利息。转换：设贴现报价为 d%（小数 d=d%/100），期限 n=91 日、年基准 360，则 bill 价格 <code>price=1−d·n/360</code>，日回报 <code>(1/price)^(1/n)−1</code>；相邻观察日之间按日历天数用上一观察的日回报复利（利息再投）。与股票对齐到两边都有的最近一日（FRED 可能晚一天）。美元、不套汇；本页不算税。不用 10 年期国债。</p>
 <p><b>超额收益。</b>打开「超额收益」后，曲线改为几何超额：每天把 <code>(1+资产回报)/(1+国债回报)</code> 连乘，等价于资产净值/国债净值。严禁把两边的累计百分比直接相减。此时指标表按超额序列重算年化、回撤、IRR，并标明「相对 3 个月美债的超额」——最大回撤是相对国债从高点落后了多少。国债自身超额为 0，该线收成基线并隐藏。每月定投用同一套现金流买国债，再取资产财富/这份国债财富。</p>

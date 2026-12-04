@@ -1706,14 +1706,20 @@ html.js #x-feed .x-fold.is-long:not(.is-open) .x-text {
 .bf-chart-box path.bf-dd-seg.is-focus-seg{stroke-width:3.4;opacity:1}
 .bf-chart-box path.bf-dd-seg.is-dim{opacity:.28}
 .bf-chart-box .bf-dd-dot.is-dim{opacity:.3}
-.bf-chart-box .bf-dd-focus-band{opacity:.22}
-.bf-chart-box .bf-dd-focus-label rect{fill:var(--panel, #1a1d24);stroke:rgba(255,255,255,.18);stroke-width:1;opacity:1}
-.bf-chart-box .bf-dd-focus-label text{fill:var(--ink, #f2f4f8);font-size:11px;font-weight:700;paint-order:normal}
-.bf-chart-box .bf-dd-bracket{fill:none;stroke-width:1.4;opacity:.7}
-.bf-chart-box .bf-dd-chip{cursor:pointer}
-.bf-chart-box .bf-dd-chip rect{opacity:.35}
-.bf-chart-box .bf-dd-chip.is-active rect{opacity:.92}
-.bf-chart-box .bf-dd-chip text{fill:#fff;font-size:9px;font-weight:700;pointer-events:none}
+.bf-chart-box .bf-dd-focus-band{opacity:.22;pointer-events:none}
+.bf-chart-box .bf-dd-header-bg{fill:var(--panel-2, rgba(127,127,127,.12));stroke:rgba(255,255,255,.08);stroke-width:1}
+.bf-chart-box .bf-dd-header text{font-size:12px;font-weight:700}
+.bf-chart-box .bf-dd-header-depth{fill:var(--ink, #f2f4f8)}
+.bf-chart-box .bf-dd-header-dur{fill:var(--ink-2, #c5CAD3)}
+.bf-chart-box .bf-dd-header-hint{fill:var(--ink-3, #8a8f98);font-size:11px;font-weight:600}
+.bf-chart-box .bf-dd-bracket{fill:none;stroke-width:1.4;opacity:.85;pointer-events:none}
+.bf-chart-box .bf-dd-interval{cursor:pointer}
+.bf-chart-box .bf-dd-interval-hit{fill:transparent;cursor:pointer}
+.bf-chart-box .bf-dd-interval-label{font-size:10px;font-weight:700;pointer-events:none}
+.bf-chart-box .bf-dd-interval.is-active .bf-dd-interval-label{font-size:11px}
+.bf-chart-box .bf-dd-interval.is-active .bf-dd-bracket{stroke-width:2}
+.bf-chart-box path.bf-line,.bf-chart-box path.bf-dd-seg,.bf-chart-box .bf-dd-dot{pointer-events:stroke}
+.bf-chart-box .hit{cursor:crosshair}
 .bf-key{display:inline-flex;align-items:center;gap:.35rem;font-size:.85rem;color:var(--ink-2)}
 .bf-key i{width:14px;height:3px;border-radius:2px;display:inline-block}
 .bf-key.bf-dd-key i{width:14px;height:10px;border-radius:2px;background:var(--accent,#3d6fc9);opacity:.35}
