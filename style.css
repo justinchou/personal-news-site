@@ -1738,3 +1738,29 @@ html.js #x-feed .x-fold.is-long:not(.is-open) .x-text {
 .bf-key.bf-tbill-key i{width:14px;height:0;border-top:2px dashed #8a8f98;background:transparent}
 button.bf-legend-btn{appearance:none;border:1px solid transparent;background:transparent;padding:.15rem .4rem;border-radius:6px;cursor:pointer;font:inherit;color:inherit}
 button.bf-legend-btn.is-focus{border-color:var(--line);background:var(--panel-2, rgba(127,127,127,.12));font-weight:600}
+
+
+/* endowment ranking: non-US secondary rows */
+.table.endowment-rank tr.is-secondary td {
+  color: var(--muted);
+  background: color-mix(in srgb, var(--bg-card) 70%, var(--line) 30%);
+  opacity: 0.82;
+}
+.table.endowment-rank tr.is-secondary td b {
+  font-weight: 550;
+  color: var(--muted);
+}
+.table.endowment-rank tr.is-secondary a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-style: dotted;
+}
+.table.endowment-rank tr.is-secondary td::before {
+  content: "";
+}
+/* Prefer opacity+muted over hue-only so light/dark both show subordination */
+[data-theme="light"] .table.endowment-rank tr.is-secondary td {
+  background: color-mix(in srgb, #f3f4f6 80%, var(--line) 20%);
+  opacity: 0.88;
+}
+.endowment-table-wrap { margin-bottom: 1rem; }
