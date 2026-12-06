@@ -316,21 +316,141 @@
     }
   }
 
-  // indicator detail chart: range (1Y/5Y/10Y/全部) × series toggle, plain SVG
+  // Shared full-width time-series brush (Buffett-style), used by indicator + compare charts.
+  function ensureTsBrush(wrap, canvasBox) {
+    let host = wrap.querySelector("[data-ts-brush]");
+    if (!host) {
+      host = document.createElement("div");
+      host.className = "bf-brush-wrap";
+      host.setAttribute("data-ts-brush", "1");
+      host.innerHTML = '<div class="bf-brush-canvas" data-ts-brush-canvas></div><p class="meta">拖动下方滑块选取时间范围（触摸可用）。</p>';
+      canvasBox.insertAdjacentElement("afterend", host);
+    }
+    return host.querySelector("[data-ts-brush-canvas]");
+  }
+
+  function bindTsBrush(brushCanvas, opts) {
+    if (!brushCanvas || brushCanvas.dataset.tsBrushBound === "1") return;
+    brushCanvas.dataset.tsBrushBound = "1";
+    let drag = null;
+    const geom = () => {
+      const BW = brushCanvas.clientWidth || 800, BH = 56, L = 8, R = 8, T = 8, B = 16;
+      return { BW, BH, L, R, T, B, W: BW - L - R, H: BH - T - B };
+    };
+    const allTs = () => opts.getAllDates().map((d) => d.getTime()).filter((t) => !Number.isNaN(t)).sort((a, b) => a - b);
+    const xOf = (t, g, t0, t1) => g.L + ((t - t0) / Math.max(1, t1 - t0)) * g.W;
+    const tOf = (px, g, t0, t1) => t0 + ((px - g.L) / Math.max(1, g.W)) * (t1 - t0);
+    const clientX = (ev, svg) => {
+      const r = svg.getBoundingClientRect();
+      const cx = (ev.touches && ev.touches[0] ? ev.touches[0].clientX : ev.clientX);
+      return (cx - r.left) * (svg.viewBox.baseVal.width / r.width);
+    };
+    const drawBrush = () => {
+      const times = allTs();
+      if (times.length < 2) { brushCanvas.innerHTML = ""; return; }
+      const g = geom();
+      const t0 = times[0], t1 = times[times.length - 1];
+      const win = opts.getWindow();
+      let ws = win.start.getTime(), we = win.end.getTime();
+      if (!(we > ws)) { we = t1; ws = t0; }
+      ws = Math.max(t0, Math.min(ws, t1)); we = Math.max(ws, Math.min(we, t1));
+      const left = xOf(ws, g, t0, t1), right = xOf(we, g, t0, t1);
+      const spark = (opts.getSpark && opts.getSpark()) || [];
+      let path = "";
+      if (spark.length >= 2) {
+        const ys = spark.map((p) => p[1]);
+        let lo = Math.min.apply(null, ys), hi = Math.max.apply(null, ys);
+        if (lo === hi) { lo -= 1; hi += 1; }
+        path = spark.map((p, i) => {
+          const x = xOf(p[0].getTime(), g, t0, t1);
+          const y = g.T + (1 - (p[1] - lo) / (hi - lo)) * g.H;
+          return (i ? "L" : "M") + x.toFixed(1) + "," + y.toFixed(1);
+        }).join("");
+      }
+      const y0 = new Date(t0).getFullYear(), y1y = new Date(t1).getFullYear();
+      const step = Math.max(1, Math.ceil((y1y - y0 + 1) / 6));
+      let ticks = "";
+      for (let yr = y0; yr <= y1y; yr += step) {
+        const tt = new Date(yr, 0, 1).getTime();
+        if (tt < t0 || tt > t1) continue;
+        ticks += '<text x="' + xOf(tt, g, t0, t1).toFixed(1) + '" y="' + (g.BH - 2) + '" text-anchor="middle">' + yr + "</text>";
+      }
+      brushCanvas.innerHTML = '<svg viewBox="0 0 ' + g.BW + " " + g.BH + '" width="100%" height="' + g.BH + '" class="bf-brush-svg">'
+        + '<rect class="bf-brush-track" x="' + g.L + '" y="' + g.T + '" width="' + g.W + '" height="' + g.H + '"/>'
+        + (path ? '<path class="bf-brush-line" stroke="currentColor" d="' + path + '"/>' : "")
+        + '<rect class="bf-brush-dim" x="' + g.L + '" y="' + g.T + '" width="' + Math.max(0, left - g.L).toFixed(1) + '" height="' + g.H + '"/>'
+        + '<rect class="bf-brush-dim" x="' + right.toFixed(1) + '" y="' + g.T + '" width="' + Math.max(0, (g.L + g.W) - right).toFixed(1) + '" height="' + g.H + '"/>'
+        + '<rect class="bf-brush-sel" data-ts-brush-sel="1" x="' + left.toFixed(1) + '" y="' + g.T + '" width="' + Math.max(2, right - left).toFixed(1) + '" height="' + g.H + '"/>'
+        + '<rect class="bf-brush-handle" data-ts-brush-handle="start" x="' + (left - 4).toFixed(1) + '" y="' + (g.T - 2) + '" width="8" height="' + (g.H + 4) + '" rx="2"/>'
+        + '<rect class="bf-brush-handle" data-ts-brush-handle="end" x="' + (right - 4).toFixed(1) + '" y="' + (g.T - 2) + '" width="8" height="' + (g.H + 4) + '" rx="2"/>'
+        + '<g class="bf-brush-ticks">' + ticks + "</g></svg>";
+    };
+    const onMove = (ev) => {
+      if (!drag) return;
+      ev.preventDefault();
+      const svg = brushCanvas.querySelector("svg"); if (!svg) return;
+      const times = allTs(); if (times.length < 2) return;
+      const g = geom(); const t0 = times[0], t1 = times[times.length - 1];
+      const t = Math.max(t0, Math.min(t1, tOf(clientX(ev, svg), g, t0, t1)));
+      let ws = drag.ws, we = drag.we;
+      if (drag.mode === "start") ws = Math.min(t, we - 86400000);
+      else if (drag.mode === "end") we = Math.max(t, ws + 86400000);
+      else {
+        const dt = t - drag.originT;
+        ws = drag.ws0 + dt; we = drag.we0 + dt;
+        if (ws < t0) { we += t0 - ws; ws = t0; }
+        if (we > t1) { ws -= we - t1; we = t1; }
+      }
+      drag.ws = ws; drag.we = we;
+      opts.setWindow(new Date(ws), new Date(we));
+      drawBrush();
+    };
+    const onUp = () => { drag = null; };
+    brushCanvas.addEventListener("pointerdown", (ev) => {
+      const t = ev.target;
+      if (!t || !t.getAttribute) return;
+      const svg = brushCanvas.querySelector("svg"); if (!svg) return;
+      const times = allTs(); if (times.length < 2) return;
+      const g = geom(); const t0 = times[0], t1 = times[times.length - 1];
+      const win = opts.getWindow();
+      const handle = t.getAttribute("data-ts-brush-handle");
+      const isSel = t.getAttribute("data-ts-brush-sel");
+      const curT = tOf(clientX(ev, svg), g, t0, t1);
+      if (handle === "start") drag = { mode: "start", ws: win.start.getTime(), we: win.end.getTime() };
+      else if (handle === "end") drag = { mode: "end", ws: win.start.getTime(), we: win.end.getTime() };
+      else if (isSel) drag = { mode: "span", originT: curT, ws0: win.start.getTime(), we0: win.end.getTime(), ws: win.start.getTime(), we: win.end.getTime() };
+      else {
+        drag = { mode: "end", ws: win.start.getTime(), we: win.end.getTime() };
+        onMove(ev);
+      }
+      try { brushCanvas.setPointerCapture(ev.pointerId); } catch (e) {}
+    });
+    brushCanvas.addEventListener("pointermove", onMove);
+    brushCanvas.addEventListener("pointerup", onUp);
+    brushCanvas.addEventListener("pointercancel", onUp);
+    brushCanvas._tsDrawBrush = drawBrush;
+    drawBrush();
+  }
+
+  // indicator detail chart: range buttons + Buffett-style brush, plain SVG
   document.querySelectorAll("[data-ind-chart]").forEach((wrap) => {
     const box = wrap.querySelector("[data-chart-canvas]");
     let data;
     try { data = JSON.parse(wrap.querySelector("[data-chart-data]").textContent); } catch (e) { return; }
     // initial state follows the buttons marked aria-pressed (fallback: 5Y / headline / first series)
     const pr = wrap.querySelector("[data-range][aria-pressed='true']"), ps = wrap.querySelector("[data-series][aria-pressed='true']");
-    const state = { range: pr ? pr.dataset.range : "5", series: ps ? ps.dataset.series : (data.series.headline ? "headline" : Object.keys(data.series)[0]) };
+    const state = { range: pr ? pr.dataset.range : "5", series: ps ? ps.dataset.series : (data.series.headline ? "headline" : Object.keys(data.series)[0]), custom: null };
+    const brushCanvas = ensureTsBrush(wrap, box);
     const toDate = (s) => { if (/^\d{4}$/.test(s)) return new Date(+s, 11, 31); const q = s.match(/^(\d{4})-Q(\d)$/); if (q) return new Date(+q[1], q[2] * 3 - 3, 1); return new Date(s.length === 7 ? s + "-01" : s); };
     const fmt = (v) => Math.abs(v) >= 1000 ? v.toLocaleString("en-US", { maximumFractionDigits: 0 }) : Math.abs(v) >= 100 ? v.toFixed(1) : v.toFixed(2);
     const draw = () => {
       const all = (data.series[state.series] || []).map(([d, v]) => [toDate(d), v, d]);
       if (!all.length) { box.innerHTML = "<p class='note'>暂无数据</p>"; return; }
       const end = all[all.length - 1][0];
-      const pts = state.range === "max" ? all : all.filter((p) => p[0] >= new Date(end.getFullYear() - +state.range, end.getMonth(), end.getDate()));
+      let pts;
+      if (state.custom) pts = all.filter((p) => p[0] >= state.custom.start && p[0] <= state.custom.end);
+      else pts = state.range === "max" ? all : all.filter((p) => p[0] >= new Date(end.getFullYear() - +state.range, end.getMonth(), end.getDate()));
+      if (!pts.length) pts = all.slice(-2);
       const W = box.clientWidth || 800, H = 300, L = 54, R = 14, T = 14, B = 28;
       const isLog = !!((data.log || {})[state.series]) && pts.every((p) => p[1] > 0);
       const tf = (v) => isLog ? Math.log10(v) : v, inv = (v) => isLog ? Math.pow(10, v) : v;
@@ -368,9 +488,27 @@
       };
       hit.addEventListener("mousemove", move); hit.addEventListener("touchmove", move, { passive: true });
       hit.addEventListener("mouseleave", () => hov.setAttribute("visibility", "hidden"));
+      if (brushCanvas && brushCanvas._tsDrawBrush) brushCanvas._tsDrawBrush();
     };
+    bindTsBrush(brushCanvas, {
+      getAllDates: () => (data.series[state.series] || []).map(([d]) => toDate(d)),
+      getSpark: () => (data.series[state.series] || []).map(([d, v]) => [toDate(d), v]),
+      getWindow: () => {
+        const all = (data.series[state.series] || []).map(([d, v]) => [toDate(d), v]);
+        if (!all.length) return { start: new Date(), end: new Date() };
+        const end = all[all.length - 1][0];
+        if (state.custom) return state.custom;
+        if (state.range === "max") return { start: all[0][0], end };
+        return { start: new Date(end.getFullYear() - +state.range, end.getMonth(), end.getDate()), end };
+      },
+      setWindow: (start, end) => {
+        state.custom = { start, end };
+        wrap.querySelectorAll("[data-range]").forEach((x) => x.setAttribute("aria-pressed", "false"));
+        draw();
+      }
+    });
     wrap.querySelectorAll("[data-range]").forEach((b) => b.addEventListener("click", () => {
-      state.range = b.dataset.range; wrap.querySelectorAll("[data-range]").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false")); draw();
+      state.range = b.dataset.range; state.custom = null; wrap.querySelectorAll("[data-range]").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false")); draw();
     }));
     wrap.querySelectorAll("[data-series]").forEach((b) => b.addEventListener("click", () => {
       state.series = b.dataset.series; wrap.querySelectorAll("[data-series]").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false")); draw();
@@ -386,7 +524,8 @@
     try { data = JSON.parse(wrap.querySelector("[data-chart-data]").textContent); } catch (e) { return; }
     const COLORS = ["#5b9cff", "#ff6b6b", "#ffd166", "#06d6a0", "#c77dff", "#f78c40", "#4cc9f0", "#a3be8c", "#e5989b"];
     wrap.querySelectorAll(".cmp-key i").forEach((i) => { i.style.background = COLORS[+i.dataset.color % COLORS.length]; });
-    const st = { ind: data.indicators[0].id, range: "20", off: new Set() };
+    const st = { ind: data.indicators[0].id, range: "20", off: new Set(), custom: null };
+    const brushCanvas = ensureTsBrush(wrap, box);
     const toDate = (s) => (/^\d{4}$/.test(s) ? new Date(+s, 6, 1) : new Date(s.length === 7 ? s + "-01" : s));
     const fmt = (v) => Math.abs(v) >= 1000 ? v.toLocaleString("en-US", { maximumFractionDigits: 0 }) : v.toFixed(2);
     const draw = () => {
@@ -399,8 +538,11 @@
       });
       if (!lines.length) { box.innerHTML = "<p class='note'>所选经济体没有该指标的数据</p>"; return; }
       const end = new Date(Math.max(...lines.map((l) => l.s[l.s.length - 1][0].getTime())));
-      const from = st.range === "max" ? null : new Date(end.getFullYear() - +st.range, end.getMonth(), 1);
-      lines.forEach((l) => { l.p = from ? l.s.filter((x) => x[0] >= from) : l.s; });
+      const startAll = new Date(Math.min(...lines.map((l) => l.s[0][0].getTime())));
+      let from = null, to = end;
+      if (st.custom) { from = st.custom.start; to = st.custom.end; }
+      else if (st.range !== "max") from = new Date(end.getFullYear() - +st.range, end.getMonth(), 1);
+      lines.forEach((l) => { l.p = from ? l.s.filter((x) => x[0] >= from && x[0] <= to) : l.s; });
       const all = lines.flatMap((l) => l.p);
       if (!all.length) { box.innerHTML = "<p class='note'>该时间范围内没有数据</p>"; return; }
       const W = box.clientWidth || 800, H = 340, L = 56, R = 14, T = 14, B = 28;
@@ -426,12 +568,53 @@
         tx.setAttribute("x", L + 4); tx.setAttribute("text-anchor", "start");
       });
       hit.addEventListener("mouseleave", () => hov.setAttribute("visibility", "hidden"));
+      if (brushCanvas && brushCanvas._tsDrawBrush) brushCanvas._tsDrawBrush();
     };
+    bindTsBrush(brushCanvas, {
+      getAllDates: () => {
+        const ind = data.indicators.find((x) => x.id === st.ind);
+        const out = [];
+        data.economies.forEach((e) => {
+          if (st.off.has(e.id)) return;
+          (ind.series[e.id] || []).forEach(([d]) => out.push(toDate(d)));
+        });
+        return out;
+      },
+      getSpark: () => {
+        const ind = data.indicators.find((x) => x.id === st.ind);
+        for (const e of data.economies) {
+          if (st.off.has(e.id)) continue;
+          const s = ind.series[e.id] || [];
+          if (s.length) return s.map(([d, v]) => [toDate(d), v]);
+        }
+        return [];
+      },
+      getWindow: () => {
+        const ind = data.indicators.find((x) => x.id === st.ind);
+        const lines = [];
+        data.economies.forEach((e) => {
+          if (st.off.has(e.id)) return;
+          const s = (ind.series[e.id] || []).map(([d, v]) => [toDate(d), v]);
+          if (s.length) lines.push(s);
+        });
+        if (!lines.length) return { start: new Date(), end: new Date() };
+        const end = new Date(Math.max(...lines.map((s) => s[s.length - 1][0].getTime())));
+        const startAll = new Date(Math.min(...lines.map((s) => s[0][0].getTime())));
+        if (st.custom) return st.custom;
+        if (st.range === "max") return { start: startAll, end };
+        return { start: new Date(end.getFullYear() - +st.range, end.getMonth(), 1), end };
+      },
+      setWindow: (start, end) => {
+        st.custom = { start, end };
+        wrap.querySelectorAll("[data-range]").forEach((x) => x.setAttribute("aria-pressed", "false"));
+        draw();
+      }
+    });
     wrap.querySelectorAll("[data-cmp-ind]").forEach((b) => b.addEventListener("click", () => {
       st.ind = b.dataset.cmpInd; wrap.querySelectorAll("[data-cmp-ind]").forEach((z) => z.setAttribute("aria-pressed", z === b ? "true" : "false")); draw();
     }));
     wrap.querySelectorAll("[data-range]").forEach((b) => b.addEventListener("click", () => {
-      st.range = b.dataset.range; wrap.querySelectorAll("[data-range]").forEach((z) => z.setAttribute("aria-pressed", z === b ? "true" : "false")); draw();
+      st.range = b.dataset.range; st.custom = null; wrap.querySelectorAll("[data-range]").forEach((z) => z.setAttribute("aria-pressed", z === b ? "true" : "false")); draw();
     }));
     wrap.querySelectorAll("[data-cmp-econ]").forEach((c) => c.addEventListener("change", () => { c.checked ? st.off.delete(c.dataset.cmpEcon) : st.off.add(c.dataset.cmpEcon); draw(); }));
     draw();
