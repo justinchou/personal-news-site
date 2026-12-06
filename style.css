@@ -1764,3 +1764,16 @@ button.bf-legend-btn.is-focus{border-color:var(--line);background:var(--panel-2,
   opacity: 0.88;
 }
 .endowment-table-wrap { margin-bottom: 1rem; }
+/* peer / overseas secondary tables share muted treatment in light+dark */
+.table.endowment-peer tr.is-secondary td {
+  opacity: 0.78;
+  color: var(--muted, #9aa3b2);
+}
+.table.endowment-peer tr.is-secondary td b {
+  color: inherit;
+  font-weight: 600;
+}
+.table.endowment-peer tr.is-secondary a {
+  opacity: 0.9;
+}
+
