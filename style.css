@@ -1896,7 +1896,7 @@ body.portal .portal-wash {
   pointer-events: none;
   z-index: 0;
   background:
-    radial-gradient(900px 520px at 50% 42%, color-mix(in srgb, var(--portal-accent, var(--accent)) 16%, transparent), transparent 62%);
+    radial-gradient(900px 520px at 50% 42%, color-mix(in srgb, var(--portal-accent, transparent) 16%, transparent), transparent 62%);
   opacity: 0;
   transition: opacity .25s var(--ease), background .25s var(--ease);
 }
@@ -1908,20 +1908,17 @@ body.portal[data-portal-hover="security"] { --portal-accent: #22c55e; }
 [data-theme="light"] body.portal[data-portal-hover="macro"] { --portal-accent: #1d5fd1; }
 [data-theme="light"] body.portal[data-portal-hover="security"] { --portal-accent: #166534; }
 
-.portal-header-ghost {
+/* Measurement-only fly targets: never visible in the default portal. */
+.portal-fly-targets {
   position: fixed;
   top: 0; left: 0; right: 0;
   z-index: 5;
-  opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  border-bottom: 1px solid transparent;
+  opacity: 0;
 }
-body.portal.is-landing .portal-header-ghost {
-  opacity: 1;
-  border-bottom-color: var(--line);
-  background: var(--bg);
-}
-.portal-header-inner { pointer-events: none; }
+.portal-fly-targets .header-inner { padding: .7rem 0; }
+
 .portal-main {
   position: relative;
   z-index: 1;
@@ -1946,8 +1943,7 @@ body.portal.is-landing .portal-header-ghost {
   color: var(--muted);
   font-size: 1rem;
 }
-body.portal.is-flying .portal-hero,
-body.portal.is-landing .portal-hero { opacity: 0; transition: opacity .25s var(--ease); }
+body.portal.is-flying .portal-hero { opacity: 0; transition: opacity .2s var(--ease); }
 
 .portal-tiles {
   display: grid;
@@ -1976,8 +1972,14 @@ body.portal.is-landing .portal-hero { opacity: 0; transition: opacity .25s var(-
   display: block;
   width: 76px;
   height: 76px;
+  position: relative;
 }
 .portal-tile .portal-mark svg { width: 76px; height: 76px; display: block; }
+.portal-mark-light { display: none; }
+.portal-mark-dark { display: block; }
+[data-theme="light"] .portal-mark-light { display: block; }
+[data-theme="light"] .portal-mark-dark { display: none; }
+
 .portal-tile .portal-name {
   font-size: 1.2rem;
   font-weight: 650;
@@ -2009,15 +2011,6 @@ body.portal.is-landing .portal-hero { opacity: 0; transition: opacity .25s var(-
 .portal-tile:hover .portal-desc,
 .portal-tile:focus-visible .portal-desc,
 .portal-tile.is-hot .portal-desc { color: color-mix(in srgb, var(--tile-ink) 78%, transparent); }
-.portal-tile:hover .portal-mark path:first-child,
-.portal-tile:focus-visible .portal-mark path:first-child,
-.portal-tile.is-hot .portal-mark path:first-child { fill: var(--tile-ink); }
-.portal-tile:hover .portal-mark path:nth-child(2),
-.portal-tile:hover .portal-mark circle,
-.portal-tile:focus-visible .portal-mark path:nth-child(2),
-.portal-tile:focus-visible .portal-mark circle,
-.portal-tile.is-hot .portal-mark path:nth-child(2),
-.portal-tile.is-hot .portal-mark circle { fill: var(--tile-accent); }
 
 body.portal[data-portal-hover] .portal-tile:not(.is-hot):not(:hover):not(:focus-visible) { opacity: .72; }
 .portal-tile.is-pressed { transform: scale(.97); }
@@ -2028,9 +2021,15 @@ body.portal[data-portal-hover] .portal-tile:not(.is-hot):not(:hover):not(:focus-
   margin: 0;
   transition: none;
   pointer-events: none;
+  overflow: hidden;
 }
 .portal-tile.is-fly .portal-desc,
-.portal-tile.is-fly .portal-mark { opacity: 0; }
+.portal-tile.is-fly .portal-mark { display: none; }
+.portal-tile.is-fly .portal-name {
+  font-size: .84rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
 body.portal.is-flying .portal-tile:not(.is-fly) { opacity: 0; }
 
 .portal-theme-btn {
@@ -2054,9 +2053,13 @@ body.portal.is-flying .portal-tile:not(.is-fly) { opacity: 0; }
   .portal-tile .portal-mark { width: 52px; height: 52px; flex: none; }
   .portal-tile .portal-mark svg { width: 52px; height: 52px; }
   .portal-tile .portal-name { font-size: 1.1rem; }
-  .portal-tile .portal-desc { text-align: left; max-width: none; }
+  .portal-tile .portal-desc { text-align: left; max-width: none; flex: 1 1 100%; margin-left: calc(52px + 1rem); margin-top: -.35rem; }
   .portal-tile { flex-wrap: wrap; }
-  .portal-tile .portal-desc { flex: 1 1 100%; margin-left: calc(52px + 1rem); margin-top: -.35rem; }
+  .portal-tile.is-fly {
+    flex-wrap: nowrap;
+    justify-content: center;
+  }
+  .portal-tile.is-fly .portal-desc { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .portal-tile, .portal-wash, .portal-hero { transition: none !important; }

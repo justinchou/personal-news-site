@@ -206,29 +206,68 @@
 
   // nav dropdowns (disclosure pattern): click / Enter / Space toggles, Escape and outside click close
   const groups = [...document.querySelectorAll("[data-nav-group]")];
+  const finePointer = window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches;
   const closeAll = (except) => groups.forEach((g) => {
     if (g === except) return;
     g.classList.remove("is-open");
     const b = g.querySelector(".nav-group-btn");
     if (b) b.setAttribute("aria-expanded", "false");
   });
+  const openGroup = (g, btn) => {
+    closeAll(g);
+    g.classList.add("is-open");
+    btn.setAttribute("aria-expanded", "true");
+  };
   groups.forEach((g) => {
     const btn = g.querySelector(".nav-group-btn");
     const links = [...g.querySelectorAll(".nav-menu a")];
-    btn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const open = !g.classList.contains("is-open");
-      closeAll(g);
-      g.classList.toggle("is-open", open);
-      btn.setAttribute("aria-expanded", open ? "true" : "false");
-    });
+    const overview = g.getAttribute("data-nav-overview") || "";
+    let lastTap = 0;
+    if (finePointer) {
+      // Desktop: hover opens dropdown; click parent goes to overview (if any).
+      g.addEventListener("mouseenter", () => openGroup(g, btn));
+      g.addEventListener("mouseleave", () => {
+        g.classList.remove("is-open");
+        btn.setAttribute("aria-expanded", "false");
+      });
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (overview) { location.href = overview; return; }
+        const open = !g.classList.contains("is-open");
+        closeAll(g);
+        g.classList.toggle("is-open", open);
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    } else {
+      // Mobile: single tap toggles dropdown; double tap goes to overview.
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const now = Date.now();
+        if (overview && now - lastTap < 450) {
+          lastTap = 0;
+          location.href = overview;
+          return;
+        }
+        lastTap = now;
+        const open = !g.classList.contains("is-open");
+        closeAll(g);
+        g.classList.toggle("is-open", open);
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    }
     btn.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && overview && !(e.altKey || e.metaKey || e.ctrlKey)) {
+        // Enter → overview; ArrowDown still opens menu
+        if (!e.shiftKey) { /* fall through if we want ArrowDown only for menu */ }
+      }
       if (e.key === "ArrowDown" && links.length) {
         e.preventDefault();
         e.stopPropagation();
-        g.classList.add("is-open");
-        btn.setAttribute("aria-expanded", "true");
+        openGroup(g, btn);
         links[0].focus();
+      } else if (e.key === "Enter" && overview) {
+        e.preventDefault();
+        location.href = overview;
       }
     });
     g.addEventListener("keydown", (e) => {
@@ -3394,7 +3433,15 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
     const setHover = (id) => {
       if (id) body.setAttribute("data-portal-hover", id);
       else body.removeAttribute("data-portal-hover");
-      tiles.forEach((t) => t.classList.toggle("is-hot", id && t.getAttribute("data-domain") === id));
+      tiles.forEach((t) => t.classList.toggle("is-hot", !!(id && t.getAttribute("data-domain") === id)));
+      // Sync favicon to hovered domain when possible
+      if (id) {
+        const theme = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+        const icon = document.querySelector('link[rel="icon"]');
+        const apple = document.querySelector('link[rel="apple-touch-icon"]');
+        if (icon) icon.href = "/favicon-" + id + "-" + theme + ".svg";
+        if (apple) apple.href = "/apple-touch-" + id + "-" + theme + ".png";
+      }
     };
     tiles.forEach((tile) => {
       const id = tile.getAttribute("data-domain");
@@ -3405,90 +3452,110 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
       tile.addEventListener("click", (e) => {
         if (e.defaultPrevented) return;
         if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        if (reduce) return; // let the browser navigate
+        if (reduce) return; // native navigation
         e.preventDefault();
         const href = tile.getAttribute("href");
         tile.classList.add("is-pressed", "is-hot");
         setHover(id);
-        const start = performance.now();
-        const pressMs = 80;
-        const flyMs = 600;
         const from = tiles.map((t) => t.getBoundingClientRect());
-        // freeze tiles as fixed clones at current rects
-        requestAnimationFrame(() => {
-          body.classList.add("is-flying");
-          const ghost = document.querySelector(".portal-header-ghost");
-          if (ghost) ghost.style.opacity = "0.35";
-          tiles.forEach((t, i) => {
-            const r = from[i];
-            t.classList.add("is-fly");
-            t.style.left = r.left + "px";
-            t.style.top = r.top + "px";
-            t.style.width = r.width + "px";
-            t.style.height = r.height + "px";
-          });
-          const picked = tiles.indexOf(tile);
-          const tick = (now) => {
-            const elapsed = now - start - pressMs;
-            if (elapsed < 0) { requestAnimationFrame(tick); return; }
-            const tAll = Math.min(1, elapsed / flyMs);
-            tiles.forEach((t, i) => {
-              const delay = 0.08 * Math.abs(i - picked);
-              const local = Math.max(0, Math.min(1, (tAll - delay) / (1 - delay || 1)));
-              const ease = 1 - Math.pow(1 - local, 3);
-              const fr = from[i];
-              const tgt = targets[i] || targets[0];
-              const tr = tgt ? tgt.getBoundingClientRect() : { left: 80 + i * 70, top: 14, width: 64, height: 28 };
-              const x = fr.left + (tr.left - fr.left) * ease;
-              const y0 = fr.top + (tr.top - fr.top) * ease;
-              const arc = -Math.sin(Math.PI * ease) * (window.innerWidth < 720 ? 30 : 60);
-              const w = fr.width + (tr.width - fr.width) * ease;
-              const h = fr.height + (tr.height - fr.height) * ease;
-              const radius = 22 + (tr.height / 2 - 22) * ease;
-              t.style.left = x + "px";
-              t.style.top = (y0 + arc) + "px";
-              t.style.width = w + "px";
-              t.style.height = h + "px";
-              t.style.borderRadius = radius + "px";
-              if (t.getAttribute("data-domain") === id || ease > 0.85) {
-                t.style.background = getComputedStyle(t).getPropertyValue("--tile-accent");
-                t.style.color = getComputedStyle(t).getPropertyValue("--tile-ink");
-              }
-            });
-            if (tAll < 1) requestAnimationFrame(tick);
-            else {
-              body.classList.add("is-landing");
-              if (ghost) ghost.style.opacity = "1";
-              tiles.forEach((t, i) => {
-                const tgt = targets[i];
-                if (!tgt) return;
-                const tr = tgt.getBoundingClientRect();
-                t.style.left = tr.left + "px";
-                t.style.top = tr.top + "px";
-                t.style.width = tr.width + "px";
-                t.style.height = tr.height + "px";
-                t.style.borderRadius = (tr.height / 2) + "px";
-              });
-              setTimeout(() => { location.href = href; }, 160);
-            }
-          };
-          setTimeout(() => requestAnimationFrame(tick), pressMs);
+        // Force layout of hidden targets
+        const flyBox = document.querySelector(".portal-fly-targets");
+        if (flyBox) {
+          flyBox.style.visibility = "hidden";
+          flyBox.style.opacity = "0";
+          flyBox.style.pointerEvents = "none";
+        }
+        const to = targets.map((t) => t.getBoundingClientRect());
+        const picked = tiles.indexOf(tile);
+        const pressMs = 70;
+        const flyMs = 580;
+        const startAt = performance.now();
+        body.classList.add("is-flying");
+        tiles.forEach((t, i) => {
+          const r = from[i];
+          t.classList.add("is-fly");
+          t.style.left = r.left + "px";
+          t.style.top = r.top + "px";
+          t.style.width = r.width + "px";
+          t.style.height = r.height + "px";
+          // Fill active / fade others toward pill look
+          if (t.getAttribute("data-domain") === id) {
+            t.style.background = getComputedStyle(t).getPropertyValue("--tile-accent").trim();
+            t.style.color = getComputedStyle(t).getPropertyValue("--tile-ink").trim();
+            t.style.borderColor = "transparent";
+          }
         });
+        const tick = (now) => {
+          const elapsed = now - startAt - pressMs;
+          if (elapsed < 0) { requestAnimationFrame(tick); return; }
+          const tAll = Math.min(1, elapsed / flyMs);
+          tiles.forEach((t, i) => {
+            const delay = 0.07 * Math.abs(i - picked);
+            const local = Math.max(0, Math.min(1, (tAll - delay) / Math.max(0.001, 1 - delay)));
+            const ease = 1 - Math.pow(1 - local, 3);
+            const fr = from[i];
+            const tr = to[i] || to[0];
+            const x = fr.left + (tr.left - fr.left) * ease;
+            const y0 = fr.top + (tr.top - fr.top) * ease;
+            const arc = -Math.sin(Math.PI * ease) * (window.innerWidth < 720 ? 28 : 56);
+            const w = fr.width + (tr.width - fr.width) * ease;
+            const h = fr.height + (tr.height - fr.height) * ease;
+            const radius = 22 + (tr.height / 2 - 22) * ease;
+            t.style.left = x + "px";
+            t.style.top = (y0 + arc) + "px";
+            t.style.width = w + "px";
+            t.style.height = h + "px";
+            t.style.borderRadius = radius + "px";
+            t.style.padding = (0.3 * (1 - ease)) + "rem " + (0.85 - 0.4 * ease) + "rem";
+            if (ease > 0.55) {
+              const accent = getComputedStyle(t).getPropertyValue("--tile-accent").trim();
+              const ink = getComputedStyle(t).getPropertyValue("--tile-ink").trim();
+              if (t.getAttribute("data-domain") === id) {
+                t.style.background = accent;
+                t.style.color = ink;
+              } else {
+                t.style.background = getComputedStyle(document.body).getPropertyValue("--card").trim() || "#161c26";
+                t.style.color = getComputedStyle(document.body).getPropertyValue("--muted").trim() || "#8b97a5";
+              }
+            }
+          });
+          if (tAll < 1) requestAnimationFrame(tick);
+          else {
+            // Snap exactly onto targets, then navigate — no dual UI left behind
+            tiles.forEach((t, i) => {
+              const tr = to[i];
+              if (!tr) return;
+              t.style.left = tr.left + "px";
+              t.style.top = tr.top + "px";
+              t.style.width = tr.width + "px";
+              t.style.height = tr.height + "px";
+              t.style.borderRadius = (tr.height / 2) + "px";
+            });
+            setTimeout(() => { location.href = href; }, 120);
+          }
+        };
+        setTimeout(() => requestAnimationFrame(tick), pressMs);
       });
     });
     const themeBtn = document.querySelector("[data-portal-theme]");
     if (themeBtn) {
-      themeBtn.addEventListener("click", () => {
-        const cur = root.getAttribute("data-theme") === "light" ? "light" : "dark";
-        const next = cur === "light" ? "dark" : "light";
-        ls.set("pn-theme", next);
-        applyTheme(next);
+      themeBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        try {
+          const cur = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+          const next = cur === "light" ? "dark" : "light";
+          ls.set("pn-theme", next);
+          applyTheme(next);
+        } catch (err) {
+          console.warn("portal theme toggle failed", err);
+        }
       });
     }
   }
 
-  initBuffettChart();
-  initPortal();
+  try { initBuffettChart(); } catch (err) { console.warn("buffett init failed", err); }
+  try { initPortal(); } catch (err) { console.warn("portal init failed", err); }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
