@@ -902,6 +902,8 @@ section h3 { margin-top: 1rem; }
 @media (hover: hover) { .nav-group:hover .nav-menu { display: grid; gap: 2px; } }
 html:not(.js) .nav-group:focus-within .nav-menu { display: grid; gap: 2px; }
 .nav .nav-menu a { display: block; border-radius: 8px; padding: .45rem .7rem; }
+.nav-menu-label { display: block; margin: .35rem .35rem .15rem; padding: .2rem .45rem 0; color: var(--muted); font-size: .72rem; letter-spacing: .04em; text-transform: none; opacity: .9; }
+.nav-menu-label + a.nav-menu-item { margin-top: .1rem; }
 .nav .nav-menu a.is-active { box-shadow: none; background: var(--card-2); }
 .nav .nav-menu a.is-active::after { display: none; }
 @media (max-width: 1080px) { .nav-group-btn.is-active::after { bottom: -.5rem; } }
