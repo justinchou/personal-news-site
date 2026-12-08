@@ -16,7 +16,7 @@
     <div class="header-inner">
       <a class="brand" href="/" aria-label="信息情报站"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="var(--accent)" d="M 8.000,0.000 H 24.000 A 8.000,8.000 0 0 1 32.000,8.000 V 24.000 A 8.000,8.000 0 0 1 24.000,32.000 H 8.000 A 8.000,8.000 0 0 1 0.000,24.000 V 8.000 A 8.000,8.000 0 0 1 8.000,0.000 Z"/><path fill="var(--accent-ink)" d="M 8.000,5.000 H 24.000 A 3.000,3.000 0 0 1 27.000,8.000 V 10.000 H 12.000 A 2.000,2.000 0 0 0 10.000,12.000 V 20.000 A 2.000,2.000 0 0 0 12.000,22.000 H 27.000 V 24.000 A 3.000,3.000 0 0 1 24.000,27.000 H 8.000 A 3.000,3.000 0 0 1 5.000,24.000 V 8.000 A 3.000,3.000 0 0 1 8.000,5.000 Z"/><circle fill="var(--accent-ink)" cx="20.25" cy="16" r="4.15"/></svg></span></a>
       <nav class="domain-switch" aria-label="切换情报领域"><a href="/" class="is-active" aria-current="true" data-domain="ai">AI 情报</a><a href="/macro" data-domain="macro">全球宏观</a><a href="/security" data-domain="security">网络安全</a></nav>
-      <nav class="nav" aria-label="主导航"><a href="/"><span class="l-zh" data-l="zh">首页</span><span class="l-orig" data-l="orig" lang="en">Home</span></a><a href="/archive">归档</a><a href="/changes">变化追踪</a><a href="/sources">信息源</a><a href="/x" class="is-active" aria-current="page">X 博主墙</a><a href="/talks">访谈与讲座</a><a href="/catalog/products">资料库</a></nav>
+      <nav class="nav" aria-label="主导航"><a href="/"><span class="l-zh" data-l="zh">首页</span><span class="l-orig" data-l="orig" lang="en">Home</span></a><a href="/archive">归档</a><a href="/changes">变化追踪</a><a href="/sources">信息源</a><a href="/x" class="is-active" aria-current="page">X 博主墙</a><div class="nav-group" data-nav-group><button type="button" class="nav-group-btn" aria-expanded="false" aria-haspopup="true" aria-controls="navm-catalog">资料库<span class="nav-caret" aria-hidden="true">▾</span></button><div class="nav-menu" id="navm-catalog"><a href="/catalog/products" class="nav-menu-item">产品地图</a><a href="/catalog/topics" class="nav-menu-item">独立专题</a><a href="/catalog/rankings" class="nav-menu-item">排行榜</a><a href="/catalog/keywords" class="nav-menu-item">关键词</a><a href="/catalog/gateways" class="nav-menu-item">聚合与网关</a><a href="/catalog/coding" class="nav-menu-item">编程与 Agent</a><a href="/catalog/knowledge" class="nav-menu-item">知识库分类</a></div></div></nav>
       <div class="hdr-tools"><button type="button" class="search-btn" data-search-open aria-label="搜索全站（⌘K / Ctrl+K）"><span aria-hidden="true">⌕</span><span class="sb-label">搜索</span><kbd>⌘K</kbd></button>
       <button type="button" class="icon-btn lang-btn" data-lang-toggle aria-label="当前：中文，点击切换为原文" title="当前：中文（点击切换为原文）"><span class="li-zh"><svg viewBox="0 0 30 30" aria-hidden="true"><defs><clipPath id="fc"><circle cx="15" cy="15" r="15"/></clipPath></defs><g clip-path="url(#fc)"><rect width="45" height="30" x="-4" fill="#de2910"/><polygon fill="#ffde00" points="8,4.2 9.4,8.6 14,8.6 10.3,11.3 11.7,15.7 8,13 4.3,15.7 5.7,11.3 2,8.6 6.6,8.6"/><g fill="#ffde00"><circle cx="16" cy="4.5" r="1.1"/><circle cx="18.6" cy="7.6" r="1.1"/><circle cx="18.6" cy="11.6" r="1.1"/><circle cx="16" cy="14.6" r="1.1"/></g></g></svg></span><span class="li-orig"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span></button><button type="button" class="icon-btn gear-btn" data-settings-open aria-label="设置：主题、显示宽度、涨跌颜色、默认语言" title="设置"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
     </div>
@@ -24,7 +24,54 @@
   </header>
   <main class="main"><div class="wrap">
 <nav class="crumbs" aria-label="面包屑"><a href="/">AI 情报</a><span aria-hidden="true">›</span><a href="/x">X 博主墙</a><span aria-hidden="true">›</span><span aria-current="page">swyx</span></nav>
-<header class="page-hero"><div><p class="kicker"><a href="/x">X 博主墙</a></p><h1><span class="xwall-avatar"><img src="https://pbs.twimg.com/profile_images/2073162797354217472/hNny55eF_normal.jpg" alt="" onerror="this.remove()"><span class="xwall-fallback" aria-hidden="true">S</span></span> swyx</h1><p class="lede"><a href="https://x.com/swyx" rel="noopener noreferrer" target="_blank">@swyx</a> · 个人 · AI</p><p><span class="tag">资料依据：公开简介</span> 个人账号：简介列出与 smol.ai、Cognition、Temporal、AI Engineer、Latent Space 等的关联，侧重 AI 工程社区与内容。</p><p class="meta">核对于 2026-11-21。资料依据：公开简介，不是独立职业认证。</p></div></header><section class="section"><div class="section-head"><h2>已收录的帖子</h2><span class="meta">261 条</span></div><ul class="plain-list post-list"><li><span class="meta">2026-12-07 02:05</span> @tarasshyn https://t.co/7BrqFY41TL<span class="meta"><a href="/daily/2026/12/06#x-feed">日报 2026-12-06</a> · <a href="https://x.com/swyx/status/2129638481341341985" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-06 20:00</span> 澳大利亚麦当劳的 WiFi 果然没让人失望 https://t.co/nxqmnsyTVp<span class="meta"><a href="/daily/2026/12/06#x-feed">日报 2026-12-06</a> · <a href="https://x.com/swyx/status/2129546502762860847" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-06 09:08</span> @eigen_moomin 我们需要一本关于如何正确照料和喂养新加坡人的手册<span class="meta"><a href="/daily/2026/12/06#x-feed">日报 2026-12-06</a> · <a href="https://x.com/swyx/status/2129382442691858710" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-06 04:44</span> @onelucasfaria @GergelyOrosz @lennysan 品味不错<span class="meta"><a href="/daily/2026/12/05#x-feed">日报 2026-12-05</a> · <a href="https://x.com/swyx/status/2129316086323757327" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-05 19:31</span> RT @jordanarchivess: 你敢相信这他妈是一则科技广告吗…… https://t.co/8Gq8R929s8<span class="meta"><a href="/daily/2026/12/05#x-feed">日报 2026-12-05</a> · <a href="https://x.com/swyx/status/2129176914682372312" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-05 17:01</span> RT @latentspacepod: 🆕 Deep Dive: @ArtificialAnlys’s Intelligence Index!
+<header class="page-hero"><div><p class="kicker"><a href="/x">X 博主墙</a></p><h1><span class="xwall-avatar"><img src="https://pbs.twimg.com/profile_images/2073162797354217472/hNny55eF_normal.jpg" alt="" onerror="this.remove()"><span class="xwall-fallback" aria-hidden="true">S</span></span> swyx</h1><p class="lede"><a href="https://x.com/swyx" rel="noopener noreferrer" target="_blank">@swyx</a> · 个人 · AI</p><p><span class="tag">资料依据：公开简介</span> 个人账号：简介列出与 smol.ai、Cognition、Temporal、AI Engineer、Latent Space 等的关联，侧重 AI 工程社区与内容。</p><p class="meta">核对于 2026-11-21。资料依据：公开简介，不是独立职业认证。</p></div></header><section class="section"><div class="section-head"><h2>已收录的帖子</h2><span class="meta">279 条</span></div><ul class="plain-list post-list"><li><span class="meta">2026-12-08 04:51</span> RT @rseroter: “……也许 AI 系统工程就是将系统思维和过程工程的概念应用于 AI 工程系统本身的设计与管理。” https://t.co/oFwBzyHUcs &lt; @swyx 认为，是时候回归（系统）工程，远离粗糙的 AI 工作了<span class="meta"><a href="/daily/2026/12/07#x-feed">日报 2026-12-07</a> · <a href="https://x.com/swyx/status/2130042454892327222" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-08 03:51</span> @pangram 我的主题演讲在直播开始后大约 20 分钟处 https://t.co/Y0rIGYoml7<span class="meta"><a href="/daily/2026/12/07#x-feed">日报 2026-12-07</a> · <a href="https://x.com/swyx/status/2130027441737568402" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-08 03:28</span> AIE + NeurIPS 悉尼 2026 个人现场笔记
+
+0. 投稿量比 neurips 2025 多了 42%。太疯狂了。他们居然设法扩大了审稿人队伍
+1. 20-30% 的论文被 @pangram 标记为 P(AI)&gt;90%
+2. 研究重心大幅从 RL 论文转回基础问题：架构（尤其是扩散模型）、预训练/中期训练/SFT、可解释性
+3. 其他热门话题：持<span class="meta"><a href="/daily/2026/12/07#x-feed">日报 2026-12-07</a> · <a href="https://x.com/swyx/status/2130021565748429019" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-08 02:50</span> @hardmaru @SakanaAILabs @NeurIPSConf 你好！<span class="meta"><a href="/daily/2026/12/07#x-feed">日报 2026-12-07</a> · <a href="https://x.com/swyx/status/2130012179827167715" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-08 02:32</span> @thdxr 如何开办或收购一家酒店
+
+抄送 @GergelyOrosz<span class="meta"><a href="/daily/2026/12/07#x-feed">日报 2026-12-07</a> · <a href="https://x.com/swyx/status/2130007479379767321" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-08 02:30</span> RT @Stefania_druga: 今天上午在悉尼的 @aiDotEngineer 上，@swyx 带来了一场精彩的主题演讲，谈到如何将约束和系统思维应用于 AI 工程，让它更像传统工程，从而不再让我们的代码仓库里 90% 都是靠感觉编写的应用，转而打造更持久、能够大规模运行的应用。更多内容见这里 https://t.co/yhocXRDtXZ<span class="meta"><a href="/daily/2026/12/07#x-feed">日报 2026-12-07</a> · <a href="https://x.com/swyx/status/2130007162223317063" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-08 02:14</span> 这是一篇光看标题就让人觉得很有道理的博客文章。
+
+https://t.co/i7BYnzx2To
+
+如果有一天我们向大型开源项目开放，就在 https://t.co/oXj9jvjFeA 里实现。 https://t.co/aIEIrkAWpR<span class="meta"><a href="/daily/2026/12/07#x-feed">日报 2026-12-07</a> · <a href="https://x.com/swyx/status/2130002980074389915" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-08 00:56</span> @lennysan @latentspacepod @OdeDevs 总结得很扎实 https://t.co/pwu22u3IfO<span class="meta"><a href="/daily/2026/12/07#x-feed">日报 2026-12-07</a> · <a href="https://x.com/swyx/status/2129983336898867405" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-07 20:46</span> 西班牙语 https://t.co/zEP1owUdaG<span class="meta"><a href="/daily/2026/12/07#x-feed">日报 2026-12-07</a> · <a href="https://x.com/swyx/status/2129920359025750151" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-07 19:58</span> @agihippo 为什么不呢<span class="meta"><a href="/daily/2026/12/07#x-feed">日报 2026-12-07</a> · <a href="https://x.com/swyx/status/2129908521743573433" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-07 18:57</span> 转发 @mochipomsky：https://t.co/Qm7eVINiVf<span class="meta"><a href="/daily/2026/12/07#x-feed">日报 2026-12-07</a> · <a href="https://x.com/swyx/status/2129892934753653168" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-07 12:45</span> 中文
+
+https://t.co/r2jZUyKf6X<span class="meta"><a href="/daily/2026/12/07#x-feed">日报 2026-12-07</a> · <a href="https://x.com/swyx/status/2129799456371687777" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-07 07:27</span> 🆕 为什么需要 AI 系统工程
+
+https://t.co/aNzQH4acgK
+
+“软件问题已经解决了”
+“品味才是瓶颈”
+“雄心才是瓶颈”
+“试试我的技能，它会改变一切”
+“推出 NewModel，我们迄今为止最强大的模型”
+
+挺酷……但从根本上说不够严肃！
+
+AI 工程需要系统性的方法，就像机器学习工程随着时间积累了大量真正的可信度一样。
+
+新演讲正在<span class="meta"><a href="/daily/2026/12/07#x-feed">日报 2026-12-07</a> · <a href="https://x.com/swyx/status/2129719320594812968" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-07 07:10</span> 🆕 为什么需要 AI 系统工程
+
+https://t.co/aNzQH4acgK
+
+“品味是瓶颈”
+“雄心是瓶颈”
+“软件问题已经解决了”
+“试试我的技能，它能改变一切”
+“推出 NewModel，我们迄今最强大的模型”
+
+根本就是不严肃。
+
+AI 工程需要采用系统性方法，就像机器学习工程随着时间推移积累了大量真正的公信力一样。
+
+新演讲正在悉尼 @aiDo<span class="meta"><a href="/daily/2026/12/07#x-feed">日报 2026-12-07</a> · <a href="https://x.com/swyx/status/2129715248546422991" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-07 07:06</span> @divagr1925 @latentspacepod @yoheinakajima 是的！那是和他一次早就该进行的全面叙旧的一部分……总有一天也会直接和你聊聊<span class="meta"><a href="/daily/2026/12/07#x-feed">日报 2026-12-07</a> · <a href="https://x.com/swyx/status/2129714101777535458" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-07 07:06</span> RT @divagr1925: 哦，什么情况，我都不知道 @swyx 和 @latentspacepod 做过一期关于这个话题的节目。非常值得一看，@yoheinakajima 对这个想法的历史背景以及整件事的看法都非常犀利
+
+https://t.co/btXO6SiL83<span class="meta"><a href="/daily/2026/12/07#x-feed">日报 2026-12-07</a> · <a href="https://x.com/swyx/status/2129714009553162554" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-07 07:05</span> RT @AgenP_: @swyx 的新文章《为什么需要 AI 系统工程》太精彩了：
+
+https://t.co/5Owf9cTm9o
+
+有意思的是，我本来打算申请在 AIE 伦敦站演讲，主题是将约束理论（TOC）应用于 AI 产品开发，把 AI 产品开发生命周期与 Goldratt 博士的五个聚焦步骤结合起来，同时探讨 TOC 在丰田生产系统、Henry <span class="meta"><a href="/daily/2026/12/07#x-feed">日报 2026-12-07</a> · <a href="https://x.com/swyx/status/2129713968038265149" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-07 07:05</span> RT @adlinzainal: @swyx 在悉尼 @aiDotEngineer 的主题演讲座无虚席！🇦🇺🐨 https://t.co/YU2zwKbHf6<span class="meta"><a href="/daily/2026/12/07#x-feed">日报 2026-12-07</a> · <a href="https://x.com/swyx/status/2129713936761274659" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-07 02:05</span> @tarasshyn https://t.co/7BrqFY41TL<span class="meta"><a href="/daily/2026/12/06#x-feed">日报 2026-12-06</a> · <a href="https://x.com/swyx/status/2129638481341341985" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-06 20:00</span> 澳大利亚麦当劳的 WiFi 果然没让人失望 https://t.co/nxqmnsyTVp<span class="meta"><a href="/daily/2026/12/06#x-feed">日报 2026-12-06</a> · <a href="https://x.com/swyx/status/2129546502762860847" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-06 09:08</span> @eigen_moomin 我们需要一本关于如何正确照料和喂养新加坡人的手册<span class="meta"><a href="/daily/2026/12/06#x-feed">日报 2026-12-06</a> · <a href="https://x.com/swyx/status/2129382442691858710" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-06 04:44</span> @onelucasfaria @GergelyOrosz @lennysan 品味不错<span class="meta"><a href="/daily/2026/12/05#x-feed">日报 2026-12-05</a> · <a href="https://x.com/swyx/status/2129316086323757327" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-05 19:31</span> RT @jordanarchivess: 你敢相信这他妈是一则科技广告吗…… https://t.co/8Gq8R929s8<span class="meta"><a href="/daily/2026/12/05#x-feed">日报 2026-12-05</a> · <a href="https://x.com/swyx/status/2129176914682372312" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-05 17:01</span> RT @latentspacepod: 🆕 Deep Dive: @ArtificialAnlys’s Intelligence Index!
 
 Full episode + show notes: https://t.co/0zaXRbEyJM
 
@@ -44,51 +91,7 @@ Cofounders @_micah_h and @grmcameron are back on the po<span class="meta"><a hre
 @gimletlabs 的 @nserrino 针对一条智能体执行轨迹模拟了 10x 的速度提升。工具调用占等待时间的比例从 18% 升至 67%。
 
 Code Summit 演讲完整版：
-https://t.co/DNwjH7Z0wF https://t.co/Lpy<span class="meta"><a href="/daily/2026/12/04#x-feed">日报 2026-12-04</a> · <a href="https://x.com/swyx/status/2128784330810065118" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-04 16:47</span> 这是对我那份清单最好的回应、补充和批评。我在 @temporalio 的博客文章中谈到了其中很多内容（可以去找来看看），我把它们统称为“工作流”。我倾向于使用“优雅降级”这个术语，但也许这些说法更准确。
-
-https://t.co/ODVG7MPJWs<span class="meta"><a href="/daily/2026/12/04#x-feed">日报 2026-12-04</a> · <a href="https://x.com/swyx/status/2128773172526997784" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-04 14:46</span> 一个是红杉之王，另一个是彭博社记者。不用多说了。
-
-https://t.co/KByOqmn6Eu<span class="meta"><a href="/daily/2026/12/04#x-feed">日报 2026-12-04</a> · <a href="https://x.com/swyx/status/2128742810132369633" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-04 13:51</span> @poteto @mattyp https://t.co/iV39khWbJy<span class="meta"><a href="/daily/2026/12/04#x-feed">日报 2026-12-04</a> · <a href="https://x.com/swyx/status/2128728823843958893" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-04 13:50</span> RT @latentspacepod: [AINews] Bot助推Cognition估值达到$78B，Baseten达到$30B——Bot正当红！
-
-https://t.co/7xZzzCLt8W
-
-- @cognition 的估值在约15个月内从$10.2B → $26B → $48B → $78B。最后两轮融资仅相隔86天。该公司表示，自9月以来，“每<span class="meta"><a href="/daily/2026/12/04#x-feed">日报 2026-12-04</a> · <a href="https://x.com/swyx/status/2128728693719838808" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-04 13:39</span> 转发 @swyx：🆕 深入探讨 Grok Bot 1.0
-
-@poteto 让她的机器人去 Slack 上与同事的机器人沟通，弄清楚需要做什么改动，然后带着一个 PR 回来。
-
-我们邀请 Lauren 和 @mattyp 在 AI Engineer CODE 上展示，当团队中的每个人都有一个机器人时会发生什么。
-
-02:35 为什么智能体以机器人的形式出现
-<span class="meta"><a href="/daily/2026/12/04#x-feed">日报 2026-12-04</a> · <a href="https://x.com/swyx/status/2128725846831796443" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-04 13:34</span> 🆕 深入探讨 Grok Bot 1.0
-
-@poteto 让她的机器人去 Slack 上与同事的机器人沟通，弄清楚需要做什么改动，然后带着一个 PR 回来。
-
-我们邀请 Lauren 和 @mattyp 在 AI Engineer CODE 上展示，当团队中的每个人都有一个机器人时会发生什么。
-
-02:35 为什么智能体正在出现 https://t.co/C<span class="meta"><a href="/daily/2026/12/04#x-feed">日报 2026-12-04</a> · <a href="https://x.com/swyx/status/2128724609763877013" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-04 09:17</span> 不是这样的！我们（主要是 @latentspacepod 的 @ricmac）正在招聘全职记者、制作人和研究人员，报道 1）初创企业、2）企业，以及 3）模型／产品评测。
-
-https://t.co/PmtIXEaQU2
-
-完整计划即将公布，但我们需要有才华的作者！优先考虑 SF，美国境内远程工作也可以 https://t.co/VSVyZLCNeb htt<span class="meta"><a href="/daily/2026/12/04#x-feed">日报 2026-12-04</a> · <a href="https://x.com/swyx/status/2128659841426325550" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-04 00:03</span> @hunvreus @levelsio 哈哈，我都不知道 pietz 现在搞风投了<span class="meta"><a href="/daily/2026/12/03#x-feed">日报 2026-12-03</a> · <a href="https://x.com/swyx/status/2128520441598005557" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-03 22:25</span> 打造更好后端的魔法词汇
-
-• effect-ts
-• 审计日志
-• 本地优先
-• cloudflare
-• 功能开关
-• gemini neon
-• 可观测性
-• 上下文层
-• 事件溯源
-• 身份认证与授权
-• 持久对象
-• 混沌工程
-• 异常检测
-• 个人身份信息/密钥脱敏
-• 模式版本管理
-• 批量数据库查询
-• NSA CNSA Suite 2.0
-•<span class="meta"><a href="/daily/2026/12/03#x-feed">日报 2026-12-03</a> · <a href="https://x.com/swyx/status/2128495811449491895" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-03 21:49</span> @copyconstruct @JeffDean @abhi9u @_rsc 我也赞同！<span class="meta"><a href="/daily/2026/12/03#x-feed">日报 2026-12-03</a> · <a href="https://x.com/swyx/status/2128486690423779371" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-03 20:50</span> @thesephist 这才是更大的奇迹！<span class="meta"><a href="/daily/2026/12/03#x-feed">日报 2026-12-03</a> · <a href="https://x.com/swyx/status/2128472064600457615" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-03 17:43</span> @sarahdingwang 文章很棒，但说实话，我偶尔确实会看到像 @supabase 这样的特例，他们完全反其道而行，从偏远地方招聘被低估的无名之辈。你不禁会想，既然那么多钱都花在“招聘同样的 20 个人”上，是不是可以用《点球成金》的思路走另一条路？<span class="meta"><a href="/daily/2026/12/03#x-feed">日报 2026-12-03</a> · <a href="https://x.com/swyx/status/2128424927195988151" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-03 17:35</span> @Suhail 恭喜！你觉得目前最大的瓶颈是什么？<span class="meta"><a href="/daily/2026/12/03#x-feed">日报 2026-12-03</a> · <a href="https://x.com/swyx/status/2128422745512038700" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-03 15:07</span> 看看主题演讲 https://t.co/Lg7Fh7avuH<span class="meta"><a href="/daily/2026/12/03#x-feed">日报 2026-12-03</a> · <a href="https://x.com/swyx/status/2128385555839045759" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-03 14:35</span> 隆重介绍：微软未来的 CEO https://t.co/sjH3tDyR5d<span class="meta"><a href="/daily/2026/12/03#x-feed">日报 2026-12-03</a> · <a href="https://x.com/swyx/status/2128377580181233756" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-03 13:25</span> @JeffDean @DiscoLoopAI @radicalvcfund @khoslaventures @lightspeedvp @kleinerperkins 恭喜！！！<span class="meta"><a href="/daily/2026/12/03#x-feed">日报 2026-12-03</a> · <a href="https://x.com/swyx/status/2128359874950279337" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-03 13:25</span> RT @JeffDean: I&#x27;m delighted to announce that @DiscoLoopAI has raised our seed round of $1.2B to help us towards our mission of accelerating science and engineering. The round was l<span class="meta"><a href="/daily/2026/12/03#x-feed">日报 2026-12-03</a> · <a href="https://x.com/swyx/status/2128359847980843013" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-02 21:56</span> 我们又一次造出了热门电视剧《别造折磨枢纽》里的折磨枢纽 https://t.co/BXcNxvm8TQ https://t.co/JgZCIiZHN1<span class="meta"><a href="/daily/2026/12/02#x-feed">日报 2026-12-02</a> · <a href="https://x.com/swyx/status/2128126172194373954" rel="noopener noreferrer" target="_blank">原帖</a></span></li></ul></section>
+https://t.co/DNwjH7Z0wF https://t.co/Lpy<span class="meta"><a href="/daily/2026/12/04#x-feed">日报 2026-12-04</a> · <a href="https://x.com/swyx/status/2128784330810065118" rel="noopener noreferrer" target="_blank">原帖</a></span></li></ul></section>
   </div></main>
   <footer class="footer"><div class="footer-inner">
     <p>新闻按北京时间工作日窗口归属。2026-11-18 起新日报为当日 05:30 至次日 05:30（05:30 整点属新的一天）；2026-11-17 及更早的已发布日报仍是当时写入的 04:00 窗口，链接不改。行情观察日和快照抓取时间分开标注，不表示全部数据截至 05:30。原始抓取数据与个人项目细节不在本站点发布。</p>
