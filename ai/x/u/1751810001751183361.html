@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cognition · AI 情报 · 信息情报站</title>
+  <meta name="description" content="AI 情报 · 模型、产品、编程 Agent 与产业动态">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" type="image/svg+xml" href="/favicon-ai-dark.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-ai-dark.png">
+  <script>try{var d=document.documentElement,t=localStorage.getItem("pn-theme")||"dark",l=localStorage.getItem("pn-lang"),c=localStorage.getItem("pn-cloud"),u=localStorage.getItem("pn-updown"),w=localStorage.getItem("pn-wide");if(t==="auto"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";d.setAttribute("data-theme-pref","auto")}d.setAttribute("data-theme",t==="light"?"light":"dark");var th=t==="light"?"light":"dark",ic=document.querySelector('link[rel="icon"]'),ap=document.querySelector('link[rel="apple-touch-icon"]');if(ic)ic.href="/favicon-ai-"+th+".svg";if(ap)ap.href="/apple-touch-ai-"+th+".png";d.setAttribute("data-updown",u==="us"?"us":"cn");d.setAttribute("data-lang-mode",l==="orig"?"orig":"zh");d.setAttribute("data-cloud-mode",c==="sorted"?"sorted":"organic");if(w!=="0"&&window.matchMedia&&matchMedia("(min-width:1440px)").matches)d.setAttribute("data-wide","1")}catch(e){}</script>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body data-section="xwall" data-domain="ai" data-domain-name="AI 情报">
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="信息情报站"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="var(--accent)" d="M 8.000,0.000 H 24.000 A 8.000,8.000 0 0 1 32.000,8.000 V 24.000 A 8.000,8.000 0 0 1 24.000,32.000 H 8.000 A 8.000,8.000 0 0 1 0.000,24.000 V 8.000 A 8.000,8.000 0 0 1 8.000,0.000 Z"/><path fill="var(--accent-ink)" d="M 8.000,5.000 H 24.000 A 3.000,3.000 0 0 1 27.000,8.000 V 10.000 H 12.000 A 2.000,2.000 0 0 0 10.000,12.000 V 20.000 A 2.000,2.000 0 0 0 12.000,22.000 H 27.000 V 24.000 A 3.000,3.000 0 0 1 24.000,27.000 H 8.000 A 3.000,3.000 0 0 1 5.000,24.000 V 8.000 A 3.000,3.000 0 0 1 8.000,5.000 Z"/><circle fill="var(--accent-ink)" cx="20.25" cy="16" r="4.15"/></svg></span></a>
+      <nav class="domain-switch" aria-label="切换情报领域"><a href="/ai" class="is-active" aria-current="true" data-domain="ai">AI 情报</a><a href="/macro" data-domain="macro">全球宏观</a><a href="/security" data-domain="security">网络安全</a></nav>
+      <nav class="nav" aria-label="主导航"><a href="/ai"><span class="l-zh" data-l="zh">首页</span><span class="l-orig" data-l="orig" lang="en">Home</span></a><a href="/ai/changes">变化追踪</a><div class="nav-group" data-nav-group><button type="button" class="nav-group-btn" aria-expanded="false" aria-haspopup="true" aria-controls="navm-products">产品地图<span class="nav-caret" aria-hidden="true">▾</span></button><div class="nav-menu" id="navm-products"><a href="/ai/catalog/products" class="nav-menu-item">产品地图总览</a><a href="/ai/catalog/gateways" class="nav-menu-item">聚合与网关</a><a href="/ai/catalog/coding" class="nav-menu-item">编程与 Agent</a></div></div><a href="/ai/catalog/rankings">排行榜</a><div class="nav-group" data-nav-group><button type="button" class="nav-group-btn" aria-expanded="false" aria-haspopup="true" aria-controls="navm-topics">专题<span class="nav-caret" aria-hidden="true">▾</span></button><div class="nav-menu" id="navm-topics"><a href="/ai/catalog/topics" class="nav-menu-item">独立专题总览</a><a href="/ai/catalog/marketplace" class="nav-menu-item">工具技能专题</a><a href="/ai/catalog/learning" class="nav-menu-item">学习资源专题</a><a href="/ai/talks" class="nav-menu-item">访谈与讲座</a></div></div><div class="nav-group is-active" data-nav-group><button type="button" class="nav-group-btn is-active" aria-expanded="false" aria-haspopup="true" aria-controls="navm-catalog">资料库<span class="nav-caret" aria-hidden="true">▾</span></button><div class="nav-menu" id="navm-catalog"><a href="/ai/catalog/keywords" class="nav-menu-item">关键词</a><a href="/ai/catalog/knowledge" class="nav-menu-item">知识库分类</a><div class="nav-menu-label" role="presentation">查找与来源</div><a href="/ai/archive" class="nav-menu-item">归档</a><a href="/ai/sources" class="nav-menu-item">信息源</a><a href="/ai/x" class="nav-menu-item is-active" aria-current="page">X 博主墙</a></div></div></nav>
+      <div class="hdr-tools"><button type="button" class="search-btn" data-search-open aria-label="搜索全站（⌘K / Ctrl+K）"><span aria-hidden="true">⌕</span><span class="sb-label">搜索</span><kbd>⌘K</kbd></button>
+      <button type="button" class="icon-btn lang-btn" data-lang-toggle aria-label="当前：中文，点击切换为原文" title="当前：中文（点击切换为原文）"><span class="li-zh"><svg viewBox="0 0 30 30" aria-hidden="true"><defs><clipPath id="fc"><circle cx="15" cy="15" r="15"/></clipPath></defs><g clip-path="url(#fc)"><rect width="45" height="30" x="-4" fill="#de2910"/><polygon fill="#ffde00" points="8,4.2 9.4,8.6 14,8.6 10.3,11.3 11.7,15.7 8,13 4.3,15.7 5.7,11.3 2,8.6 6.6,8.6"/><g fill="#ffde00"><circle cx="16" cy="4.5" r="1.1"/><circle cx="18.6" cy="7.6" r="1.1"/><circle cx="18.6" cy="11.6" r="1.1"/><circle cx="16" cy="14.6" r="1.1"/></g></g></svg></span><span class="li-orig"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span></button><button type="button" class="icon-btn gear-btn" data-settings-open aria-label="设置：主题、显示宽度、涨跌颜色、默认语言" title="设置"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
+    </div>
+    
+  </header>
+  <main class="main"><div class="wrap">
+<nav class="crumbs" aria-label="面包屑"><a href="/ai">AI 情报</a><span aria-hidden="true">›</span><span>资料库</span><span aria-hidden="true">›</span><a href="/ai/x">X 博主墙</a><span aria-hidden="true">›</span><span aria-current="page">Cognition</span></nav>
+<header class="page-hero"><div><p class="kicker"><a href="/ai/x">X 博主墙</a></p><h1><span class="xwall-avatar"><img src="https://pbs.twimg.com/profile_images/1765909640364068865/MvH-m0gd_normal.jpg" alt="" onerror="this.remove()"><span class="xwall-fallback" aria-hidden="true">C</span></span> Cognition</h1><p class="lede"><a href="https://x.com/cognition" rel="noopener noreferrer" target="_blank">@cognition</a> · 机构 · AI</p><p><span class="tag">资料依据：公开简介</span> 简介自述做 Devin，称自己是应用 AI 实验室，做端到端软件代理。</p><p class="meta">核对于 2026-11-29。资料依据：公开简介，不是独立职业认证。</p></div></header><section class="section"><div class="section-head"><h2>已收录的帖子</h2><span class="meta">22 条</span></div><ul class="plain-list post-list"><li><span class="meta">2026-12-08 00:49</span> 了解更多我们如何构建 Red Teaming：
+
+https://t.co/cMFAlvvOpI<span class="meta"><a href="/ai/daily/2026/12/07#x-feed">日报 2026-12-07</a> · <a href="https://x.com/cognition/status/2129981640026042784" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-08 00:49</span> Devin Red Teaming 即日起向 Devin 客户开放。到 1 月为止，我们将提供 $100M+ 的额度，让每家机构都能在对手之前对自身攻击面进行全面的红队评估。
+
+立即在 https://t.co/uyl2VDyweV 试用 https://t.co/LF5l1J3aGR<span class="meta"><a href="/ai/daily/2026/12/07#x-feed">日报 2026-12-07</a> · <a href="https://x.com/cognition/status/2129981637647642774" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-08 00:49</span> 过去几周，Pylon、Parallel 和 Gumloop 的工程团队一直在测试 Red Teaming。
+
+在 Pylon，Devin Red Teaming 报告了 0 个误报，同时发现了隐蔽且真实存在的漏洞。https://t.co/xgNfCXaVgv<span class="meta"><a href="/ai/daily/2026/12/07#x-feed">日报 2026-12-07</a> · <a href="https://x.com/cognition/status/2129981633893970014" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-08 00:49</span> Devin Red Teaming 的工作方式如下：
+
+1. 授权目标。登记你拥有的系统。验证完成后，每次扫描都只会访问这些主机。
+2. 绘制攻击面。Devin 枚举子域名、端口和服务，将每台主机映射到其背后的代码仓库。
+3. 在以下链接中查找 https://t.co/4gQUT6j2RD<span class="meta"><a href="/ai/daily/2026/12/07#x-feed">日报 2026-12-07</a> · <a href="https://x.com/cognition/status/2129981630974480859" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-08 00:49</span> 推出 Devin Red Teaming：一个智能体集群，可模拟对你正在运行的应用发起攻击，验证每个漏洞，并提交 PR 加以修复。
+
+现已在 Devin Security 中上线，为防御者提供价值超过 $100M 的免费扫描。
+
+这样，你就可以只在自己想上新闻的时候上新闻。 https://t.co/bjQHU2Vgij<span class="meta"><a href="/ai/daily/2026/12/07#x-feed">日报 2026-12-07</a> · <a href="https://x.com/cognition/status/2129981625538576856" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-05 05:28</span> 了解详情并开始使用 Security Bot，现已在 Devin Security 上线：
+
+https://t.co/CM8sbAh1CC<span class="meta"><a href="/ai/daily/2026/12/04#x-feed">日报 2026-12-04</a> · <a href="https://x.com/cognition/status/2128964651811487771" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-05 05:28</span> 安全团队正被大量未解决的安全问题淹没。今天，我们推出 Security Bot，帮助团队终于清理积压的问题。
+
+‣ 制定修复计划，将相关问题归类，并根据严重程度和复杂性确定优先级。
+‣ 机器人会在 Slack 中通知代码负责人，并且 https://t.co/lzmrfGnqOb<span class="meta"><a href="/ai/daily/2026/12/04#x-feed">日报 2026-12-04</a> · <a href="https://x.com/cognition/status/2128964649962156146" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-05 00:50</span> RT @devindevelopers: Build your XBOX game faster with Devin.
+
+Today we&#x27;re publishing a new XBOX Development Plugin to give every developer a teammate that already knows the XBOX to<span class="meta"><a href="/ai/daily/2026/12/04#x-feed">日报 2026-12-04</a> · <a href="https://x.com/cognition/status/2128894600328679866" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-04 07:50</span> 我们发布了一项 Devin Security Threat，帮助你根据美国国家安全局的最新建议，迈出转向后量子密码学的第一步。
+
+前往这里，在 Devin Security 上扫描你的代码：https://t.co/eqbFhAoLFR<span class="meta"><a href="/ai/daily/2026/12/04#x-feed">日报 2026-12-04</a> · <a href="https://x.com/cognition/status/2128637932521329075" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-04 07:40</span> 我们文章的链接：
+
+https://t.co/hDLuIw0z7W<span class="meta"><a href="/ai/daily/2026/12/04#x-feed">日报 2026-12-04</a> · <a href="https://x.com/cognition/status/2128635496331198716" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-04 07:40</span> 本周披露的问题影响了一些广泛使用的密码算法。
+
+我们的首席安全官 @alexstamos 解释了哪些算法受到影响、哪些仍然安全，以及 Cognition 正如何转向后量子密码学。https://t.co/fBkIvoPMgi<span class="meta"><a href="/ai/daily/2026/12/04#x-feed">日报 2026-12-04</a> · <a href="https://x.com/cognition/status/2128635493868814523" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-04 04:25</span> 转发 @walden_yan：在如今对 AI 的种种担忧中，我想分享一个更积极的未来愿景。
+
+https://t.co/4HFqZ8uRMi https://t.co/BOX3AcfuJq<span class="meta"><a href="/ai/daily/2026/12/03#x-feed">日报 2026-12-03</a> · <a href="https://x.com/cognition/status/2128586467870134596" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-04 02:21</span> 了解更多：
+
+https://t.co/r3AOCkC8rB<span class="meta"><a href="/ai/daily/2026/12/03#x-feed">日报 2026-12-03</a> · <a href="https://x.com/cognition/status/2128555238701531439" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-04 02:21</span> Cognition 以 $78 billion 的估值筹集了超过 $3 billion，由 Founders Fund、General Catalyst、Lightspeed、Khosla Ventures 和 Avenir 领投。
+
+自 9 月以来，每日合并的 Devin PR 数量增长了 95%，我们的年化收入从 $900M 增长至超过 $1.4B。ht<span class="meta"><a href="/ai/daily/2026/12/03#x-feed">日报 2026-12-03</a> · <a href="https://x.com/cognition/status/2128555235354292489" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-03 08:02</span> 推出 AWS Transform 中的 Devin。
+
+AWS Transform 可对遗留代码进行现代化改造。Devin 负责让代码在 AWS 生产环境中运行，工程师则审核变更并决定哪些内容上线。
+
+了解更多：
+https://t.co/9uMzvXNOkw https://t.co/ZrgNA2aWBr<span class="meta"><a href="/ai/daily/2026/12/03#x-feed">日报 2026-12-03</a> · <a href="https://x.com/cognition/status/2128278587392262504" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-03 02:53</span> 转发 @walden_yan：非常高兴今天能和 @Benioff 一起参加 @Salesforce 的财报电话会议，聊聊工程团队如何在 @Slack 中使用 Devin Bots……<span class="meta"><a href="/ai/daily/2026/12/02#x-feed">日报 2026-12-02</a> · <a href="https://x.com/cognition/status/2128200940117282858" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-03 01:29</span> 了解我们如何构建它，从 PCIe 总线到浏览器：
+
+https://t.co/2FWRTllqOL<span class="meta"><a href="/ai/daily/2026/12/02#x-feed">日报 2026-12-02</a> · <a href="https://x.com/cognition/status/2128179690766524860" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-03 01:29</span> 我们还推出了 Devin for Indie Devs，这是一项支持使用 Devin 的游戏开发者的新计划。
+
+独立开发者符合条件即可获得超过 $9,000 的 Devin 额度，正在扩张的工作室最高可获得 $65k 的额度。了解更多并申请：
+
+https://t.co/LDqQgDfP3p<span class="meta"><a href="/ai/daily/2026/12/02#x-feed">日报 2026-12-02</a> · <a href="https://x.com/cognition/status/2128179689420169619" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-03 01:29</span> 每台 GPU 虚拟机都独享一块真正的 NVIDIA T4，而不是使用模拟显卡或与他人共享显卡。
+
+显卡一经分配就被视为未清理，只有在验证虚拟机将其数据清零并回读验证后，才会被标记为可用。https://t.co/2z3YzLMt6g<span class="meta"><a href="/ai/daily/2026/12/02#x-feed">日报 2026-12-02</a> · <a href="https://x.com/cognition/status/2128179687486857563" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-03 01:29</span> 此前，Devin 可以编译你的游戏，但无法真正试玩。在 CPU 上，游戏运行速度约为 1 FPS，太慢，无法有效调试。
+
+现在，每个会话都有自己的 NVIDIA T4，同一个 Minecraft 模组能以 60 FPS 运行。https://t.co/SK6vcaIZ0k<span class="meta"><a href="/ai/daily/2026/12/02#x-feed">日报 2026-12-02</a> · <a href="https://x.com/cognition/status/2128179684680651134" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-03 01:29</span> Devin 刚刚有了 GPU 🎮🕹️
+
+随时随地使用 Unity、Unreal Engine、Godot 等引擎开发、试玩测试和发布游戏。
+
+我们还为使用 Devin 开发游戏的独立开发者提供超过 $9000 的额度！https://t.co/EUWmkayi4c<span class="meta"><a href="/ai/daily/2026/12/02#x-feed">日报 2026-12-02</a> · <a href="https://x.com/cognition/status/2128179682491486613" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-30 06:27</span> RT @devindevelopers: 在参加 re:Invent 吗？
+
+有两个地方可以找到我们：The Venetian Expo 的 #1668 展位有 Devin 现场演示；周一下午 4pm 在 Wynn，我们将举办一场关于大规模运行智能体工作团队的分享会。
+
+预约会面，或过来打个招呼。
+https://t.co/sqiRW7Lflh https:<span class="meta"><a href="/ai/daily/2026/11/30#x-feed">日报 2026-11-30</a> · <a href="https://x.com/cognition/status/2127167483400561114" rel="noopener noreferrer" target="_blank">原帖</a></span></li></ul></section>
+  </div></main>
+  <footer class="footer"><div class="footer-inner">
+    <p>新闻按北京时间工作日窗口归属。2026-11-18 起新日报为当日 05:30 至次日 05:30（05:30 整点属新的一天）；2026-11-17 及更早的已发布日报仍是当时写入的 04:00 窗口，链接不改。行情观察日和快照抓取时间分开标注，不表示全部数据截至 05:30。原始抓取数据与个人项目细节不在本站点发布。</p>
+  </div></footer>
+  <button type="button" class="back-top" data-back-top aria-label="回到顶部">↑</button>
+  <dialog class="settings-dlg" data-settings-dialog aria-label="设置">
+    <form method="dialog" class="st-form">
+      <div class="st-head"><h2>设置</h2><button type="submit" class="icon-btn" aria-label="关闭">✕</button></div>
+      <fieldset><legend>主题</legend><div class="seg" role="radiogroup">
+        <label><input type="radio" name="pn-theme" value="dark"><span>深色</span></label><label><input type="radio" name="pn-theme" value="light"><span>浅色</span></label><label><input type="radio" name="pn-theme" value="auto"><span>跟随系统</span></label></div></fieldset>
+      <fieldset><legend>显示宽度</legend><div class="seg" role="radiogroup">
+        <label><input type="radio" name="pn-wide" value="0"><span>标准</span></label><label><input type="radio" name="pn-wide" value="1"><span>宽屏</span></label><label><input type="radio" name="pn-wide" value="auto"><span>自动</span></label></div>
+        <p class="meta">自动在视口不小于 1440px 时使用宽屏。小于该宽度时仍是标准版式，选择会保留。</p></fieldset>
+      <fieldset><legend>涨跌颜色</legend><div class="seg" role="radiogroup">
+        <label><input type="radio" name="pn-updown" value="cn"><span><b class="st-up">红涨</b><b class="st-down">绿跌</b></span></label><label><input type="radio" name="pn-updown" value="us"><span><b class="st-down">绿涨</b><b class="st-up">红跌</b></span></label></div></fieldset>
+      <fieldset><legend>默认语言（抓取的新闻与资料）</legend><div class="seg" role="radiogroup">
+        <label><input type="radio" name="pn-lang" value="zh"><span>中文</span></label><label><input type="radio" name="pn-lang" value="orig"><span>原文</span></label></div>
+        <p class="meta">页头的国旗 / 地球图标可随时临时切换。设置只保存在本机浏览器（localStorage）。</p></fieldset>
+    </form>
+  </dialog>
+  <dialog class="search-dlg" data-search-dialog data-index="/search-index.json" aria-label="全站搜索">
+    <div class="sd-head"><input type="search" placeholder="搜索页面、指标、标的、国家、议题、关键词、事件…" aria-label="搜索关键词" autocomplete="off" enterkeyhint="go"><button type="button" class="icon-btn" data-search-close aria-label="关闭">✕</button></div>
+    <div class="sd-scope" role="group" aria-label="搜索范围"><button type="button" data-scope="all" aria-pressed="true">全部</button><button type="button" data-scope="ai" aria-pressed="false">AI 情报</button><button type="button" data-scope="macro" aria-pressed="false">全球宏观</button><button type="button" data-scope="security" aria-pressed="false">网络安全</button></div>
+    <div class="sd-results" data-search-results></div>
+  </dialog>
+  <script src="/app.js" defer></script>
+</body>
+</html>

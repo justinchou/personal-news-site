@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NVIDIA · AI 情报 · 信息情报站</title>
+  <meta name="description" content="AI 情报 · 模型、产品、编程 Agent 与产业动态">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" type="image/svg+xml" href="/favicon-ai-dark.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-ai-dark.png">
+  <script>try{var d=document.documentElement,t=localStorage.getItem("pn-theme")||"dark",l=localStorage.getItem("pn-lang"),c=localStorage.getItem("pn-cloud"),u=localStorage.getItem("pn-updown"),w=localStorage.getItem("pn-wide");if(t==="auto"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";d.setAttribute("data-theme-pref","auto")}d.setAttribute("data-theme",t==="light"?"light":"dark");var th=t==="light"?"light":"dark",ic=document.querySelector('link[rel="icon"]'),ap=document.querySelector('link[rel="apple-touch-icon"]');if(ic)ic.href="/favicon-ai-"+th+".svg";if(ap)ap.href="/apple-touch-ai-"+th+".png";d.setAttribute("data-updown",u==="us"?"us":"cn");d.setAttribute("data-lang-mode",l==="orig"?"orig":"zh");d.setAttribute("data-cloud-mode",c==="sorted"?"sorted":"organic");if(w!=="0"&&window.matchMedia&&matchMedia("(min-width:1440px)").matches)d.setAttribute("data-wide","1")}catch(e){}</script>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body data-section="xwall" data-domain="ai" data-domain-name="AI 情报">
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="信息情报站"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="var(--accent)" d="M 8.000,0.000 H 24.000 A 8.000,8.000 0 0 1 32.000,8.000 V 24.000 A 8.000,8.000 0 0 1 24.000,32.000 H 8.000 A 8.000,8.000 0 0 1 0.000,24.000 V 8.000 A 8.000,8.000 0 0 1 8.000,0.000 Z"/><path fill="var(--accent-ink)" d="M 8.000,5.000 H 24.000 A 3.000,3.000 0 0 1 27.000,8.000 V 10.000 H 12.000 A 2.000,2.000 0 0 0 10.000,12.000 V 20.000 A 2.000,2.000 0 0 0 12.000,22.000 H 27.000 V 24.000 A 3.000,3.000 0 0 1 24.000,27.000 H 8.000 A 3.000,3.000 0 0 1 5.000,24.000 V 8.000 A 3.000,3.000 0 0 1 8.000,5.000 Z"/><circle fill="var(--accent-ink)" cx="20.25" cy="16" r="4.15"/></svg></span></a>
+      <nav class="domain-switch" aria-label="切换情报领域"><a href="/ai" class="is-active" aria-current="true" data-domain="ai">AI 情报</a><a href="/macro" data-domain="macro">全球宏观</a><a href="/security" data-domain="security">网络安全</a></nav>
+      <nav class="nav" aria-label="主导航"><a href="/ai"><span class="l-zh" data-l="zh">首页</span><span class="l-orig" data-l="orig" lang="en">Home</span></a><a href="/ai/changes">变化追踪</a><div class="nav-group" data-nav-group><button type="button" class="nav-group-btn" aria-expanded="false" aria-haspopup="true" aria-controls="navm-products">产品地图<span class="nav-caret" aria-hidden="true">▾</span></button><div class="nav-menu" id="navm-products"><a href="/ai/catalog/products" class="nav-menu-item">产品地图总览</a><a href="/ai/catalog/gateways" class="nav-menu-item">聚合与网关</a><a href="/ai/catalog/coding" class="nav-menu-item">编程与 Agent</a></div></div><a href="/ai/catalog/rankings">排行榜</a><div class="nav-group" data-nav-group><button type="button" class="nav-group-btn" aria-expanded="false" aria-haspopup="true" aria-controls="navm-topics">专题<span class="nav-caret" aria-hidden="true">▾</span></button><div class="nav-menu" id="navm-topics"><a href="/ai/catalog/topics" class="nav-menu-item">独立专题总览</a><a href="/ai/catalog/marketplace" class="nav-menu-item">工具技能专题</a><a href="/ai/catalog/learning" class="nav-menu-item">学习资源专题</a><a href="/ai/talks" class="nav-menu-item">访谈与讲座</a></div></div><div class="nav-group is-active" data-nav-group><button type="button" class="nav-group-btn is-active" aria-expanded="false" aria-haspopup="true" aria-controls="navm-catalog">资料库<span class="nav-caret" aria-hidden="true">▾</span></button><div class="nav-menu" id="navm-catalog"><a href="/ai/catalog/keywords" class="nav-menu-item">关键词</a><a href="/ai/catalog/knowledge" class="nav-menu-item">知识库分类</a><div class="nav-menu-label" role="presentation">查找与来源</div><a href="/ai/archive" class="nav-menu-item">归档</a><a href="/ai/sources" class="nav-menu-item">信息源</a><a href="/ai/x" class="nav-menu-item is-active" aria-current="page">X 博主墙</a></div></div></nav>
+      <div class="hdr-tools"><button type="button" class="search-btn" data-search-open aria-label="搜索全站（⌘K / Ctrl+K）"><span aria-hidden="true">⌕</span><span class="sb-label">搜索</span><kbd>⌘K</kbd></button>
+      <button type="button" class="icon-btn lang-btn" data-lang-toggle aria-label="当前：中文，点击切换为原文" title="当前：中文（点击切换为原文）"><span class="li-zh"><svg viewBox="0 0 30 30" aria-hidden="true"><defs><clipPath id="fc"><circle cx="15" cy="15" r="15"/></clipPath></defs><g clip-path="url(#fc)"><rect width="45" height="30" x="-4" fill="#de2910"/><polygon fill="#ffde00" points="8,4.2 9.4,8.6 14,8.6 10.3,11.3 11.7,15.7 8,13 4.3,15.7 5.7,11.3 2,8.6 6.6,8.6"/><g fill="#ffde00"><circle cx="16" cy="4.5" r="1.1"/><circle cx="18.6" cy="7.6" r="1.1"/><circle cx="18.6" cy="11.6" r="1.1"/><circle cx="16" cy="14.6" r="1.1"/></g></g></svg></span><span class="li-orig"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span></button><button type="button" class="icon-btn gear-btn" data-settings-open aria-label="设置：主题、显示宽度、涨跌颜色、默认语言" title="设置"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
+    </div>
+    
+  </header>
+  <main class="main"><div class="wrap">
+<nav class="crumbs" aria-label="面包屑"><a href="/ai">AI 情报</a><span aria-hidden="true">›</span><span>资料库</span><span aria-hidden="true">›</span><a href="/ai/x">X 博主墙</a><span aria-hidden="true">›</span><span aria-current="page">NVIDIA</span></nav>
+<header class="page-hero"><div><p class="kicker"><a href="/ai/x">X 博主墙</a></p><h1><span class="xwall-avatar"><img src="https://pbs.twimg.com/profile_images/1828904711124078593/SRvCZSfQ_normal.jpg" alt="" onerror="this.remove()"><span class="xwall-fallback" aria-hidden="true">N</span></span> NVIDIA</h1><p class="lede"><a href="https://x.com/nvidia" rel="noopener noreferrer" target="_blank">@nvidia</a> · 机构 · AI</p><p><span class="tag">资料依据：公开简介</span> NVIDIA 公司官方账号：公布公司新闻与产品信息，并提供客户支持入口。</p><p class="meta">核对于 2026-11-21。资料依据：公开简介，不是独立职业认证。</p></div></header><section class="section"><div class="section-head"><h2>已收录的帖子</h2><span class="meta">50 条</span></div><ul class="plain-list post-list"><li><span class="meta">2026-12-08 01:21</span> 向 🤗 背后的人提 22 个问题。
+
+我们采访了 @huggingface 联合创始人兼首席执行官 @ClementDelangue，聊了聊 AI、开放模型以及工作之外的生活。https://t.co/c6hzPI656i<span class="meta"><a href="/ai/daily/2026/12/07#x-feed">日报 2026-12-07</a> · <a href="https://x.com/nvidia/status/2129989597614510302" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-06 00:05</span> 我们给自己一小时，逛逛华盛顿特区的 NVIDIA GTC。
+
+来看看这一趟怎么样。🤖☕ https://t.co/opkGFx0Hg5<span class="meta"><a href="/ai/daily/2026/12/05#x-feed">日报 2026-12-05</a> · <a href="https://x.com/nvidia/status/2129245725938643287" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-05 05:31</span> 将 #NVIDIAGTC 带到华盛顿特区，意味着让构建新技术的人与决定这些技术如何惠及我们社区的人聚在一起。
+
+本周，开发者、研究人员、行业领袖和政策制定者交流了如何帮助医生更早提供医疗服务、加强美国制造业，以及建设与电网协同运行的数据中心。
+
+从台上的对话到动手演示，有很多值得观看、学习和令人兴奋的内容。期间还能见到几个机器人。🤖
+
+感谢所有带着自己的想法<span class="meta"><a href="/ai/daily/2026/12/05#x-feed">日报 2026-12-05</a> · <a href="https://x.com/nvidia/status/2128965500948607471" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-05 03:09</span> 无线网络正在为物理世界中的 AI 开辟新的可能性。
+
+这可能意味着在体育场找停车位花费的时间更少、与机器人的对话更快，以及机器能够更灵活地穿行于工厂之中。
+
+了解 NVIDIA 及我们的合作伙伴如何将 https://t.co/FWCwHt3A6A<span class="meta"><a href="/ai/daily/2026/12/04#x-feed">日报 2026-12-04</a> · <a href="https://x.com/nvidia/status/2128929750450098670" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-04 03:02</span> @ENERGY @ia_buck 阅读更多：https://t.co/dSICFd66Dp<span class="meta"><a href="/ai/daily/2026/12/03#x-feed">日报 2026-12-03</a> · <a href="https://x.com/nvidia/status/2128565531892498940" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-03 07:36</span> 在一天内模拟十亿种电网场景，可以帮助我们为美国不断增长的电力需求做好规划。
+
+@ENERGY 负责科学事务的副部长 Darío Gil 和 NVIDIA 的 @ia_buck 讨论了这将带来哪些可能性，以及一个旨在将核反应堆设计和许可流程提速 10 倍的项目。<span class="meta"><a href="/ai/daily/2026/12/03#x-feed">日报 2026-12-03</a> · <a href="https://x.com/nvidia/status/2128272228483568008" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-03 03:27</span> 正与 @AmkorTechnology、@Cadence、@Corning、@MicronTech、@ROKAutomation、@Siemens、SLB、@Synopsys、Wistron 等共同构建支持这一工作的工具和制造能力。🙌<span class="meta"><a href="/ai/daily/2026/12/02#x-feed">日报 2026-12-02</a> · <a href="https://x.com/nvidia/status/2128209556132253840" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-03 03:27</span> 美国的工业扩张正在加速。🏭
+
+NVIDIA 及其合作伙伴正将智能体、仿真和加速计算引入美国制造业，从由 Nemotron 驱动的编程工具，到使用 Omniverse 库和 Cosmos 生成的 https://t.co/DWxvErVRLv<span class="meta"><a href="/ai/daily/2026/12/02#x-feed">日报 2026-12-02</a> · <a href="https://x.com/nvidia/status/2128209554270003221" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-03 03:12</span> 未来藏在细节之中。
+
+来认识一下 Carlos，他是我们华盛顿特区 #NVIDIAGTC T 恤背后的艺术家。
+
+Carlos 从这座城市的标志性地标和日常建筑中汲取灵感，以我们如今熟悉的城市为基础，生动呈现了华盛顿特区充满活力的未来愿景，并 https://t.co/bxEGXpk3z5<span class="meta"><a href="/ai/daily/2026/12/02#x-feed">日报 2026-12-02</a> · <a href="https://x.com/nvidia/status/2128205631903629757" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-03 00:31</span> “你们介意我加入一小会儿吗？”——@JensenHuang 于华盛顿特区的GTC https://t.co/IE9V0EFswV<span class="meta"><a href="/ai/daily/2026/12/02#x-feed">日报 2026-12-02</a> · <a href="https://x.com/nvidia/status/2128165230303945006" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-03 00:21</span> NVIDIA展台上的一张熟悉面孔👋 https://t.co/NAwGxmMEG5<span class="meta"><a href="/ai/daily/2026/12/02#x-feed">日报 2026-12-02</a> · <a href="https://x.com/nvidia/status/2128162728980173149" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-02 23:05</span> 在华盛顿特区举行的 NVIDIA GTC 上，我们的 Spotlight Sessions 探讨了 AI 和加速计算如何改变我们的工作、构建和探索方式。
+
+🚀 Ian Buck 谈如何拓展计算的可能性，造福地球和太空中的研究人员与企业。
+
+🔒 Justin Boitano 谈如何安全地运用 AI 智能体，同时让人类保持掌控。
+
+🛠️ Kari Briski <span class="meta"><a href="/ai/daily/2026/12/02#x-feed">日报 2026-12-02</a> · <a href="https://x.com/nvidia/status/2128143575317696971" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-02 06:58</span> 给机器人一个目的地。NVIDIA Alpamayo 2 Edge 可以帮助它推理周围环境、规划路线绕过障碍物，并找到前进的道路。
+
+@RevLebaredian 在 #NVIDIAGTC DC：https://t.co/z29NIsKeDW<span class="meta"><a href="/ai/daily/2026/12/02#x-feed">日报 2026-12-02</a> · <a href="https://x.com/nvidia/status/2127900249926541685" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-02 06:56</span> NVIDIA 和我们的合作伙伴正在将对美国的 500 十亿美元投资转化为美国的就业岗位。https://t.co/suXiw45OSm<span class="meta"><a href="/ai/daily/2026/12/02#x-feed">日报 2026-12-02</a> · <a href="https://x.com/nvidia/status/2127899647691645096" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-02 06:42</span> 你的数据，你的工具，你的使用场景。
+
+在 Spotlight Sessions 之间，NVIDIA 的 Kris Murphy 分享了为什么开放模型能让开发者自由构建契合自身需求的智能体。https://t.co/frZdHP3Jvg<span class="meta"><a href="/ai/daily/2026/12/02#x-feed">日报 2026-12-02</a> · <a href="https://x.com/nvidia/status/2127896253975441520" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-02 06:08</span> NVIDIA BioNeMo RFD4-Proteina 展现出帮助设计用于预防 HIV 和治疗癌症的蛋白质的潜力。
+
+#NVIDIAGTC https://t.co/sM0My8fnIR<span class="meta"><a href="/ai/daily/2026/12/02#x-feed">日报 2026-12-02</a> · <a href="https://x.com/nvidia/status/2127887601965339018" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-02 06:03</span> 推出 NVIDIA Nemotron 4，支持持续运行数天的编程智能体，不久后将支持持续数周运行。
+
+@karibriski 在华盛顿特区举行的 #NVIDIAGTC 上： https://t.co/9zfmTC0ls1<span class="meta"><a href="/ai/daily/2026/12/02#x-feed">日报 2026-12-02</a> · <a href="https://x.com/nvidia/status/2127886337613427117" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-02 05:43</span> 编码智能体是企业应用 AI 智能体的最常见方式之一。
+
+NVIDIA 的 Chris White 在 #NVIDIAGTC 上详细介绍了智能体的组成，以及安全问题在哪些环节发挥作用：https://t.co/nkKuvNmUUv<span class="meta"><a href="/ai/daily/2026/12/02#x-feed">日报 2026-12-02</a> · <a href="https://x.com/nvidia/status/2127881301252522399" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-02 05:34</span> NVIDIA 和 @AnthropicAI 正在帮助企业应用 AI 智能体，同时保持对自身数据和访问权限的控制。
+
+我们很高兴与 Anthropic 合作开展这项工作。#NVIDIAGTC https://t.co/MrHO500V90<span class="meta"><a href="/ai/daily/2026/12/02#x-feed">日报 2026-12-02</a> · <a href="https://x.com/nvidia/status/2127879041856233900" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-02 05:15</span> 在华盛顿特区的 #NVIDIAGTC 大会上，Justin Boitano 介绍了 NVIDIA Sentry 如何通过监控 AI 智能体的活动、检测威胁并在毫秒内遏制威胁，帮助保障智能体的安全。https://t.co/qN3MDNX2jC<span class="meta"><a href="/ai/daily/2026/12/01#x-feed">日报 2026-12-01</a> · <a href="https://x.com/nvidia/status/2127874219052765589" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-02 05:04</span> 欢迎 @George_Kurtz 登台 🤝。
+
+我们很高兴扩大与 @CrowdStrike 的合作，为自主 AI 智能体提供实时安全保障。https://t.co/yH1CECX9a8<span class="meta"><a href="/ai/daily/2026/12/01#x-feed">日报 2026-12-01</a> · <a href="https://x.com/nvidia/status/2127871506617127368" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-02 05:00</span> @openclaw 的爆发时刻。📈 https://t.co/dL1CBkO1MQ<span class="meta"><a href="/ai/daily/2026/12/01#x-feed">日报 2026-12-01</a> · <a href="https://x.com/nvidia/status/2127870392438006152" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-02 04:58</span> 将 AI 计算带入太空需要什么？
+
+在 #NVIDIAGTC 的 Spotlight Sessions 之间，Dion Harris 带大家深入了解一套旨在为轨道上的计算平台提供算力的 NVIDIA 系统。https://t.co/WfOqbWMmtR<span class="meta"><a href="/ai/daily/2026/12/01#x-feed">日报 2026-12-01</a> · <a href="https://x.com/nvidia/status/2127869886210679233" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-02 04:53</span> 我们很自豪能与 @ENERGY 合作开展 Genesis Mission。
+
+@ia_buck 在 #NVIDIAGTC DC 上的发言：https://t.co/8zM3ssnXjK<span class="meta"><a href="/ai/daily/2026/12/01#x-feed">日报 2026-12-01</a> · <a href="https://x.com/nvidia/status/2127868709821890997" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-02 04:50</span> “我目前合作的许多数据中心，那些为大型 AI 实验室服务的 AI 工厂，100% 使用干式冷却器。
+
+就像汽车散热器一样，它不会浪费一丁点水。”——@ia_buck 在 #NVIDIAGTC DC 上说道 https://t.co/slGJgqceAk<span class="meta"><a href="/ai/daily/2026/12/01#x-feed">日报 2026-12-01</a> · <a href="https://x.com/nvidia/status/2127867996064600143" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-02 04:00</span> Spotlight Sessions 直播日程：
+• 美国东部标准时间下午 2:00–2:40：NVIDIA 全栈平台：加速美国创新、产业和经济增长 — Ian Buck
+
+• 美国东部标准时间下午 2:50–3:30：在智能体时代建立信任 — Justin Boitano
+
+• 美国东部标准时间下午 3:40–4:20：掌控你的智能：从开放模型到智能体 —<span class="meta"><a href="/ai/daily/2026/12/01#x-feed">日报 2026-12-01</a> · <a href="https://x.com/nvidia/status/2127855326452240563" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-02 03:30</span> 我们的客户已经将 Vera Rubin 交付到他们的客户手中，目前已投入生产使用。
+
+#NVIDIAGTC https://t.co/FcYxvNkNYU<span class="meta"><a href="/ai/daily/2026/12/01#x-feed">日报 2026-12-01</a> · <a href="https://x.com/nvidia/status/2127847797278048618" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-02 03:15</span> 没有任何一家公司能独自做到这一点。
+
+这需要一个国家乃至整个世界的力量才能实现。https://t.co/NrQlsBGNtb<span class="meta"><a href="/ai/daily/2026/12/01#x-feed">日报 2026-12-01</a> · <a href="https://x.com/nvidia/status/2127844037407187436" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-02 03:09</span> 转发 @nvidia：我们现在开始直播了！
+
+观看 NVIDIA 高管从华盛顿特区 #NVIDIAGTC 现场带来的直播，了解他们在基础设施等领域发布的消息，…<span class="meta"><a href="/ai/daily/2026/12/01#x-feed">日报 2026-12-01</a> · <a href="https://x.com/nvidia/status/2127842464740581511" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-02 02:54</span> 我们现在开始直播了！
+
+观看 NVIDIA 高管从华盛顿特区 #NVIDIAGTC 现场带来的直播，了解他们在基础设施、安全、物理 AI、开放模型和智能体等领域发布的消息。
+
+https://t.co/0lciLgLLYD<span class="meta"><a href="/ai/daily/2026/12/01#x-feed">日报 2026-12-01</a> · <a href="https://x.com/nvidia/status/2127838642726920292" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-01 03:52</span> @TheElliottSmith @mondorobotics 是的！下次 100% 会的。<span class="meta"><a href="/ai/daily/2026/11/30#x-feed">日报 2026-11-30</a> · <a href="https://x.com/nvidia/status/2127490936691376407" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-01 01:49</span> Beni 有要去的地方，也有要看的纪念碑。🏛️🤖
+
+在 #NVIDIAGTC 找找 @mondorobotics 的小小探险家。 https://t.co/oZfnrhQlQC<span class="meta"><a href="/ai/daily/2026/11/30#x-feed">日报 2026-11-30</a> · <a href="https://x.com/nvidia/status/2127460125287866480" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-30 05:45</span> 我们将 AI 的最新成果从圣何塞带到了柏林，现在我们正前往华盛顿特区。
+
+#NVIDIAGTC DC 将于周二开幕。大家准备好了吗？🙌 https://t.co/voFiydb5JM<span class="meta"><a href="/ai/daily/2026/11/30#x-feed">日报 2026-11-30</a> · <a href="https://x.com/nvidia/status/2127156968091525286" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-30 05:13</span> 我们把最新的 AI 技术从圣何塞带到了柏林，现在又将前往华盛顿特区。
+
+#NVIDIAGTC DC 将于周二开幕。大家准备好了吗？🙌 https://t.co/3iWq2IdRMb<span class="meta"><a href="/ai/daily/2026/11/29#x-feed">日报 2026-11-29</a> · <a href="https://x.com/nvidia/status/2127148881305567318" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-29 01:02</span> 分享代码能让更多人有机会发现并修复问题。
+
+@RedHat 的 Chris Wright 解释了为什么透明度对 AI 安全至关重要。
+
+收听 NVIDIA AI 播客：https://t.co/cDZq5bDqvI https://t.co/fdeZnXfDjM<span class="meta"><a href="/ai/daily/2026/11/28#x-feed">日报 2026-11-28</a> · <a href="https://x.com/nvidia/status/2126723447929618586" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-28 02:13</span> 转发 @NVIDIAGTC：一场直播，四场焦点会议。来自华盛顿特区的 #NVIDIAGTC 现场。
+
+与 Ian Buck、Justin Boitano、Kari B……一起<span class="meta"><a href="/ai/daily/2026/11/27#x-feed">日报 2026-11-27</a> · <a href="https://x.com/nvidia/status/2126379014730166766" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-26 00:00</span> 当首席软件系统工程师 Rez Nemati 准备攀登秘鲁安第斯山脉著名的金字塔形山峰 Alpamayo 时，他意识到，这座山与 NVIDIA 的推理视觉-语言-动作 AI 模型、仿真工具及 https://t.co/iC6G9Me9gX 组成的开放生态系统，不仅仅是名字相同。<span class="meta"><a href="/ai/daily/2026/11/25#x-feed">日报 2026-11-25</a> · <a href="https://x.com/nvidia/status/2125620592174838027" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-25 04:07</span> 一座熟悉的城市，为 #NVIDIAGTC 重新构想。
+
+Carlos Carmonamedina 分享了我们华盛顿特区 GTC T 恤背后的灵感，将这座城市的地标与他对其未来的构想融入同一幅插画。
+
+滑动查看他的创作过程。 ￼ https://t.co/ijOjiGmhvW<span class="meta"><a href="/ai/daily/2026/11/24#x-feed">日报 2026-11-24</a> · <a href="https://x.com/nvidia/status/2125320533172682962" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-24 23:55</span> 几十年的 Linux 发展经验能为保障 AI 智能体安全带来哪些启示？
+
+@RedHat 首席技术官 @kernelcdub 做客 NVIDIA AI 播客，探讨透明度、开放协作，以及明确的规则如何帮助人们放心使用 AI 智能体。
+
+0:00 Linux 如何赢得企业信任
+2:28 为什么 AI https://t.co/gWO0U5iX9e<span class="meta"><a href="/ai/daily/2026/11/24#x-feed">日报 2026-11-24</a> · <a href="https://x.com/nvidia/status/2125257102796959954" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-24 08:54</span> https://t.co/v926NNCrQw<span class="meta"><a href="/ai/daily/2026/11/24#x-feed">日报 2026-11-24</a> · <a href="https://x.com/nvidia/status/2125030292440191362" rel="noopener noreferrer" target="_blank">原帖</a></span></li></ul></section>
+  </div></main>
+  <footer class="footer"><div class="footer-inner">
+    <p>新闻按北京时间工作日窗口归属。2026-11-18 起新日报为当日 05:30 至次日 05:30（05:30 整点属新的一天）；2026-11-17 及更早的已发布日报仍是当时写入的 04:00 窗口，链接不改。行情观察日和快照抓取时间分开标注，不表示全部数据截至 05:30。原始抓取数据与个人项目细节不在本站点发布。</p>
+  </div></footer>
+  <button type="button" class="back-top" data-back-top aria-label="回到顶部">↑</button>
+  <dialog class="settings-dlg" data-settings-dialog aria-label="设置">
+    <form method="dialog" class="st-form">
+      <div class="st-head"><h2>设置</h2><button type="submit" class="icon-btn" aria-label="关闭">✕</button></div>
+      <fieldset><legend>主题</legend><div class="seg" role="radiogroup">
+        <label><input type="radio" name="pn-theme" value="dark"><span>深色</span></label><label><input type="radio" name="pn-theme" value="light"><span>浅色</span></label><label><input type="radio" name="pn-theme" value="auto"><span>跟随系统</span></label></div></fieldset>
+      <fieldset><legend>显示宽度</legend><div class="seg" role="radiogroup">
+        <label><input type="radio" name="pn-wide" value="0"><span>标准</span></label><label><input type="radio" name="pn-wide" value="1"><span>宽屏</span></label><label><input type="radio" name="pn-wide" value="auto"><span>自动</span></label></div>
+        <p class="meta">自动在视口不小于 1440px 时使用宽屏。小于该宽度时仍是标准版式，选择会保留。</p></fieldset>
+      <fieldset><legend>涨跌颜色</legend><div class="seg" role="radiogroup">
+        <label><input type="radio" name="pn-updown" value="cn"><span><b class="st-up">红涨</b><b class="st-down">绿跌</b></span></label><label><input type="radio" name="pn-updown" value="us"><span><b class="st-down">绿涨</b><b class="st-up">红跌</b></span></label></div></fieldset>
+      <fieldset><legend>默认语言（抓取的新闻与资料）</legend><div class="seg" role="radiogroup">
+        <label><input type="radio" name="pn-lang" value="zh"><span>中文</span></label><label><input type="radio" name="pn-lang" value="orig"><span>原文</span></label></div>
+        <p class="meta">页头的国旗 / 地球图标可随时临时切换。设置只保存在本机浏览器（localStorage）。</p></fieldset>
+    </form>
+  </dialog>
+  <dialog class="search-dlg" data-search-dialog data-index="/search-index.json" aria-label="全站搜索">
+    <div class="sd-head"><input type="search" placeholder="搜索页面、指标、标的、国家、议题、关键词、事件…" aria-label="搜索关键词" autocomplete="off" enterkeyhint="go"><button type="button" class="icon-btn" data-search-close aria-label="关闭">✕</button></div>
+    <div class="sd-scope" role="group" aria-label="搜索范围"><button type="button" data-scope="all" aria-pressed="true">全部</button><button type="button" data-scope="ai" aria-pressed="false">AI 情报</button><button type="button" data-scope="macro" aria-pressed="false">全球宏观</button><button type="button" data-scope="security" aria-pressed="false">网络安全</button></div>
+    <div class="sd-results" data-search-results></div>
+  </dialog>
+  <script src="/app.js" defer></script>
+</body>
+</html>

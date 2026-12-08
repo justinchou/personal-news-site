@@ -2,9 +2,16 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/ai", "destination": "/", "permanent": false },
-    { "source": "/ai/:path*", "destination": "/:path*", "permanent": false },
-    { "source": "/catalog", "destination": "/catalog/products", "permanent": false }
+    { "source": "/daily/:path*", "destination": "/ai/daily/:path*", "permanent": true },
+    { "source": "/weekly/:path*", "destination": "/ai/weekly/:path*", "permanent": true },
+    { "source": "/monthly/:path*", "destination": "/ai/monthly/:path*", "permanent": true },
+    { "source": "/changes/:path*", "destination": "/ai/changes/:path*", "permanent": true },
+    { "source": "/x/:path*", "destination": "/ai/x/:path*", "permanent": true },
+    { "source": "/catalog", "destination": "/ai/catalog/products", "permanent": true },
+    { "source": "/catalog/:path*", "destination": "/ai/catalog/:path*", "permanent": true },
+    { "source": "/archive", "destination": "/ai/archive", "permanent": true },
+    { "source": "/sources", "destination": "/ai/sources", "permanent": true },
+    { "source": "/talks", "destination": "/ai/talks", "permanent": true }
   ],
   "headers": [
     { "source": "/macro/ics/(.*)", "headers": [

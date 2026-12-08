@@ -729,7 +729,7 @@
     }
     if (intent === "product") {
       if (u.indexOf("/catalog/products") >= 0) return 90;
-      if (e.k === "知识" && u.indexOf("/catalog/") >= 0) return 40;
+      if (e.k === "知识" && (u.indexOf("/catalog/") >= 0 || u.indexOf("/ai/catalog/") >= 0)) return 40;
     }
     if (intent === "vuln") {
       if (e.k === "漏洞" || u.indexOf("/vulns") >= 0 || u.indexOf("/alerts") >= 0) return 90;
@@ -3383,7 +3383,112 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
     let rt;
     window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { draw(); drawBrush(); }, 150); });
   }
+
+  // --- root portal: hover theme + fly into domain-switch ---
+  function initPortal() {
+    const body = document.body;
+    if (!body || !body.hasAttribute("data-portal")) return;
+    const tiles = Array.from(document.querySelectorAll(".portal-tile"));
+    const targets = Array.from(document.querySelectorAll(".portal-switch-target a"));
+    const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const setHover = (id) => {
+      if (id) body.setAttribute("data-portal-hover", id);
+      else body.removeAttribute("data-portal-hover");
+      tiles.forEach((t) => t.classList.toggle("is-hot", id && t.getAttribute("data-domain") === id));
+    };
+    tiles.forEach((tile) => {
+      const id = tile.getAttribute("data-domain");
+      tile.addEventListener("mouseenter", () => setHover(id));
+      tile.addEventListener("mouseleave", () => setHover(null));
+      tile.addEventListener("focus", () => setHover(id));
+      tile.addEventListener("blur", () => setHover(null));
+      tile.addEventListener("click", (e) => {
+        if (e.defaultPrevented) return;
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        if (reduce) return; // let the browser navigate
+        e.preventDefault();
+        const href = tile.getAttribute("href");
+        tile.classList.add("is-pressed", "is-hot");
+        setHover(id);
+        const start = performance.now();
+        const pressMs = 80;
+        const flyMs = 600;
+        const from = tiles.map((t) => t.getBoundingClientRect());
+        // freeze tiles as fixed clones at current rects
+        requestAnimationFrame(() => {
+          body.classList.add("is-flying");
+          const ghost = document.querySelector(".portal-header-ghost");
+          if (ghost) ghost.style.opacity = "0.35";
+          tiles.forEach((t, i) => {
+            const r = from[i];
+            t.classList.add("is-fly");
+            t.style.left = r.left + "px";
+            t.style.top = r.top + "px";
+            t.style.width = r.width + "px";
+            t.style.height = r.height + "px";
+          });
+          const picked = tiles.indexOf(tile);
+          const tick = (now) => {
+            const elapsed = now - start - pressMs;
+            if (elapsed < 0) { requestAnimationFrame(tick); return; }
+            const tAll = Math.min(1, elapsed / flyMs);
+            tiles.forEach((t, i) => {
+              const delay = 0.08 * Math.abs(i - picked);
+              const local = Math.max(0, Math.min(1, (tAll - delay) / (1 - delay || 1)));
+              const ease = 1 - Math.pow(1 - local, 3);
+              const fr = from[i];
+              const tgt = targets[i] || targets[0];
+              const tr = tgt ? tgt.getBoundingClientRect() : { left: 80 + i * 70, top: 14, width: 64, height: 28 };
+              const x = fr.left + (tr.left - fr.left) * ease;
+              const y0 = fr.top + (tr.top - fr.top) * ease;
+              const arc = -Math.sin(Math.PI * ease) * (window.innerWidth < 720 ? 30 : 60);
+              const w = fr.width + (tr.width - fr.width) * ease;
+              const h = fr.height + (tr.height - fr.height) * ease;
+              const radius = 22 + (tr.height / 2 - 22) * ease;
+              t.style.left = x + "px";
+              t.style.top = (y0 + arc) + "px";
+              t.style.width = w + "px";
+              t.style.height = h + "px";
+              t.style.borderRadius = radius + "px";
+              if (t.getAttribute("data-domain") === id || ease > 0.85) {
+                t.style.background = getComputedStyle(t).getPropertyValue("--tile-accent");
+                t.style.color = getComputedStyle(t).getPropertyValue("--tile-ink");
+              }
+            });
+            if (tAll < 1) requestAnimationFrame(tick);
+            else {
+              body.classList.add("is-landing");
+              if (ghost) ghost.style.opacity = "1";
+              tiles.forEach((t, i) => {
+                const tgt = targets[i];
+                if (!tgt) return;
+                const tr = tgt.getBoundingClientRect();
+                t.style.left = tr.left + "px";
+                t.style.top = tr.top + "px";
+                t.style.width = tr.width + "px";
+                t.style.height = tr.height + "px";
+                t.style.borderRadius = (tr.height / 2) + "px";
+              });
+              setTimeout(() => { location.href = href; }, 160);
+            }
+          };
+          setTimeout(() => requestAnimationFrame(tick), pressMs);
+        });
+      });
+    });
+    const themeBtn = document.querySelector("[data-portal-theme]");
+    if (themeBtn) {
+      themeBtn.addEventListener("click", () => {
+        const cur = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+        const next = cur === "light" ? "dark" : "light";
+        ls.set("pn-theme", next);
+        applyTheme(next);
+      });
+    }
+  }
+
   initBuffettChart();
+  initPortal();
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();

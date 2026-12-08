@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>月报 2026-12 · AI 情报 · 信息情报站</title>
+  <meta name="description" content="AI 情报 · 模型、产品、编程 Agent 与产业动态">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" type="image/svg+xml" href="/favicon-ai-dark.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-ai-dark.png">
+  <script>try{var d=document.documentElement,t=localStorage.getItem("pn-theme")||"dark",l=localStorage.getItem("pn-lang"),c=localStorage.getItem("pn-cloud"),u=localStorage.getItem("pn-updown"),w=localStorage.getItem("pn-wide");if(t==="auto"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";d.setAttribute("data-theme-pref","auto")}d.setAttribute("data-theme",t==="light"?"light":"dark");var th=t==="light"?"light":"dark",ic=document.querySelector('link[rel="icon"]'),ap=document.querySelector('link[rel="apple-touch-icon"]');if(ic)ic.href="/favicon-ai-"+th+".svg";if(ap)ap.href="/apple-touch-ai-"+th+".png";d.setAttribute("data-updown",u==="us"?"us":"cn");d.setAttribute("data-lang-mode",l==="orig"?"orig":"zh");d.setAttribute("data-cloud-mode",c==="sorted"?"sorted":"organic");if(w!=="0"&&window.matchMedia&&matchMedia("(min-width:1440px)").matches)d.setAttribute("data-wide","1")}catch(e){}</script>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body data-section="archive" data-domain="ai" data-domain-name="AI 情报">
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="信息情报站"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="var(--accent)" d="M 8.000,0.000 H 24.000 A 8.000,8.000 0 0 1 32.000,8.000 V 24.000 A 8.000,8.000 0 0 1 24.000,32.000 H 8.000 A 8.000,8.000 0 0 1 0.000,24.000 V 8.000 A 8.000,8.000 0 0 1 8.000,0.000 Z"/><path fill="var(--accent-ink)" d="M 8.000,5.000 H 24.000 A 3.000,3.000 0 0 1 27.000,8.000 V 10.000 H 12.000 A 2.000,2.000 0 0 0 10.000,12.000 V 20.000 A 2.000,2.000 0 0 0 12.000,22.000 H 27.000 V 24.000 A 3.000,3.000 0 0 1 24.000,27.000 H 8.000 A 3.000,3.000 0 0 1 5.000,24.000 V 8.000 A 3.000,3.000 0 0 1 8.000,5.000 Z"/><circle fill="var(--accent-ink)" cx="20.25" cy="16" r="4.15"/></svg></span></a>
+      <nav class="domain-switch" aria-label="切换情报领域"><a href="/ai" class="is-active" aria-current="true" data-domain="ai">AI 情报</a><a href="/macro" data-domain="macro">全球宏观</a><a href="/security" data-domain="security">网络安全</a></nav>
+      <nav class="nav" aria-label="主导航"><a href="/ai"><span class="l-zh" data-l="zh">首页</span><span class="l-orig" data-l="orig" lang="en">Home</span></a><a href="/ai/changes">变化追踪</a><div class="nav-group" data-nav-group><button type="button" class="nav-group-btn" aria-expanded="false" aria-haspopup="true" aria-controls="navm-products">产品地图<span class="nav-caret" aria-hidden="true">▾</span></button><div class="nav-menu" id="navm-products"><a href="/ai/catalog/products" class="nav-menu-item">产品地图总览</a><a href="/ai/catalog/gateways" class="nav-menu-item">聚合与网关</a><a href="/ai/catalog/coding" class="nav-menu-item">编程与 Agent</a></div></div><a href="/ai/catalog/rankings">排行榜</a><div class="nav-group" data-nav-group><button type="button" class="nav-group-btn" aria-expanded="false" aria-haspopup="true" aria-controls="navm-topics">专题<span class="nav-caret" aria-hidden="true">▾</span></button><div class="nav-menu" id="navm-topics"><a href="/ai/catalog/topics" class="nav-menu-item">独立专题总览</a><a href="/ai/catalog/marketplace" class="nav-menu-item">工具技能专题</a><a href="/ai/catalog/learning" class="nav-menu-item">学习资源专题</a><a href="/ai/talks" class="nav-menu-item">访谈与讲座</a></div></div><div class="nav-group is-active" data-nav-group><button type="button" class="nav-group-btn is-active" aria-expanded="false" aria-haspopup="true" aria-controls="navm-catalog">资料库<span class="nav-caret" aria-hidden="true">▾</span></button><div class="nav-menu" id="navm-catalog"><a href="/ai/catalog/keywords" class="nav-menu-item">关键词</a><a href="/ai/catalog/knowledge" class="nav-menu-item">知识库分类</a><div class="nav-menu-label" role="presentation">查找与来源</div><a href="/ai/archive" class="nav-menu-item is-active" aria-current="page">归档</a><a href="/ai/sources" class="nav-menu-item">信息源</a><a href="/ai/x" class="nav-menu-item">X 博主墙</a></div></div></nav>
+      <div class="hdr-tools"><button type="button" class="search-btn" data-search-open aria-label="搜索全站（⌘K / Ctrl+K）"><span aria-hidden="true">⌕</span><span class="sb-label">搜索</span><kbd>⌘K</kbd></button>
+      <button type="button" class="icon-btn lang-btn" data-lang-toggle aria-label="当前：中文，点击切换为原文" title="当前：中文（点击切换为原文）"><span class="li-zh"><svg viewBox="0 0 30 30" aria-hidden="true"><defs><clipPath id="fc"><circle cx="15" cy="15" r="15"/></clipPath></defs><g clip-path="url(#fc)"><rect width="45" height="30" x="-4" fill="#de2910"/><polygon fill="#ffde00" points="8,4.2 9.4,8.6 14,8.6 10.3,11.3 11.7,15.7 8,13 4.3,15.7 5.7,11.3 2,8.6 6.6,8.6"/><g fill="#ffde00"><circle cx="16" cy="4.5" r="1.1"/><circle cx="18.6" cy="7.6" r="1.1"/><circle cx="18.6" cy="11.6" r="1.1"/><circle cx="16" cy="14.6" r="1.1"/></g></g></svg></span><span class="li-orig"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span></button><button type="button" class="icon-btn gear-btn" data-settings-open aria-label="设置：主题、显示宽度、涨跌颜色、默认语言" title="设置"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
+    </div>
+    
+  </header>
+  <main class="main"><div class="wrap">
+<nav class="crumbs" aria-label="面包屑"><a href="/ai">AI 情报</a><span aria-hidden="true">›</span><span>资料库</span><span aria-hidden="true">›</span><a href="/ai/archive">归档</a><span aria-hidden="true">›</span><span aria-current="page">月报 2026-12</span></nav>
+<p class="kicker">按月汇总</p>
+<h1>AI 情报月报 · 2026-12</h1>
+<p class="lede">覆盖工作日 12月1日、12月2日、12月3日、12月4日、12月5日、12月6日、12月7日。生成于 2026年12月8日 07:34，状态：部分（窗口尚未结束或数据不完整）。</p>
+<div class="stats">
+<div class="stat"><b>7</b><span>已有工作日</span></div>
+<div class="stat"><b>3305</b><span>去重后条目</span></div>
+<div class="stat"><b>201</b><span>必须知道</span></div>
+<div class="stat"><b>1753</b><span>导入的 X 帖</span></div>
+</div>
+<p class='note'>月报按工作日日期所在的日历月汇总，不是按窗口结束时刻另切一月。</p>
+<p class='note'>若当月尚未结束，或本月还没有完整的每日档案，状态记为 partial。</p>
+
+<nav class="date-nav"><a href="/ai/monthly/2026/11">← 2026-11</a><span>2026-12</span></nav>
+<h2>必须知道</h2><ul>
+<li><a href="https://x.com/AnthropicAI/status/2127538548119339339" rel="noopener noreferrer" target="_blank"><span>Today, we released a set of theoretical papers on lattice cryptography—a method of protecting data with extremely complex encryption, using math problems thought to be unsolvable e</span></a><div class='meta'>12月1日 · 重要性 100</div></li>
+<li><a href="https://x.com/ArtificialAnlys/status/2128526332221075716" rel="noopener noreferrer" target="_blank"><span>Announcing Tokedex: Artificial Analysis&#x27; open-source router and token management gateway Tokedex packages what we&#x27;ve learned from benchmarking every model and inference provider.</span></a><div class='meta'>12月3日 · 重要性 100</div></li>
+<li><a href="https://x.com/ArtificialAnlys/status/2128739626689122484" rel="noopener noreferrer" target="_blank"><span>Of 28 models tested, seven persistently reason in telegraphic fragments. For four of those seven, it only happens in Codex. DeepSeek V4.1 Flash 1017 and Tencent Hy4 it in Codex and</span></a><div class='meta'>12月4日 · 重要性 100</div></li>
+<li><a href="https://x.com/huggingface/status/2128855232369381806" rel="noopener noreferrer" target="_blank"><span>RT @yb2698: How to improve Qwen4 on your favorite coding harness? We are releasing a set of new harness adapters for Qwen4-35B-A3B! Training run is ongoing, training recipe, evals</span></a><div class='meta'>12月4日 · 重要性 100</div></li>
+<li><a href="https://x.com/SemiAnalysis_/status/2129340179668496621" rel="noopener noreferrer" target="_blank"><span>Models are getting better at handling real customer support tasks. Those calls raise a broader question for personal assistants. How do you know when to listen, when to speak, and</span></a><div class='meta'>12月6日 · 重要性 100</div></li>
+<li><a href="https://x.com/huggingface/status/2127835328773763273" rel="noopener noreferrer" target="_blank"><span>RT @ClementDelangue: We just released our latest State of Open Source AI and reading it, I can&#x27;t refrain from believing that it could be the most important movement of the decade t</span></a><div class='meta'>12月1日 · 重要性 98</div></li>
+<li><a href="https://x.com/huggingface/status/2128059565254054209" rel="noopener noreferrer" target="_blank"><span>RT @adithya_s_k: We are open sourcing the largest set of RL environments and data for computer use in graphic design, with 3,000+ hours of computer use. Introducing DesignWorld</span></a><div class='meta'>12月2日 · 重要性 98</div></li>
+<li><a href="https://x.com/MistralAI/status/2128490064321679480" rel="noopener noreferrer" target="_blank"><span>Introducing Mistral Crash Dynamics, aka Crashtral: our first physics foundation model that predicts a vehicle’s full crash trajectory in just seconds. It’s the next model in our F</span></a><div class='meta'>12月3日 · 重要性 98</div></li>
+<li><a href="https://x.com/ArtificialAnlys/status/2128527554554605873" rel="noopener noreferrer" target="_blank"><span>Salesforce just released SOV-Omni-1-Mini: the only open weights Speech to Speech model on 𝜏-Voice 2.0, resolving 44.9% of agentic customer service calls ➤ 𝜏-Voice 2.0: #12, ahead</span></a><div class='meta'>12月3日 · 重要性 98</div></li>
+<li><a href="https://x.com/huggingface/status/2128574077237424537" rel="noopener noreferrer" target="_blank"><span>RT @jundotkim: oMLX can now run any model @huggingface Transformers supports, right inside the server! https://t.co/r72cYihfE6 New architectures work on day 0, before anyone ports</span></a><div class='meta'>12月3日 · 重要性 98</div></li>
+<li><a href="https://x.com/huggingface/status/2128653037279563962" rel="noopener noreferrer" target="_blank"><span>RT @art_zucker: As you move away from Claude you will discover the strength of Open Source. I only use open models now, and I save each trace using https://t.co/gPczYslZDN to a pr</span></a><div class='meta'>12月4日 · 重要性 98</div></li>
+<li><a href="https://x.com/ArtificialAnlys/status/2128667663580922016" rel="noopener noreferrer" target="_blank"><span><span class="l-zh" data-l="zh">Artificial Analysis：Stirrup用于搜索API基准测试</span><span class="l-orig" data-l="orig" lang="en">➤ Leaderboard: https://t.co/9YAVImvolL ➤ Methodology: https://t.co/t1q98tB0w7 ➤ Stirrup, our open-source agent harness used for all Search API rows: https://t.co/09BlL5f0K5 Sear</span></span></a><div class='meta'>12月4日 · 重要性 98</div></li>
+<li><a href="https://x.com/ArtificialAnlys/status/2128925339179221033" rel="noopener noreferrer" target="_blank"><span>GLM-5.4 scores 42 on the Artificial Analysis Intelligence Index, up 10 points from GLM-5.3 at nearly the same cost per task @Zai_org has just release GLM-5.4, the latest flagship</span></a><div class='meta'>12月4日 · 重要性 98</div></li>
+<li><a href="https://x.com/ArtificialAnlys/status/2128949346867843393" rel="noopener noreferrer" target="_blank"><span>MiniMax M4 scores 47 on the Artificial Analysis Intelligence Index, matching Kimi K3.1 Pro’s intelligence at less than half the Cost per Task @MiniMax_AI’s latest flagship is a mi</span></a><div class='meta'>12月4日 · 重要性 98</div></li>
+<li><a href="https://x.com/ArtificialAnlys/status/2129063447832985801" rel="noopener noreferrer" target="_blank"><span>RT @latentspacepod: 🆕 Deep Dive: @ArtificialAnlys’s Intelligence Index! Full episode + show notes: https://t.co/0zaXRbEyJM Cofounders @_micah_h and @grmcameron are back on the po</span></a><div class='meta'>12月5日 · 重要性 98</div></li>
+<li><a href="https://x.com/OpenAI/status/2127921497021046995" rel="noopener noreferrer" target="_blank"><span>GPT-6.2 Cyber is our new model with unprecedented cybersecurity capabilities and more efficient token use. To help security teams put those capabilities to work, we&#x27;re funding up</span></a><div class='meta'>12月2日 · 重要性 92</div></li>
+<li><a href="https://aistudio.google.com/docs/changelog?date=2026-12-02" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Gemini Live API 发布 Gemini 4 Live</span><span class="l-orig" data-l="orig" lang="en">Gemini 4 Live (`gemini-4-live`)</span></a><div class='meta'>12月2日 · 重要性 90</div></li>
+<li><a href="https://x.com/ArtificialAnlys/status/2127949306137387072" rel="noopener noreferrer" target="_blank"><span>Speech to Speech model LingX-Live-1 debuts at #2 on Conversational Dynamics (Full Duplex Bench) at 98.8%, within 0.1 points of StepAudio 3 Realtime, and #3 on 𝜏-Voice 2.0 agentic c</span></a><div class='meta'>12月2日 · 重要性 90</div></li>
+<li><a href="https://x.com/ArtificialAnlys/status/2127986314566115655" rel="noopener noreferrer" target="_blank"><span>ByteDance Seed&#x27;s Seed TTS 3.0 is the new #1 in the Artificial Analysis Controlled Voice Arena, taking the lead from Qwen-Audio-3.1-TTS-Plus ByteDance Seed has released Seed TTS 3.</span></a><div class='meta'>12月2日 · 重要性 90</div></li>
+<li><a href="https://x.com/GoogleDeepMind/status/2128087112587370863" rel="noopener noreferrer" target="_blank"><span>RT @soheeyang_: Today we&#x27;re introducing 🪐MultiVerse🪐 from @GoogleDeepMind, a trustworthy tool-use benchmark for real-world task delegation under harnesses. It simulates 35 real-wo</span></a><div class='meta'>12月2日 · 重要性 90</div></li>
+</ul>
+<h2>本月高频实体</h2><div class='reasons'>
+<span class='chip'>NVIDIA 258</span>
+<span class='chip'>OpenAI 159</span>
+<span class='chip'>Reasoning 88</span>
+<span class='chip'>Anthropic 82</span>
+<span class='chip'>Claude 74</span>
+<span class='chip'>Memory 72</span>
+<span class='chip'>Codex 65</span>
+<span class='chip'>Inference 55</span>
+<span class='chip'>Gemini 50</span>
+<span class='chip'>Benchmark 50</span>
+<span class='chip'>Google 45</span>
+<span class='chip'>Amazon 44</span>
+<span class='chip'>Research 42</span>
+<span class='chip'>Qwen 37</span>
+<span class='chip'>Harness 35</span>
+<span class='chip'>Transformer 32</span>
+<span class='chip'>AWS 26</span>
+<span class='chip'>Alignment 26</span>
+<span class='chip'>Distillation 25</span>
+<span class='chip'>DeepSeek 24</span>
+</div>
+<h2>板块分布</h2><div class='panel'>
+<div class="change-row"><div><strong>必须知道</strong> · 33</div><div class="bar"><i style="width:2.4%"></i></div><div></div></div>
+<div class="change-row"><div><strong>模型与评测</strong> · 103</div><div class="bar"><i style="width:7.3%"></i></div><div></div></div>
+<div class="change-row"><div><strong>编程与 Agent</strong> · 105</div><div class="bar"><i style="width:7.5%"></i></div><div></div></div>
+<div class="change-row"><div><strong>开源与工程</strong> · 513</div><div class="bar"><i style="width:36.5%"></i></div><div></div></div>
+<div class="change-row"><div><strong>产品与创业</strong> · 40</div><div class="bar"><i style="width:2.8%"></i></div><div></div></div>
+<div class="change-row"><div><strong>论文精选</strong> · 1404</div><div class="bar"><i style="width:100.0%"></i></div><div></div></div>
+<div class="change-row"><div><strong>中文市场</strong> · 243</div><div class="bar"><i style="width:17.3%"></i></div><div></div></div>
+<div class="change-row"><div><strong>融资与产业</strong> · 209</div><div class="bar"><i style="width:14.9%"></i></div><div></div></div>
+<div class="change-row"><div><strong>X 动态</strong> · 395</div><div class="bar"><i style="width:28.1%"></i></div><div></div></div>
+<div class="change-row"><div><strong>待跟踪</strong> · 448</div><div class="bar"><i style="width:31.9%"></i></div><div></div></div>
+</div>
+<h2>月末评测榜（最近一个工作日快照前五）</h2>
+<h3><span class="l-zh" data-l="zh">LMArena文本（风格控制，综合）</span><span class="l-orig" data-l="orig" lang="en">LMArena Text (style control, overall)</span></h3><ol>
+<li>#1 Gemini 4 Carbon (High) · elo 1526.5439</li>
+<li>#2 Gemini 4 Argon (High) · elo 1519.8114</li>
+<li>#3 Gemini 4 Neon (High) · elo 1512.2269</li>
+<li>#4 Muse Wonder (Max) · elo 1511.8986</li>
+<li>#5 Claude Opus 5.5 (High) · elo 1507.0327</li>
+</ol>
+<h3><span class="l-zh" data-l="zh">Artificial Analysis智能指数</span><span class="l-orig" data-l="orig" lang="en">Artificial Analysis Intelligence Index</span></h3><ol>
+<li>#1 Claude Fable 5.2 (Max) · intelligence_index 64.7656</li>
+<li>#2 Claude Fable 5.2 (Xhigh) · intelligence_index 62.2167</li>
+<li>#3 GPT-6.2 Astra (Max) · intelligence_index 62.1893</li>
+<li>#4 Claude Fable 5.2 (High) · intelligence_index 61.8724</li>
+<li>#5 GPT-6.2 Astra (Xhigh) · intelligence_index 61.7623</li>
+</ol>
+<h3>LiveBench</h3><ol>
+<li>#1 gpt-5.5-xhigh · category_mean 80.5343</li>
+<li>#2 claude-fable-5-xhigh-effort · category_mean 80.1342</li>
+<li>#3 claude-opus-4-8-xhigh-effort · category_mean 79.8089</li>
+<li>#4 gpt-5.5-high · category_mean 79.5625</li>
+<li>#5 gpt-5.4-xhigh · category_mean 78.7983</li>
+</ol>
+<h3>SWE-bench Verified</h3><ol>
+<li>#1 Sonar Foundation Agent + Claude 4.5 Opus · resolved_pct 79.2</li>
+<li>#2 live-SWE-agent + Claude 4.5 Opus medium (20251101) · resolved_pct 79.2</li>
+<li>#3 TRAE + Doubao-Seed-Code · resolved_pct 78.8</li>
+<li>#4 live-SWE-agent + Gemini 3 Pro Preview (2025-11-18) · resolved_pct 77.4</li>
+<li>#5 EPAM AI/Run Developer Agent v20250719 + Claude 4 Sonnet · resolved_pct 76.8</li>
+</ol>
+<h3><span class="l-zh" data-l="zh">Aider多语言编程排行榜</span><span class="l-orig" data-l="orig" lang="en">Aider polyglot coding leaderboard</span></h3><ol>
+<li>#1 gpt-5 (high) · percent_correct 88.0</li>
+<li>#2 gpt-5 (medium) · percent_correct 86.7</li>
+<li>#3 o3-pro (high) · percent_correct 84.9</li>
+<li>#4 gemini-2.5-pro-preview-06-05 (32k think) · percent_correct 83.1</li>
+<li>#5 gpt-5 (low) · percent_correct 81.3</li>
+</ol>
+<h2>来源覆盖</h2><div class='table-wrap'><table class='table'><thead><tr><th>来源</th><th>成功天数</th><th>失败天数</th></tr></thead><tbody>
+<tr><td>Reddit r/ClaudeAI</td><td>0</td><td>7</td></tr>
+<tr><td>Reddit r/LocalLLaMA</td><td>0</td><td>7</td></tr>
+<tr><td>Reddit r/MachineLearning</td><td>0</td><td>7</td></tr>
+<tr><td>arXiv (cs.AI / cs.CL / cs.LG / cs.SE)</td><td>6</td><td>1</td></tr>
+<tr><td>智谱 / Z.ai</td><td>6</td><td>1</td></tr>
+<tr><td>Anthropic News</td><td>7</td><td>0</td></tr>
+<tr><td>Apple Machine Learning Research</td><td>7</td><td>0</td></tr>
+<tr><td>AWS Machine Learning Blog</td><td>7</td><td>0</td></tr>
+<tr><td><span class="l-zh" data-l="zh">Microsoft Azure博客</span><span class="l-orig" data-l="orig" lang="en">Microsoft Azure Blog</span></td><td>7</td><td>0</td></tr>
+<tr><td>BAIR Blog</td><td>7</td><td>0</td></tr>
+<tr><td>Ben&#x27;s Bites</td><td>7</td><td>0</td></tr>
+<tr><td>ByteDance Seed</td><td>7</td><td>0</td></tr>
+<tr><td>CB Insights AI</td><td>7</td><td>0</td></tr>
+<tr><td>Claude Code Best Practices</td><td>7</td><td>0</td></tr>
+<tr><td>Claude Code What&#x27;s New</td><td>7</td><td>0</td></tr>
+<tr><td>claude.dev Blog</td><td>7</td><td>0</td></tr>
+<tr><td>Cohere Blog</td><td>7</td><td>0</td></tr>
+<tr><td><span class="l-zh" data-l="zh">Google DeepMind博客</span><span class="l-orig" data-l="orig" lang="en">Google DeepMind Blog</span></td><td>7</td><td>0</td></tr>
+<tr><td><span class="l-zh" data-l="zh">DeepSeek API 更新日志</span><span class="l-orig" data-l="orig" lang="en">DeepSeek API Changelog</span></td><td>7</td><td>0</td></tr>
+<tr><td><span class="l-zh" data-l="zh">DeepSeek 研究与新闻</span><span class="l-orig" data-l="orig" lang="en">DeepSeek Research &amp; News</span></td><td>7</td><td>0</td></tr>
+<tr><td>Epoch AI</td><td>7</td><td>0</td></tr>
+<tr><td>Gemini API Changelog</td><td>7</td><td>0</td></tr>
+<tr><td>Gemini API Pricing</td><td>7</td><td>0</td></tr>
+<tr><td>Claude Code Releases</td><td>7</td><td>0</td></tr>
+<tr><td>OpenAI Codex Releases</td><td>7</td><td>0</td></tr>
+<tr><td>OpenCode Releases</td><td>7</td><td>0</td></tr>
+<tr><td>Qwen Code Releases</td><td>7</td><td>0</td></tr>
+<tr><td>Transformers Releases</td><td>7</td><td>0</td></tr>
+<tr><td>vLLM Releases</td><td>7</td><td>0</td></tr>
+<tr><td>GitHub Trending</td><td>7</td><td>0</td></tr>
+<tr><td>Google AI Blog</td><td>7</td><td>0</td></tr>
+<tr><td><span class="l-zh" data-l="zh">Google Research博客</span><span class="l-orig" data-l="orig" lang="en">Google Research Blog</span></td><td>7</td><td>0</td></tr>
+<tr><td>Hugging Face Papers</td><td>7</td><td>0</td></tr>
+<tr><td>Hacker News</td><td>7</td><td>0</td></tr>
+<tr><td><span class="l-zh" data-l="zh">Hugging Face博客</span><span class="l-orig" data-l="orig" lang="en">Hugging Face Blog</span></td><td>7</td><td>0</td></tr>
+<tr><td>Inflection AI Blog</td><td>7</td><td>0</td></tr>
+<tr><td>InfoQ 中文</td><td>7</td><td>0</td></tr>
+<tr><td>InfoQ</td><td>7</td><td>0</td></tr>
+<tr><td>甲子光年</td><td>7</td><td>0</td></tr>
+<tr><td>机器之心</td><td>7</td><td>0</td></tr>
+<tr><td>36氪 AI</td><td>7</td><td>0</td></tr>
+<tr><td>LangChain Blog</td><td>7</td><td>0</td></tr>
+<tr><td>Latent Space</td><td>7</td><td>0</td></tr>
+<tr><td>雷峰网</td><td>7</td><td>0</td></tr>
+<tr><td>McKinsey Insights</td><td>7</td><td>0</td></tr>
+<tr><td>Menlo Ventures</td><td>7</td><td>0</td></tr>
+<tr><td><span class="l-zh" data-l="zh">Meta AI博客</span><span class="l-orig" data-l="orig" lang="en">Meta AI Blog</span></td><td>7</td><td>0</td></tr>
+<tr><td><span class="l-zh" data-l="zh">Meta工程（ML）</span><span class="l-orig" data-l="orig" lang="en">Meta Engineering (ML)</span></td><td>7</td><td>0</td></tr>
+<tr><td>Meta Newsroom</td><td>7</td><td>0</td></tr>
+<tr><td>Microsoft Source (AI)</td><td>7</td><td>0</td></tr>
+<tr><td><span class="l-zh" data-l="zh">Microsoft Research博客</span><span class="l-orig" data-l="orig" lang="en">Microsoft Research Blog</span></td><td>7</td><td>0</td></tr>
+<tr><td>MiniMax News</td><td>7</td><td>0</td></tr>
+<tr><td><span class="l-zh" data-l="zh">Mistral AI博客</span><span class="l-orig" data-l="orig" lang="en">Mistral AI Blog</span></td><td>7</td><td>0</td></tr>
+<tr><td>MIT Technology Review AI</td><td>7</td><td>0</td></tr>
+<tr><td>月之暗面 / Kimi Blog</td><td>7</td><td>0</td></tr>
+<tr><td><span class="l-zh" data-l="zh">NVIDIA 生成式 AI 博客</span><span class="l-orig" data-l="orig" lang="en">NVIDIA Generative AI Blog</span></td><td>7</td><td>0</td></tr>
+<tr><td>OpenAI News</td><td>7</td><td>0</td></tr>
+<tr><td>Product Hunt</td><td>7</td><td>0</td></tr>
+<tr><td>量子位</td><td>7</td><td>0</td></tr>
+<tr><td>Qwen Research</td><td>7</td><td>0</td></tr>
+<tr><td>The Rundown AI</td><td>7</td><td>0</td></tr>
+<tr><td>SemiAnalysis</td><td>7</td><td>0</td></tr>
+<tr><td><span class="l-zh" data-l="zh">Simon Willison 的博客</span><span class="l-orig" data-l="orig" lang="en">Simon Willison's Weblog</span></td><td>7</td><td>0</td></tr>
+<tr><td>Stability AI News</td><td>7</td><td>0</td></tr>
+<tr><td>Stability AI Research Blog</td><td>7</td><td>0</td></tr>
+<tr><td><span class="l-zh" data-l="zh">斯坦福 HAI 新闻</span><span class="l-orig" data-l="orig" lang="en">Stanford HAI News</span></td><td>7</td><td>0</td></tr>
+<tr><td>TechCrunch AI</td><td>7</td><td>0</td></tr>
+<tr><td>The Batch</td><td>7</td><td>0</td></tr>
+<tr><td>The Information</td><td>7</td><td>0</td></tr>
+<tr><td>TLDR AI</td><td>7</td><td>0</td></tr>
+<tr><td>The Verge AI</td><td>7</td><td>0</td></tr>
+<tr><td>通讯社与主流媒体头条</td><td>7</td><td>0</td></tr>
+<tr><td><span class="l-zh" data-l="zh">xAI / SpaceXSI 新闻</span><span class="l-orig" data-l="orig" lang="en">xAI / SpaceXSI News</span></td><td>7</td><td>0</td></tr>
+<tr><td><span class="l-zh" data-l="zh">Y Combinator 博客</span><span class="l-orig" data-l="orig" lang="en">Y Combinator Blog</span></td><td>7</td><td>0</td></tr>
+<tr><td>智东西</td><td>7</td><td>0</td></tr>
+</tbody></table></div>
+<h2>重要性最高的条目</h2><ul>
+<li><a href="https://x.com/AnthropicAI/status/2127538548119339339" rel="noopener noreferrer" target="_blank"><span>Today, we released a set of theoretical papers on lattice cryptography—a method of protecting data with extremely complex encryption, using math problems thought to be unsolvable e</span></a><div class='meta'>12月1日 · 重要性 100</div></li>
+<li><a href="https://x.com/ArtificialAnlys/status/2128526332221075716" rel="noopener noreferrer" target="_blank"><span>Announcing Tokedex: Artificial Analysis&#x27; open-source router and token management gateway Tokedex packages what we&#x27;ve learned from benchmarking every model and inference provider.</span></a><div class='meta'>12月3日 · 重要性 100</div></li>
+<li><a href="https://x.com/ArtificialAnlys/status/2128739626689122484" rel="noopener noreferrer" target="_blank"><span>Of 28 models tested, seven persistently reason in telegraphic fragments. For four of those seven, it only happens in Codex. DeepSeek V4.1 Flash 1017 and Tencent Hy4 it in Codex and</span></a><div class='meta'>12月4日 · 重要性 100</div></li>
+<li><a href="https://x.com/huggingface/status/2128855232369381806" rel="noopener noreferrer" target="_blank"><span>RT @yb2698: How to improve Qwen4 on your favorite coding harness? We are releasing a set of new harness adapters for Qwen4-35B-A3B! Training run is ongoing, training recipe, evals</span></a><div class='meta'>12月4日 · 重要性 100</div></li>
+<li><a href="https://x.com/SemiAnalysis_/status/2129340179668496621" rel="noopener noreferrer" target="_blank"><span>Models are getting better at handling real customer support tasks. Those calls raise a broader question for personal assistants. How do you know when to listen, when to speak, and</span></a><div class='meta'>12月6日 · 重要性 100</div></li>
+<li><a href="https://x.com/huggingface/status/2127835328773763273" rel="noopener noreferrer" target="_blank"><span>RT @ClementDelangue: We just released our latest State of Open Source AI and reading it, I can&#x27;t refrain from believing that it could be the most important movement of the decade t</span></a><div class='meta'>12月1日 · 重要性 98</div></li>
+<li><a href="https://x.com/huggingface/status/2128059565254054209" rel="noopener noreferrer" target="_blank"><span>RT @adithya_s_k: We are open sourcing the largest set of RL environments and data for computer use in graphic design, with 3,000+ hours of computer use. Introducing DesignWorld</span></a><div class='meta'>12月2日 · 重要性 98</div></li>
+<li><a href="https://x.com/MistralAI/status/2128490064321679480" rel="noopener noreferrer" target="_blank"><span>Introducing Mistral Crash Dynamics, aka Crashtral: our first physics foundation model that predicts a vehicle’s full crash trajectory in just seconds. It’s the next model in our F</span></a><div class='meta'>12月3日 · 重要性 98</div></li>
+<li><a href="https://x.com/ArtificialAnlys/status/2128527554554605873" rel="noopener noreferrer" target="_blank"><span>Salesforce just released SOV-Omni-1-Mini: the only open weights Speech to Speech model on 𝜏-Voice 2.0, resolving 44.9% of agentic customer service calls ➤ 𝜏-Voice 2.0: #12, ahead</span></a><div class='meta'>12月3日 · 重要性 98</div></li>
+<li><a href="https://x.com/huggingface/status/2128574077237424537" rel="noopener noreferrer" target="_blank"><span>RT @jundotkim: oMLX can now run any model @huggingface Transformers supports, right inside the server! https://t.co/r72cYihfE6 New architectures work on day 0, before anyone ports</span></a><div class='meta'>12月3日 · 重要性 98</div></li>
+<li><a href="https://x.com/huggingface/status/2128653037279563962" rel="noopener noreferrer" target="_blank"><span>RT @art_zucker: As you move away from Claude you will discover the strength of Open Source. I only use open models now, and I save each trace using https://t.co/gPczYslZDN to a pr</span></a><div class='meta'>12月4日 · 重要性 98</div></li>
+<li><a href="https://x.com/ArtificialAnlys/status/2128667663580922016" rel="noopener noreferrer" target="_blank"><span><span class="l-zh" data-l="zh">Artificial Analysis：Stirrup用于搜索API基准测试</span><span class="l-orig" data-l="orig" lang="en">➤ Leaderboard: https://t.co/9YAVImvolL ➤ Methodology: https://t.co/t1q98tB0w7 ➤ Stirrup, our open-source agent harness used for all Search API rows: https://t.co/09BlL5f0K5 Sear</span></span></a><div class='meta'>12月4日 · 重要性 98</div></li>
+<li><a href="https://x.com/ArtificialAnlys/status/2128925339179221033" rel="noopener noreferrer" target="_blank"><span>GLM-5.4 scores 42 on the Artificial Analysis Intelligence Index, up 10 points from GLM-5.3 at nearly the same cost per task @Zai_org has just release GLM-5.4, the latest flagship</span></a><div class='meta'>12月4日 · 重要性 98</div></li>
+<li><a href="https://x.com/ArtificialAnlys/status/2128949346867843393" rel="noopener noreferrer" target="_blank"><span>MiniMax M4 scores 47 on the Artificial Analysis Intelligence Index, matching Kimi K3.1 Pro’s intelligence at less than half the Cost per Task @MiniMax_AI’s latest flagship is a mi</span></a><div class='meta'>12月4日 · 重要性 98</div></li>
+<li><a href="https://x.com/ArtificialAnlys/status/2129063447832985801" rel="noopener noreferrer" target="_blank"><span>RT @latentspacepod: 🆕 Deep Dive: @ArtificialAnlys’s Intelligence Index! Full episode + show notes: https://t.co/0zaXRbEyJM Cofounders @_micah_h and @grmcameron are back on the po</span></a><div class='meta'>12月5日 · 重要性 98</div></li>
+<li><a href="https://x.com/OpenAI/status/2127921497021046995" rel="noopener noreferrer" target="_blank"><span>GPT-6.2 Cyber is our new model with unprecedented cybersecurity capabilities and more efficient token use. To help security teams put those capabilities to work, we&#x27;re funding up</span></a><div class='meta'>12月2日 · 重要性 92</div></li>
+<li><a href="https://aistudio.google.com/docs/changelog?date=2026-12-02" rel="noopener noreferrer" target="_blank"><span class="l-zh" data-l="zh">Gemini Live API 发布 Gemini 4 Live</span><span class="l-orig" data-l="orig" lang="en">Gemini 4 Live (`gemini-4-live`)</span></a><div class='meta'>12月2日 · 重要性 90</div></li>
+<li><a href="https://x.com/ArtificialAnlys/status/2127949306137387072" rel="noopener noreferrer" target="_blank"><span>Speech to Speech model LingX-Live-1 debuts at #2 on Conversational Dynamics (Full Duplex Bench) at 98.8%, within 0.1 points of StepAudio 3 Realtime, and #3 on 𝜏-Voice 2.0 agentic c</span></a><div class='meta'>12月2日 · 重要性 90</div></li>
+<li><a href="https://x.com/ArtificialAnlys/status/2127986314566115655" rel="noopener noreferrer" target="_blank"><span>ByteDance Seed&#x27;s Seed TTS 3.0 is the new #1 in the Artificial Analysis Controlled Voice Arena, taking the lead from Qwen-Audio-3.1-TTS-Plus ByteDance Seed has released Seed TTS 3.</span></a><div class='meta'>12月2日 · 重要性 90</div></li>
+<li><a href="https://x.com/GoogleDeepMind/status/2128087112587370863" rel="noopener noreferrer" target="_blank"><span>RT @soheeyang_: Today we&#x27;re introducing 🪐MultiVerse🪐 from @GoogleDeepMind, a trustworthy tool-use benchmark for real-world task delegation under harnesses. It simulates 35 real-wo</span></a><div class='meta'>12月2日 · 重要性 90</div></li>
+</ul>
+  </div></main>
+  <footer class="footer"><div class="footer-inner">
+    <p>新闻按北京时间工作日窗口归属。2026-11-18 起新日报为当日 05:30 至次日 05:30（05:30 整点属新的一天）；2026-11-17 及更早的已发布日报仍是当时写入的 04:00 窗口，链接不改。行情观察日和快照抓取时间分开标注，不表示全部数据截至 05:30。原始抓取数据与个人项目细节不在本站点发布。</p>
+  </div></footer>
+  <button type="button" class="back-top" data-back-top aria-label="回到顶部">↑</button>
+  <dialog class="settings-dlg" data-settings-dialog aria-label="设置">
+    <form method="dialog" class="st-form">
+      <div class="st-head"><h2>设置</h2><button type="submit" class="icon-btn" aria-label="关闭">✕</button></div>
+      <fieldset><legend>主题</legend><div class="seg" role="radiogroup">
+        <label><input type="radio" name="pn-theme" value="dark"><span>深色</span></label><label><input type="radio" name="pn-theme" value="light"><span>浅色</span></label><label><input type="radio" name="pn-theme" value="auto"><span>跟随系统</span></label></div></fieldset>
+      <fieldset><legend>显示宽度</legend><div class="seg" role="radiogroup">
+        <label><input type="radio" name="pn-wide" value="0"><span>标准</span></label><label><input type="radio" name="pn-wide" value="1"><span>宽屏</span></label><label><input type="radio" name="pn-wide" value="auto"><span>自动</span></label></div>
+        <p class="meta">自动在视口不小于 1440px 时使用宽屏。小于该宽度时仍是标准版式，选择会保留。</p></fieldset>
+      <fieldset><legend>涨跌颜色</legend><div class="seg" role="radiogroup">
+        <label><input type="radio" name="pn-updown" value="cn"><span><b class="st-up">红涨</b><b class="st-down">绿跌</b></span></label><label><input type="radio" name="pn-updown" value="us"><span><b class="st-down">绿涨</b><b class="st-up">红跌</b></span></label></div></fieldset>
+      <fieldset><legend>默认语言（抓取的新闻与资料）</legend><div class="seg" role="radiogroup">
+        <label><input type="radio" name="pn-lang" value="zh"><span>中文</span></label><label><input type="radio" name="pn-lang" value="orig"><span>原文</span></label></div>
+        <p class="meta">页头的国旗 / 地球图标可随时临时切换。设置只保存在本机浏览器（localStorage）。</p></fieldset>
+    </form>
+  </dialog>
+  <dialog class="search-dlg" data-search-dialog data-index="/search-index.json" aria-label="全站搜索">
+    <div class="sd-head"><input type="search" placeholder="搜索页面、指标、标的、国家、议题、关键词、事件…" aria-label="搜索关键词" autocomplete="off" enterkeyhint="go"><button type="button" class="icon-btn" data-search-close aria-label="关闭">✕</button></div>
+    <div class="sd-scope" role="group" aria-label="搜索范围"><button type="button" data-scope="all" aria-pressed="true">全部</button><button type="button" data-scope="ai" aria-pressed="false">AI 情报</button><button type="button" data-scope="macro" aria-pressed="false">全球宏观</button><button type="button" data-scope="security" aria-pressed="false">网络安全</button></div>
+    <div class="sd-results" data-search-results></div>
+  </dialog>
+  <script src="/app.js" defer></script>
+</body>
+</html>
