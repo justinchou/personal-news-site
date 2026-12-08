@@ -369,6 +369,19 @@ table.table { width: 100%; border-collapse: collapse; background: var(--card); f
 .filters input:focus, .hero-search input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
 .cat-block { margin-top: 2rem; }
 .p-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: .65rem; }
+
+/* AI catalog topic cards on products page: same column width as product cards */
+#ai-topics { margin: 0 0 2rem; }
+#ai-topics .section-head { margin-bottom: .55rem; }
+#ai-topics .p-grid,
+#ai-topics .tile-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: .65rem;
+}
+#ai-topics + .jump-bar { margin-top: 1.75rem; }
+#ai-topics + .filters { margin-top: 1.75rem; }
+
 .p-card { padding: .85rem 1rem; }
 .p-card:hover, .gw-card:hover, .plat-card:hover, .study-card:hover, .kw:hover, .board-card:hover { border-color: var(--line-2); box-shadow: var(--shadow); }
 .p-card h3 { font-family: var(--sans); font-size: .98rem; font-weight: 650; }
