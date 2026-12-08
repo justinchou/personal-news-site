@@ -16,7 +16,7 @@
     <div class="header-inner">
       <a class="brand" href="/" aria-label="信息情报站"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="var(--accent)" d="M 8.000,0.000 H 24.000 A 8.000,8.000 0 0 1 32.000,8.000 V 24.000 A 8.000,8.000 0 0 1 24.000,32.000 H 8.000 A 8.000,8.000 0 0 1 0.000,24.000 V 8.000 A 8.000,8.000 0 0 1 8.000,0.000 Z"/><path fill="var(--accent-ink)" d="M 8.000,5.000 H 24.000 A 3.000,3.000 0 0 1 27.000,8.000 V 10.000 H 12.000 A 2.000,2.000 0 0 0 10.000,12.000 V 20.000 A 2.000,2.000 0 0 0 12.000,22.000 H 27.000 V 24.000 A 3.000,3.000 0 0 1 24.000,27.000 H 8.000 A 3.000,3.000 0 0 1 5.000,24.000 V 8.000 A 3.000,3.000 0 0 1 8.000,5.000 Z"/><circle fill="var(--accent-ink)" cx="20.25" cy="16" r="4.15"/></svg></span></a>
       <nav class="domain-switch" aria-label="切换情报领域"><a href="/" class="is-active" aria-current="true" data-domain="ai">AI 情报</a><a href="/macro" data-domain="macro">全球宏观</a><a href="/security" data-domain="security">网络安全</a></nav>
-      <nav class="nav" aria-label="主导航"><a href="/"><span class="l-zh" data-l="zh">首页</span><span class="l-orig" data-l="orig" lang="en">Home</span></a><a href="/archive">归档</a><a href="/changes">变化追踪</a><a href="/sources">信息源</a><a href="/x" class="is-active" aria-current="page">X 博主墙</a><a href="/talks">访谈与讲座</a><a href="/catalog/products">资料库</a></nav>
+      <nav class="nav" aria-label="主导航"><a href="/"><span class="l-zh" data-l="zh">首页</span><span class="l-orig" data-l="orig" lang="en">Home</span></a><a href="/archive">归档</a><a href="/changes">变化追踪</a><a href="/sources">信息源</a><a href="/x" class="is-active" aria-current="page">X 博主墙</a><div class="nav-group" data-nav-group><button type="button" class="nav-group-btn" aria-expanded="false" aria-haspopup="true" aria-controls="navm-catalog">资料库<span class="nav-caret" aria-hidden="true">▾</span></button><div class="nav-menu" id="navm-catalog"><a href="/catalog/products" class="nav-menu-item">产品地图</a><a href="/catalog/topics" class="nav-menu-item">独立专题</a><a href="/catalog/rankings" class="nav-menu-item">排行榜</a><a href="/catalog/keywords" class="nav-menu-item">关键词</a><a href="/catalog/gateways" class="nav-menu-item">聚合与网关</a><a href="/catalog/coding" class="nav-menu-item">编程与 Agent</a><a href="/catalog/knowledge" class="nav-menu-item">知识库分类</a></div></div></nav>
       <div class="hdr-tools"><button type="button" class="search-btn" data-search-open aria-label="搜索全站（⌘K / Ctrl+K）"><span aria-hidden="true">⌕</span><span class="sb-label">搜索</span><kbd>⌘K</kbd></button>
       <button type="button" class="icon-btn lang-btn" data-lang-toggle aria-label="当前：中文，点击切换为原文" title="当前：中文（点击切换为原文）"><span class="li-zh"><svg viewBox="0 0 30 30" aria-hidden="true"><defs><clipPath id="fc"><circle cx="15" cy="15" r="15"/></clipPath></defs><g clip-path="url(#fc)"><rect width="45" height="30" x="-4" fill="#de2910"/><polygon fill="#ffde00" points="8,4.2 9.4,8.6 14,8.6 10.3,11.3 11.7,15.7 8,13 4.3,15.7 5.7,11.3 2,8.6 6.6,8.6"/><g fill="#ffde00"><circle cx="16" cy="4.5" r="1.1"/><circle cx="18.6" cy="7.6" r="1.1"/><circle cx="18.6" cy="11.6" r="1.1"/><circle cx="16" cy="14.6" r="1.1"/></g></g></svg></span><span class="li-orig"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span></button><button type="button" class="icon-btn gear-btn" data-settings-open aria-label="设置：主题、显示宽度、涨跌颜色、默认语言" title="设置"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
     </div>
@@ -24,7 +24,42 @@
   </header>
   <main class="main"><div class="wrap">
 <nav class="crumbs" aria-label="面包屑"><a href="/">AI 情报</a><span aria-hidden="true">›</span><a href="/x">X 博主墙</a><span aria-hidden="true">›</span><span aria-current="page">Hugging Face</span></nav>
-<header class="page-hero"><div><p class="kicker"><a href="/x">X 博主墙</a></p><h1><span class="xwall-avatar"><img src="https://pbs.twimg.com/profile_images/1991559933473497089/mbrRS49P_normal.jpg" alt="" onerror="this.remove()"><span class="xwall-fallback" aria-hidden="true">H</span></span> Hugging Face</h1><p class="lede"><a href="https://x.com/huggingface" rel="noopener noreferrer" target="_blank">@huggingface</a> · 机构 · AI</p><p><span class="tag">资料依据：公开简介</span> Hugging Face 官方账号：开放协作的 AI 社区与模型/数据集平台。</p><p class="meta">核对于 2026-11-21。资料依据：公开简介，不是独立职业认证。</p></div></header><section class="section"><div class="section-head"><h2>已收录的帖子</h2><span class="meta">106 条</span></div><p class="note">最近一份日报（2026-12-06）没有收录 @huggingface 的帖子。这不等于对方当天没有发帖，只说明这次导入里没有这条。</p><ul class="plain-list post-list"><li><span class="meta">2026-12-05 00:25</span> RT @HuggingPapers: Black Forest Labs just released Flung 8B on Hugging Face
+<header class="page-hero"><div><p class="kicker"><a href="/x">X 博主墙</a></p><h1><span class="xwall-avatar"><img src="https://pbs.twimg.com/profile_images/1991559933473497089/mbrRS49P_normal.jpg" alt="" onerror="this.remove()"><span class="xwall-fallback" aria-hidden="true">H</span></span> Hugging Face</h1><p class="lede"><a href="https://x.com/huggingface" rel="noopener noreferrer" target="_blank">@huggingface</a> · 机构 · AI</p><p><span class="tag">资料依据：公开简介</span> Hugging Face 官方账号：开放协作的 AI 社区与模型/数据集平台。</p><p class="meta">核对于 2026-11-21。资料依据：公开简介，不是独立职业认证。</p></div></header><section class="section"><div class="section-head"><h2>已收录的帖子</h2><span class="meta">115 条</span></div><ul class="plain-list post-list"><li><span class="meta">2026-12-08 03:14</span> RT @SergioPaniego：智能体训练课程上线了！
+
+@huggingface 推出了一门新的免费课程，讲解如何通过后训练让模型成为智能体，包含理论知识和可以动手运行的练习。
+
+前 3 个单元今天上线，其余内容很快就会推出。
+
+https://t.co/kRJcTAiPrP https://t.co/ozlLM3BvKv<span class="meta"><a href="/daily/2026/12/07#x-feed">日报 2026-12-07</a> · <a href="https://x.com/huggingface/status/2130018092839575717" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-08 02:50</span> RT @NVIDIAAI：更多可用于开发的开放模型。👀
+
+在华盛顿特区的 #NVIDIAGTC 抢先了解 Nemotron 决策模型。
+
+将于本月晚些时候推出。https://t.co/CTef1UqX5t<span class="meta"><a href="/daily/2026/12/07#x-feed">日报 2026-12-07</a> · <a href="https://x.com/huggingface/status/2130012164547350679" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-08 02:50</span> RT @yb2698：发布新的运行框架适配器，以及训练你自己的运行框架适配器的完整方案！
+
+@thinkymachines Inkling-2-Mini 的新运行框架适配器：Oh My Pi、Hermes、OpenCode 和 DSH 🔥
+
+我们还分享了一篇详细的博客文章，介绍最佳实践和技巧，以及训练你自己的运行框架适配器的训练方案！
+
+https://t.<span class="meta"><a href="/daily/2026/12/07#x-feed">日报 2026-12-07</a> · <a href="https://x.com/huggingface/status/2130012113049694326" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-08 02:50</span> RT @nvidia：向 🤗 背后的人提出 22 个问题。
+
+我们采访了 @huggingface 联合创始人兼 CEO @ClementDelangue，聊了聊 AI、开放模型以及工作之外的生活。https://t.co/c6hzPI656i<span class="meta"><a href="/daily/2026/12/07#x-feed">日报 2026-12-07</a> · <a href="https://x.com/huggingface/status/2130012080925462912" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-08 02:50</span> RT @Thom_Wolf：我们正在为 Hugging Face 添加一种新的原生仓库类型：容器 📦
+
+AI Docker 镜像体积庞大。升级一个依赖项或更新 AI 模型权重，通常意味着你必须重新推送数 GB 的数据。
+
+我们利用 Hugging Face 的原生存储系统 Xet，按数据块对容器进行去重，因此你只需推送发生变化的部分。更棒的是，结合我们的全部<span class="meta"><a href="/daily/2026/12/07#x-feed">日报 2026-12-07</a> · <a href="https://x.com/huggingface/status/2130012038693069089" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-07 23:59</span> RT @danielhanchen: Qwen4 35B MTP 官方更新！
+我们发现，当草稿 token 数量 &gt;= 2 时，速度提升了 15% - 20%！
+
+我们制作了一个带 SHA 校验功能的嫁接脚本，确保对于 Unsloth 量化模型，仅更新分片 0 中的最后一个 MTP 模块——因此无需重新下载 GGUF 文件！
+
+https://t.co/fT<span class="meta"><a href="/daily/2026/12/07#x-feed">日报 2026-12-07</a> · <a href="https://x.com/huggingface/status/2129969048805130527" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-07 23:59</span> RT @ClementDelangue: 我不是专家，但我不理解最近为什么大家热衷于对 AI 实施更多出口管制。如果我没记错，出口管制法已经是世界上最严格的法规之一，而且多亏了 @nvidia，据估计美国已经集中了全球 72% 的算力，几乎是中国的一个数量级，差距还在扩大。Anthropic 作为一家公司，拥有的算力就与整个中国相当，是其最大的中国竞争对手 <span class="meta"><a href="/daily/2026/12/07#x-feed">日报 2026-12-07</a> · <a href="https://x.com/huggingface/status/2129969011018658163" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-07 23:59</span> RT @halcyonrayes: hugging-3d 是 @huggingface 上所有 3D 内容的新家园。
+
+在 Hub 上的同一个地方查找数据集、Spaces 和其他资源！
+
+https://t.co/G0RoalV6gg https://t.co/QdfcsioPQF<span class="meta"><a href="/daily/2026/12/07#x-feed">日报 2026-12-07</a> · <a href="https://x.com/huggingface/status/2129969001086267537" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-07 23:59</span> RT @ben_burtenshaw: 我们发布了一套强化学习训练方案，可在 Hugging Face Jobs 上以约 $10 的成本，为你的本地编码智能体训练一个 harness 适配器。
+
+基础模型保持冻结，只有 LoRA 学习你的 harness 的工具调用循环，最多可减少 38-59% 的无效推理 token，并可直接导出为 GGUF。
+
+在新文章<span class="meta"><a href="/daily/2026/12/07#x-feed">日报 2026-12-07</a> · <a href="https://x.com/huggingface/status/2129968986037043564" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-05 00:25</span> RT @HuggingPapers: Black Forest Labs just released Flung 8B on Hugging Face
 
 A language flow model that drafts 128 tokens at once and refines them in parallel, decoding up to 6.5 t<span class="meta"><a href="/daily/2026/12/04#x-feed">日报 2026-12-04</a> · <a href="https://x.com/huggingface/status/2128888339453403569" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-05 00:22</span> RT @allen_ai: Molmo 3 just landed in 🤗 Transformers v5.26.0.
 
@@ -134,42 +169,7 @@ Hugging Face is bringing two <span class="meta"><a href="/daily/2026/11/30#x-fee
 Inkling 2 Mini 的速度大幅提升，并新增 LoopCD 解码；DeepSeek V4.1 在同时处理多个请求时的解码速度也更快了。
 https://t.co/t9pHL0naGu
 
-更快的 @thinkymachines Inkling 2 Mini（oQ4e，开启 Lightning<span class="meta"><a href="/daily/2026/11/30#x-feed">日报 2026-11-30</a> · <a href="https://x.com/huggingface/status/2127442113616834877" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-01 00:38</span> RT @BaldassarreFe: 非常高兴地宣布推出 Mistral Multimodal Embed（Clipstral）：一个 1.2B 模型，能将图像、视频和文本嵌入同一个共享空间。权重开放、速度快，支持原生分辨率和多语言长文本。🧵 https://t.co/UPl00OaPLm<span class="meta"><a href="/daily/2026/11/30#x-feed">日报 2026-11-30</a> · <a href="https://x.com/huggingface/status/2127442090434994237" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-01 00:38</span> RT @EmmaScharfmann: 如果你正在用脑部数据预训练基础模型，上周有两个新的 fMRI 数据集上线了 @huggingface，两者都基于 OpenNeuro 构建。
-
-&gt; Open-fMIND：322 个数据集，11,379 人
-https://t.co/KLThRAKROP
-&gt; 由 @SophontAI 和 @MedARC_AI 推出的 R<span class="meta"><a href="/daily/2026/11/30#x-feed">日报 2026-11-30</a> · <a href="https://x.com/huggingface/status/2127442060714316178" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-01 00:37</span> RT @matth_lapeyre: 经过几周的准备，Microduck 已经开始生产！
-
-目前每 3 分钟生产一个机器人，随着我们改进并增加装配线，目标是在 Q2 2027 达到每分钟一个。
-
-质量已经非常出色。@seeedstudio 团队的工作给我留下了深刻印象！https://t.co/hdJpMQ5dn4<span class="meta"><a href="/daily/2026/11/30#x-feed">日报 2026-11-30</a> · <a href="https://x.com/huggingface/status/2127442021682184419" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-01 00:37</span> RT @art_zucker: 今天有个重大消息：我们大概 6 年来首次为 transformers 添加了 1 个默认依赖：kernels。
-
-这个内核库能让任何模型在多种硬件上获得良好的默认性能。它不需要像 FA2 过去那样复杂的安装过程，只会下载你的硬件和 torch 版本所需的内容。它还有很多其他功能，欢迎阅读 https://t.co/5EnxSl<span class="meta"><a href="/daily/2026/11/30#x-feed">日报 2026-11-30</a> · <a href="https://x.com/huggingface/status/2127441927431979226" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-01 00:37</span> RT @yb2698: 正式发布适用于Pi harness的 @thinkymachines Inkling-2-Mini harness适配器！
-
-采用针对 `high` 思考模式调整的新数据混合和新训练方案 🔥
-
-在一小时时限、每轮32k上下文长度、每个任务131k上下文长度以及 `high` 思考模式下：
-
-- Terminal Bench 2.1 p<span class="meta"><a href="/daily/2026/11/30#x-feed">日报 2026-11-30</a> · <a href="https://x.com/huggingface/status/2127441912827126242" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-01 00:35</span> RT @ClementDelangue: 今天，我们发布了一款新模型：Inkling-2-Mini-pi-adapted（附带 gguf、训练方案、评估轨迹和数据）！🤗
-
-这是为 Pi 适配的 @thinkymachines 的 Inkling-2-Mini：只需 25 分钟，而不是 60 分钟，就能获得相同的 Terminal-Bench 2.1 分数！在<span class="meta"><a href="/daily/2026/11/30#x-feed">日报 2026-11-30</a> · <a href="https://x.com/huggingface/status/2127441456738512958" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-12-01 00:13</span> RT @mervenoyann: “这个推测解码器写代码到底有多快？”我们谁也没法直接知道，所以我做了 specbench，帮你获得最佳加速效果 🤝
-
-推测解码中草稿模型带来的加速效果取决于
-&gt; 草稿 token 数量
-&gt; 草稿模型的准确率
-&gt; 量化配置
-&gt; 你的使用场景与草稿模型训练数据的重合程度
-&gt; 硬件（尤其是带宽）
-
-specbench 是一个轻量级<span class="meta"><a href="/daily/2026/11/30#x-feed">日报 2026-11-30</a> · <a href="https://x.com/huggingface/status/2127435792314212616" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-28 03:01</span> 转发 @ben_burtenshaw：你完全可以不经过训练就做出一个循环 Transformer。
-
-我用了一个冻结的 Qwen3-0.6B，让其中 3 层运行两次，每次运行半步。在 ARC-Easy 上，没有改变权重，准确率就提高了。
-
-这一切都基于 @lzchen_ut 等人的《Training-Free Looped Transformers》。
-
-这<span class="meta"><a href="/daily/2026/11/27#x-feed">日报 2026-11-27</a> · <a href="https://x.com/huggingface/status/2126390944597500100" rel="noopener noreferrer" target="_blank">原帖</a></span></li><li><span class="meta">2026-11-27 23:38</span> RT @Llama_app: Llama 现在可以同时运行多个模型了 🦙
-
-为你的复杂工作流程搭配使用不同的模型 🤝 https://t.co/JbkMxObstv<span class="meta"><a href="/daily/2026/11/27#x-feed">日报 2026-11-27</a> · <a href="https://x.com/huggingface/status/2126339785509797918" rel="noopener noreferrer" target="_blank">原帖</a></span></li></ul></section>
+更快的 @thinkymachines Inkling 2 Mini（oQ4e，开启 Lightning<span class="meta"><a href="/daily/2026/11/30#x-feed">日报 2026-11-30</a> · <a href="https://x.com/huggingface/status/2127442113616834877" rel="noopener noreferrer" target="_blank">原帖</a></span></li></ul></section>
   </div></main>
   <footer class="footer"><div class="footer-inner">
     <p>新闻按北京时间工作日窗口归属。2026-11-18 起新日报为当日 05:30 至次日 05:30（05:30 整点属新的一天）；2026-11-17 及更早的已发布日报仍是当时写入的 04:00 窗口，链接不改。行情观察日和快照抓取时间分开标注，不表示全部数据截至 05:30。原始抓取数据与个人项目细节不在本站点发布。</p>

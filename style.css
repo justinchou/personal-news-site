@@ -370,14 +370,17 @@ table.table { width: 100%; border-collapse: collapse; background: var(--card); f
 .cat-block { margin-top: 2rem; }
 .p-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: .65rem; }
 
-/* AI 独立专题 hub cards: same column width as product cards */
-#independent-topics { margin: 0 0 1.25rem; }
-#independent-topics .section-head { margin-bottom: .55rem; }
-#independent-topics .p-grid {
+/* AI catalog topic cards on products page: same column width as product cards */
+#ai-topics { margin: 0 0 2rem; }
+#ai-topics .section-head { margin-bottom: .55rem; }
+#ai-topics .p-grid,
+#ai-topics .tile-row {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
   gap: .65rem;
 }
+#ai-topics + .jump-bar { margin-top: 1.75rem; }
+#ai-topics + .filters { margin-top: 1.75rem; }
 
 .p-card { padding: .85rem 1rem; }
 .p-card:hover, .gw-card:hover, .plat-card:hover, .study-card:hover, .kw:hover, .board-card:hover { border-color: var(--line-2); box-shadow: var(--shadow); }
@@ -1787,3 +1790,90 @@ button.bf-legend-btn.is-focus{border-color:var(--line);background:var(--panel-2,
   opacity: 0.9;
 }
 
+
+/* ---------- tool-skills marketplace cards ---------- */
+.sk-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: .75rem;
+  margin: .6rem 0 1.1rem;
+}
+.sk-card {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  padding: .9rem 1rem;
+  border-radius: var(--radius);
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+.sk-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .6rem;
+}
+.sk-card h3 {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: .98rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.sk-what {
+  margin: 0;
+  color: var(--ink);
+  font-size: .9rem;
+  line-height: 1.45;
+}
+.sk-tags { display: flex; flex-wrap: wrap; gap: .3rem; }
+.sk-tags .tag {
+  display: inline-flex;
+  align-items: center;
+  padding: .12rem .45rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: var(--bg-elev);
+  color: var(--ink-2);
+  font-size: .72rem;
+}
+.sk-worth {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-size: .72rem;
+  font-weight: 650;
+  padding: .18rem .5rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  color: var(--ink-2);
+  background: var(--bg-elev);
+}
+.sk-worth.is-go {
+  color: var(--ok);
+  border-color: color-mix(in srgb, var(--ok) 40%, transparent);
+  background: color-mix(in srgb, var(--ok) 12%, transparent);
+}
+.sk-worth.is-maybe {
+  color: var(--warn);
+  border-color: color-mix(in srgb, var(--warn) 40%, transparent);
+  background: color-mix(in srgb, var(--warn) 12%, transparent);
+}
+.sk-worth.is-skip {
+  color: var(--muted);
+  border-color: var(--line);
+}
+.sk-links { margin: .15rem 0 0; font-size: .84rem; }
+.sk-details {
+  margin: .8rem 0 0;
+  padding: .7rem .9rem;
+  border: 1px dashed var(--line-2);
+  border-radius: 10px;
+  background: var(--bg-elev);
+}
+.sk-details > summary {
+  cursor: pointer;
+  color: var(--ink-2);
+  font-size: .9rem;
+  font-weight: 600;
+}
+.sk-details[open] > summary { margin-bottom: .55rem; }
