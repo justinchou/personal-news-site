@@ -3468,7 +3468,16 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
       tile.addEventListener("click", (e) => {
         if (e.defaultPrevented) return;
         if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        if (reduce) return; // native navigation
+        if (reduce) {
+          try {
+            const pills = tiles.map((el) => ({
+              id: el.getAttribute("data-domain"),
+              name: ((el.querySelector(".portal-name") || {}).textContent || el.getAttribute("data-domain") || "").trim(),
+            }));
+            sessionStorage.setItem("pn-portal-handoff", JSON.stringify({ domain: id, pills, theme: root.getAttribute("data-theme") || "dark", ts: Date.now() }));
+          } catch (err) {}
+          return; // native navigation
+        }
         e.preventDefault();
         const href = tile.getAttribute("href");
         tile.classList.add("is-pressed", "is-hot");
@@ -3551,7 +3560,21 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
               t.style.minHeight = "0";
               t.style.borderRadius = (tr.height / 2) + "px";
             });
-            setTimeout(() => { location.href = href; }, 120);
+            setTimeout(() => {
+              try {
+                const pills = tiles.map((el) => ({
+                  id: el.getAttribute("data-domain"),
+                  name: ((el.querySelector(".portal-name") || {}).textContent || el.getAttribute("data-domain") || "").trim(),
+                }));
+                sessionStorage.setItem("pn-portal-handoff", JSON.stringify({
+                  domain: id,
+                  pills,
+                  theme: root.getAttribute("data-theme") || "dark",
+                  ts: Date.now(),
+                }));
+              } catch (err) {}
+              location.href = href;
+            }, 120);
           }
         };
         setTimeout(() => requestAnimationFrame(tick), pressMs);
@@ -3573,6 +3596,27 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
       });
     }
   }
+
+
+  // --- portal → domain handoff: drop overlay once real header is painted ---
+  (function clearPortalHandoff() {
+    const finish = () => {
+      try { sessionStorage.removeItem("pn-portal-handoff"); } catch (e) {}
+      const el = document.getElementById("pn-handoff");
+      if (el) el.remove();
+      document.documentElement.classList.remove("pn-handoff");
+      document.documentElement.removeAttribute("data-handoff-domain");
+    };
+    if (!document.documentElement.classList.contains("pn-handoff") && !sessionStorage.getItem("pn-portal-handoff")) return;
+    const ready = () => {
+      const hdr = document.querySelector(".header .domain-switch");
+      if (!hdr) { finish(); return; }
+      // two frames after header layout so handoff and real pills share one paint
+      requestAnimationFrame(() => requestAnimationFrame(finish));
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready, { once: true });
+    else ready();
+  })();
 
   try { initBuffettChart(); } catch (err) { console.warn("buffett init failed", err); }
   try { initPortal(); } catch (err) { console.warn("portal init failed", err); }

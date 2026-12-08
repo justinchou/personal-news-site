@@ -2087,3 +2087,66 @@ body.portal.is-flying .portal-tile:not(.is-fly) { opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
   .portal-tile, .portal-wash, .portal-hero { transition: none !important; }
 }
+
+
+/* ===== portal → domain handoff (seamless top pills) ===== */
+#pn-handoff {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 10000;
+  pointer-events: none;
+}
+#pn-handoff .pn-handoff-bar {
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+#pn-handoff .pn-handoff-inner {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  width: min(1240px, calc(100% - 2.5rem));
+  margin-inline: auto;
+  padding: .7rem 0;
+}
+#pn-handoff .pn-handoff-brand {
+  width: 28px; height: 28px; flex: none;
+  border-radius: 8px;
+  background: var(--accent);
+}
+html[data-handoff-domain="ai"] #pn-handoff .pn-handoff-brand { background: #f29b62; }
+html[data-handoff-domain="macro"] #pn-handoff .pn-handoff-brand { background: #6aa8ff; }
+html[data-handoff-domain="security"] #pn-handoff .pn-handoff-brand { background: #22c55e; }
+html[data-theme="light"][data-handoff-domain="ai"] #pn-handoff .pn-handoff-brand { background: #b4461a; }
+html[data-theme="light"][data-handoff-domain="macro"] #pn-handoff .pn-handoff-brand { background: #1d5fd1; }
+html[data-theme="light"][data-handoff-domain="security"] #pn-handoff .pn-handoff-brand { background: #166534; }
+#pn-handoff .pn-handoff-switch {
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: 3px;
+  gap: 2px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--line-2);
+}
+#pn-handoff .pn-handoff-pill {
+  color: var(--muted);
+  font-size: .84rem;
+  font-weight: 600;
+  padding: .3rem .85rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  line-height: 1.25;
+}
+#pn-handoff .pn-handoff-pill.is-active {
+  color: var(--accent-ink);
+  background: var(--accent);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+html[data-handoff-domain="ai"] #pn-handoff .pn-handoff-pill.is-active { background: #f29b62; color: #1a1009; }
+html[data-handoff-domain="macro"] #pn-handoff .pn-handoff-pill.is-active { background: #6aa8ff; color: #06121f; }
+html[data-handoff-domain="security"] #pn-handoff .pn-handoff-pill.is-active { background: #22c55e; color: #052e16; }
+html[data-theme="light"][data-handoff-domain="ai"] #pn-handoff .pn-handoff-pill.is-active { background: #b4461a; color: #fff; }
+html[data-theme="light"][data-handoff-domain="macro"] #pn-handoff .pn-handoff-pill.is-active { background: #1d5fd1; color: #fff; }
+html[data-theme="light"][data-handoff-domain="security"] #pn-handoff .pn-handoff-pill.is-active { background: #166534; color: #fff; }
+/* While handoff covers the top, keep the real header present but not double-visible */
+html.pn-handoff .header { visibility: hidden; }
