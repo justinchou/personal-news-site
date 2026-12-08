@@ -3600,7 +3600,10 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
 
   // --- portal → domain handoff: drop overlay once real header is painted ---
   (function clearPortalHandoff() {
+    let done = false;
     const finish = () => {
+      if (done) return;
+      done = true;
       try { sessionStorage.removeItem("pn-portal-handoff"); } catch (e) {}
       const el = document.getElementById("pn-handoff");
       if (el) el.remove();
@@ -3611,8 +3614,10 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
     const ready = () => {
       const hdr = document.querySelector(".header .domain-switch");
       if (!hdr) { finish(); return; }
-      // two frames after header layout so handoff and real pills share one paint
+      // two frames after header layout so handoff and real pills share one paint;
+      // setTimeout fallback if rAF is starved (background tab / some automation).
       requestAnimationFrame(() => requestAnimationFrame(finish));
+      setTimeout(finish, 320);
     };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready, { once: true });
     else ready();
