@@ -1918,6 +1918,22 @@ body.portal[data-portal-hover="security"] { --portal-accent: #22c55e; }
   opacity: 0;
 }
 .portal-fly-targets .header-inner { padding: .7rem 0; }
+/* Measurement brand: never use var(--accent) (portal has no data-domain → AI orange). */
+.portal-fly-targets .portal-fly-brand { display: none; }
+.portal-fly-targets .portal-fly-brand[data-domain="ai"] { display: inline-flex; }
+body.portal[data-portal-hover="macro"] .portal-fly-targets .portal-fly-brand { display: none; }
+body.portal[data-portal-hover="macro"] .portal-fly-targets .portal-fly-brand[data-domain="macro"] { display: inline-flex; }
+body.portal[data-portal-hover="security"] .portal-fly-targets .portal-fly-brand { display: none; }
+body.portal[data-portal-hover="security"] .portal-fly-targets .portal-fly-brand[data-domain="security"] { display: inline-flex; }
+body.portal[data-portal-hover="ai"] .portal-fly-targets .portal-fly-brand { display: none; }
+body.portal[data-portal-hover="ai"] .portal-fly-targets .portal-fly-brand[data-domain="ai"] { display: inline-flex; }
+.portal-fly-targets .portal-fly-brand .portal-mark-dark,
+.portal-fly-targets .portal-fly-brand .portal-mark-light { display: none; }
+.portal-fly-targets .portal-fly-brand .portal-mark-dark { display: block; }
+[data-theme="light"] .portal-fly-targets .portal-fly-brand .portal-mark-dark { display: none; }
+[data-theme="light"] .portal-fly-targets .portal-fly-brand .portal-mark-light { display: block; }
+.portal-fly-targets .brand-mark,
+.portal-fly-targets .portal-fly-brand svg { width: 28px; height: 28px; display: block; }
 
 .portal-main {
   position: relative;
@@ -2019,9 +2035,16 @@ body.portal[data-portal-hover] .portal-tile:not(.is-hot):not(:hover):not(:focus-
   position: fixed;
   z-index: 40;
   margin: 0;
+  min-height: 0;
+  gap: 0;
+  transform: none;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
   transition: none;
   pointer-events: none;
   overflow: hidden;
+  box-shadow: none;
 }
 .portal-tile.is-fly .portal-desc,
 .portal-tile.is-fly .portal-mark { display: none; }

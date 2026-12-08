@@ -3427,6 +3427,23 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
   function initPortal() {
     const body = document.body;
     if (!body || !body.hasAttribute("data-portal")) return;
+    // This IIFE does not share the first-bundle `root`/`ls`/`applyTheme`.
+    const root = document.documentElement;
+    const ls = {
+      get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+      set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} },
+    };
+    const mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
+    const applyTheme = (pref) => {
+      const t = pref === "auto" ? (mq && mq.matches ? "light" : "dark") : (pref === "light" ? "light" : "dark");
+      root.setAttribute("data-theme", t);
+      if (pref === "auto") root.setAttribute("data-theme-pref", "auto"); else root.removeAttribute("data-theme-pref");
+      const domain = body.getAttribute("data-portal-hover") || "ai";
+      const icon = document.querySelector('link[rel="icon"]');
+      const apple = document.querySelector('link[rel="apple-touch-icon"]');
+      if (icon) icon.href = "/favicon-" + domain + "-" + t + ".svg";
+      if (apple) apple.href = "/apple-touch-" + domain + "-" + t + ".png";
+    };
     const tiles = Array.from(document.querySelectorAll(".portal-tile"));
     const targets = Array.from(document.querySelectorAll(".portal-switch-target a"));
     const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -3434,7 +3451,6 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
       if (id) body.setAttribute("data-portal-hover", id);
       else body.removeAttribute("data-portal-hover");
       tiles.forEach((t) => t.classList.toggle("is-hot", !!(id && t.getAttribute("data-domain") === id)));
-      // Sync favicon to hovered domain when possible
       if (id) {
         const theme = root.getAttribute("data-theme") === "light" ? "light" : "dark";
         const icon = document.querySelector('link[rel="icon"]');
@@ -3474,6 +3490,8 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
         tiles.forEach((t, i) => {
           const r = from[i];
           t.classList.add("is-fly");
+          t.style.transform = "none";
+          t.style.minHeight = "0";
           t.style.left = r.left + "px";
           t.style.top = r.top + "px";
           t.style.width = r.width + "px";
@@ -3505,6 +3523,7 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
             t.style.top = (y0 + arc) + "px";
             t.style.width = w + "px";
             t.style.height = h + "px";
+            t.style.minHeight = "0";
             t.style.borderRadius = radius + "px";
             t.style.padding = (0.3 * (1 - ease)) + "rem " + (0.85 - 0.4 * ease) + "rem";
             if (ease > 0.55) {
@@ -3529,6 +3548,7 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
               t.style.top = tr.top + "px";
               t.style.width = tr.width + "px";
               t.style.height = tr.height + "px";
+              t.style.minHeight = "0";
               t.style.borderRadius = (tr.height / 2) + "px";
             });
             setTimeout(() => { location.href = href; }, 120);
