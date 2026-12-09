@@ -3462,9 +3462,9 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
     tiles.forEach((tile) => {
       const id = tile.getAttribute("data-domain");
       tile.addEventListener("mouseenter", () => setHover(id));
-      tile.addEventListener("mouseleave", () => setHover(null));
+      tile.addEventListener("mouseleave", () => { if (body.classList.contains("is-flying")) return; setHover(null); });
       tile.addEventListener("focus", () => setHover(id));
-      tile.addEventListener("blur", () => setHover(null));
+      tile.addEventListener("blur", () => { if (body.classList.contains("is-flying")) return; setHover(null); });
       tile.addEventListener("click", (e) => {
         if (e.defaultPrevented) return;
         if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -3560,6 +3560,13 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
               t.style.minHeight = "0";
               t.style.borderRadius = (tr.height / 2) + "px";
             });
+            if (flyBox) {
+              // Show the domain logo next to the landed pills (pills themselves are the flying tiles).
+              setHover(id); // keep the picked domain's logo even if the pointer left the tile
+              flyBox.classList.add("is-landed");
+              flyBox.style.visibility = "visible";
+              flyBox.style.opacity = "1";
+            }
             setTimeout(() => {
               try {
                 const pills = tiles.map((el) => ({
@@ -3598,29 +3605,51 @@ document.querySelectorAll("[data-mini-cal]").forEach((cal) => {
   }
 
 
-  // --- portal → domain handoff: drop overlay once real header is painted ---
-  (function clearPortalHandoff() {
-    let done = false;
-    const finish = () => {
-      if (done) return;
-      done = true;
-      try { sessionStorage.removeItem("pn-portal-handoff"); } catch (e) {}
-      const el = document.getElementById("pn-handoff");
-      if (el) el.remove();
-      document.documentElement.classList.remove("pn-handoff");
-      document.documentElement.removeAttribute("data-handoff-domain");
+  // --- portal → domain handoff: drop the header clone once the real header is laid out ---
+  (function managePortalHandoff() {
+    const root = document.documentElement;
+    const ssGet = () => { try { return sessionStorage.getItem("pn-portal-handoff"); } catch (e) { return null; } };
+    const clones = () => Array.from(document.querySelectorAll("#pn-handoff"));
+    const sweep = () => {
+      clones().forEach((el) => el.remove());
+      root.classList.remove("pn-handoff");
+      root.removeAttribute("data-handoff-domain");
     };
-    if (!document.documentElement.classList.contains("pn-handoff") && !sessionStorage.getItem("pn-portal-handoff")) return;
-    const ready = () => {
-      const hdr = document.querySelector(".header .domain-switch");
-      if (!hdr) { finish(); return; }
-      // two frames after header layout so handoff and real pills share one paint;
-      // setTimeout fallback if rAF is starved (background tab / some automation).
+    const finish = () => {
+      window.__pnHandoffCleared = true;
+      try { sessionStorage.removeItem("pn-portal-handoff"); } catch (e) {}
+      sweep();
+    };
+    const watch = () => {
+      try {
+        const mo = new MutationObserver(() => {
+          if (window.__pnHandoffCleared && (document.getElementById("pn-handoff") || root.classList.contains("pn-handoff"))) sweep();
+        });
+        mo.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+      } catch (e) {}
+    };
+    watch();
+    window.addEventListener("pageshow", (e) => {
+      if (e.persisted && (document.getElementById("pn-handoff") || root.classList.contains("pn-handoff"))) finish();
+    });
+    const pendingNow = !!ssGet() || root.classList.contains("pn-handoff") || clones().length > 0;
+    if (!pendingNow) {
+      // No handoff for this load: make sure nothing stale is shown, and block any late clone.
+      window.__pnHandoffCleared = true;
+      sweep();
+      return;
+    }
+    armed = true;
+    const realHeader = () => document.querySelector("body > .header .domain-switch");
+    const afterHeader = () => {
+      // two frames so clone and real header share one paint; timers as rAF fallback.
       requestAnimationFrame(() => requestAnimationFrame(finish));
       setTimeout(finish, 320);
     };
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready, { once: true });
-    else ready();
+    if (realHeader() || document.readyState !== "loading") afterHeader();
+    else document.addEventListener("DOMContentLoaded", afterHeader, { once: true });
+    // Absolute upper bound: the clone can never stay forever.
+    setTimeout(finish, 4000);
   })();
 
   try { initBuffettChart(); } catch (err) { console.warn("buffett init failed", err); }

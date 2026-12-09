@@ -1933,7 +1933,7 @@ body.portal[data-portal-hover="ai"] .portal-fly-targets .portal-fly-brand[data-d
 [data-theme="light"] .portal-fly-targets .portal-fly-brand .portal-mark-dark { display: none; }
 [data-theme="light"] .portal-fly-targets .portal-fly-brand .portal-mark-light { display: block; }
 .portal-fly-targets .brand-mark,
-.portal-fly-targets .portal-fly-brand svg { width: 28px; height: 28px; display: block; }
+.portal-fly-targets .portal-fly-brand svg { width: 34px; height: 34px; display: block; }
 
 .portal-main {
   position: relative;
@@ -2089,64 +2089,25 @@ body.portal.is-flying .portal-tile:not(.is-fly) { opacity: 0; }
 }
 
 
-/* ===== portal → domain handoff (seamless top pills) ===== */
+/* ===== portal → domain handoff (clone of the real header) ===== */
+/* #pn-handoff holds a clone of <header class="header"> (logo + domain pills + banner nav + tools),
+   inserted synchronously in <head> from <template id="pn-handoff-tpl"> before first paint. */
 #pn-handoff {
   position: fixed;
   top: 0; left: 0; right: 0;
   z-index: 10000;
   pointer-events: none;
 }
-#pn-handoff .pn-handoff-bar {
-  background: var(--bg);
-  border-bottom: 1px solid var(--line);
-}
-#pn-handoff .pn-handoff-inner {
-  display: flex;
-  align-items: center;
-  gap: 1.2rem;
-  width: min(1240px, calc(100% - 2.5rem));
-  margin-inline: auto;
-  padding: .7rem 0;
-}
-#pn-handoff .pn-handoff-brand {
-  width: 28px; height: 28px; flex: none;
-  border-radius: 8px;
-  background: var(--accent);
-}
-html[data-handoff-domain="ai"] #pn-handoff .pn-handoff-brand { background: #f29b62; }
-html[data-handoff-domain="macro"] #pn-handoff .pn-handoff-brand { background: #6aa8ff; }
-html[data-handoff-domain="security"] #pn-handoff .pn-handoff-brand { background: #22c55e; }
-html[data-theme="light"][data-handoff-domain="ai"] #pn-handoff .pn-handoff-brand { background: #b4461a; }
-html[data-theme="light"][data-handoff-domain="macro"] #pn-handoff .pn-handoff-brand { background: #1d5fd1; }
-html[data-theme="light"][data-handoff-domain="security"] #pn-handoff .pn-handoff-brand { background: #166534; }
-#pn-handoff .pn-handoff-switch {
-  display: inline-flex;
-  flex-shrink: 0;
-  padding: 3px;
-  gap: 2px;
-  border-radius: 999px;
-  background: var(--card);
-  border: 1px solid var(--line-2);
-}
-#pn-handoff .pn-handoff-pill {
-  color: var(--muted);
-  font-size: .84rem;
-  font-weight: 600;
-  padding: .3rem .85rem;
-  border-radius: 999px;
-  white-space: nowrap;
-  line-height: 1.25;
-}
-#pn-handoff .pn-handoff-pill.is-active {
-  color: var(--accent-ink);
-  background: var(--accent);
-  box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 30%, transparent);
-}
-html[data-handoff-domain="ai"] #pn-handoff .pn-handoff-pill.is-active { background: #f29b62; color: #1a1009; }
-html[data-handoff-domain="macro"] #pn-handoff .pn-handoff-pill.is-active { background: #6aa8ff; color: #06121f; }
-html[data-handoff-domain="security"] #pn-handoff .pn-handoff-pill.is-active { background: #22c55e; color: #052e16; }
-html[data-theme="light"][data-handoff-domain="ai"] #pn-handoff .pn-handoff-pill.is-active { background: #b4461a; color: #fff; }
-html[data-theme="light"][data-handoff-domain="macro"] #pn-handoff .pn-handoff-pill.is-active { background: #1d5fd1; color: #fff; }
-html[data-theme="light"][data-handoff-domain="security"] #pn-handoff .pn-handoff-pill.is-active { background: #166534; color: #fff; }
-/* While handoff covers the top, keep the real header present but not double-visible */
-html.pn-handoff .header { visibility: hidden; }
+#pn-handoff > .header { position: static; }
+/* Match body typography: the clone is a sibling of <body>, not a descendant. */
+#pn-handoff { color: var(--ink); font-family: var(--sans); line-height: 1.65; }
+/* The clone lives outside <body>, so give it the domain accent explicitly. */
+#pn-handoff[data-domain="macro"] { --accent: #6aa8ff; --accent-ink: #06121f; }
+[data-theme="light"] #pn-handoff[data-domain="macro"] { --accent: #1d5fd1; --accent-ink: #fff; }
+#pn-handoff[data-domain="security"] { --accent: #22c55e; --accent-ink: #052e16; }
+[data-theme="light"] #pn-handoff[data-domain="security"] { --accent: #166534; --accent-ink: #fff; }
+/* While the clone covers the top, keep the real header present but not double-visible. */
+html.pn-handoff body > .header { visibility: hidden; }
+
+/* Portal fly end frame: reveal only the domain logo in the (otherwise hidden) fly targets. */
+.portal-fly-targets.is-landed .portal-switch-target { visibility: hidden; }
