@@ -2111,3 +2111,20 @@ html.pn-handoff body > .header { visibility: hidden; }
 
 /* Portal fly end frame: reveal only the domain logo in the (otherwise hidden) fly targets. */
 .portal-fly-targets.is-landed .portal-switch-target { visibility: hidden; }
+
+/* security radar + evidence tiers */
+.badge-evidence-first { background: color-mix(in srgb, var(--ok) 16%, transparent); color: var(--ok); border-color: transparent; }
+.badge-evidence-media { background: color-mix(in srgb, var(--muted,#888) 14%, transparent); color: var(--ink-2, #444); border-color: transparent; }
+.badge-evidence-community { background: color-mix(in srgb, var(--warn) 16%, transparent); color: var(--warn); border-color: transparent; }
+.badge-own-stack { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); font-weight: 600; }
+.row-sec-badges { display: inline-flex; flex-wrap: wrap; gap: .3rem; margin: .15rem 0 .1rem; }
+.row-sec-badges .badge, .x-card .badges .badge { font-size: .72rem; }
+.sec-filter { align-items: center; }
+.radar-list { list-style: none; padding: 0; margin: 0 0 .8rem; }
+.radar-item { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .6rem; padding: .4rem 0; border-bottom: 1px solid var(--line); }
+.radar-item .radar-date { font-variant-numeric: tabular-nums; min-width: 5.6rem; }
+.radar-item .badges { display: inline-flex; flex-wrap: wrap; gap: .3rem; align-items: baseline; }
+.radar-source h3 { font-size: 1rem; margin: .6rem 0 .2rem; }
+.radar-table td, .radar-table th { white-space: nowrap; }
+.radar-checklist li { margin: .35rem 0; }
+.radar-sheet { white-space: pre-wrap; word-break: break-word; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: .8rem 1rem; font-size: .86rem; line-height: 1.55; }
